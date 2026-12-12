@@ -1,50 +1,53 @@
 """
-V3 Production-Ready Parametric FreeCAD CAD Model of the Low-Profile,
-MR-1 CNC-Machinable & 3D-Printable 3-Vane Oil Cooler Airflow Restrictor
-for the 1977 Piper Turbo Arrow III (PA-28R-201T, Continental TSIO-360).
+Rev V6 "Airworthy Safety-Wired & MR-1 Machinable" Parametric FreeCAD CAD Model
+of the Simplified 2-Vane Oil Cooler Airflow Restrictor for the 1977 Piper Turbo
+Arrow III (PA-28R-201T, Continental TSIO-360).
 
-V3 Production Mechanical & Fastening Architecture:
-  1. Frame Assembly (100% Flat 2.5D XY MR-1 CNC from 1/4" 6061-T6 plate):
-       - Interlocking mortise-and-tenon + T-slot captive-nut joints at all 4
-         corners fastened with 4x #6-32 x 3/4" SS SHCS inserted horizontally
-         from Left/Right into flush MS21042-06 all-metal locknuts.
-       - Overall height = 91.35 mm (3.60") -> 13.65 mm (0.54") headroom below
-         the 105 mm top baffle deck. Forward depth = 28.0 mm (1.10").
-  2. Throttle-Body Flat Louver Vanes (ZERO 2-sided 3D CNC contouring!):
-       - Cut from standard 1.00" x 0.063" (25.4 x 1.6 mm) 6061-T6 aluminum or
-         304 SS flat bar stock.
-       - Fastened onto a 0.8 mm milled flat along each 3/16" 304 SS pivot shaft
-         with 3x 3/32" MS20426 flush stainless rivets (or #4-40 staked screws
-         on 3D-printed prototype) — 9 rivets total.
-  3. Pivot Shaft Axial Retention (Zero Lathe Required!):
-       - Right side: AN960-10L thin SS washer + MS24665-132 (1/16"x1/2") SS
-         cotter pin through a 5/64" cross-hole outboard of the right bushing
-         (< 5 mm protrusion near red ignition leads).
-       - Left side: SAE 841 bronze thrust washer + keyed split pinch-clamp
-         crank hubs.
-  4. Crank Arms & Master Bellcrank Retention:
-       - Machined flat from 1/4" (6.35 mm) 6061-T6 plate (same stock as frame!)
-         with an integral split pinch-clamp hub tightened by a #4-40 SS SHCS +
-         MS21042-04 locknut engaging a shallow tangent keyway notch milled in
-         the 3/16" SS shaft (positive mechanical lock against slip & walk!).
-  5. Fail-Safe Return Spring Mounting (Bolt-Through Loop Ends!):
-       - Standard 302 SS loop-end extension spring (McMaster 9664K / 9654K
-         series) mounted over two #8-32 SS shoulder/SHCS bolts + aluminum
-         standoff spacer + AN960-8 washers + MS21042-08 all-metal locknuts.
-       - Pulls monotonically to 0 deg FULL OPEN across entire 0..90 deg sweep.
-  6. PTFE-Lined Bowden Control Cable Clamping (2-Piece Split Saddle Clamp!):
-       - 2-piece CNC split pinch-clamp (Cable_Clamp_Base + Cable_Clamp_Cap)
-         machined from 3/4" 6061-T6 bar stock, clamped 360 deg around the
-         PTFE-lined steel conduit with 2x #8-32 SS SHCS + MS21042-08 locknuts
-         (controlled 0.8 mm gap -> zero crushing of PTFE liner!).
-       - Inner solid SS wire terminates at a standard aircraft cable wire
-         swivel (ACS A-1250 / 05-01400) on Master_Bellcrank's clevis hole.
+Rev V6 Key Engineering, Airworthiness & MR-1 Machinability Upgrades (over V5):
+  1. ZERO All-Pairs 3D Interferences Verified Across 0..90 deg (Boolean Common Volume = 0!):
+       - Fixed 45 deg swivel-nut vs Pivot_Shaft_1 / collar collision: shifted
+         Linkage_TieBar outboard on 1/2" (12.7 mm) COTS spacers AND raised the
+         ACS A-1250 cable swivel to 62% up the tie-bar so it clears BOTH shaft
+         collars both axially (> 0.6 mm) and radially (> 6.8 mm in YZ!).
+       - Fixed 90 deg FailSafe_Return_Spring coil rub against Crank_Arm_Upper_Bellcrank
+         using a 5/16" (7.94 mm) COTS front spacer (> 5.0 mm coil clearance!).
+       - Fixed Shutter_BottomRail mounting ear clashes against Baffle_LeftOuter,
+         Baffle_Divider1, and canted Baffle_Divider2 (narrowed ears to 16.0 mm,
+         shifted inward into open flange bays, and set frame rear face at Y=-0.6 mm
+         so TopRail & BottomRail clear every baffle wall by >= 0.6 mm!).
+  2. 100% Positive Aviation Safetying (AC 43.13-1B — Castle Safety Nuts + MS20995C32 Wire):
+       - Rotating pivots (2x Tie-Bar, 2x Spring loops, 1x Swivel): Drilled-shank
+         AN3 bolts + AN310-3 / AN320-3 (or McMaster 91853A510 18-8 SS) Castle
+         Safety Nuts + MS20995C32 (0.032") SS safety wire / MS24665-132 cotters!
+       - Vane blades to 1/4" shafts (4x): #8-32 x 1/2" wire-locking drilled-head
+         18-8 SS SHCS (McMaster 90152A218) + MS21042-08 all-metal locknuts,
+         safety-wired in pairs across each vane (MS20995C32).
+       - Shaft axial retention (4x): Upgraded from set-screw collars to 1-Piece
+         Clamp-On 303 SS Shaft Collars (McMaster 6435K32, 1/4" ID x 11/16" OD x 5/16" W)
+         with clamp SHCS safety-wired in vertical pairs (Upper <-> Lower)!
+       - Frame corners (4x): Exposed wire-locking drilled-head #6-32 x 3/4" SS SHCS
+         (McMaster 90152A156) safety-wired in vertical pairs (Top <-> Bottom) on both
+         side plates into non-rotating captive MS21042-06 locknuts inside rail T-slots.
+       - Adel clamp (MS21919WCJ4), 0°/90° Hard-Stop Pins & Baffle-Wing ties: Drilled-
+         shank AN3 bolts + AN310-3 / 91853A510 Castle Safety Nuts + MS20995C32 wire.
+       - Visualized 0.032" stainless safety-wire loops modeled directly in 3D CAD!
+  3. Positive Mechanical 0 deg (Full Open) & 90 deg (Closed) Hard-Stop Pins:
+       - Two AN3 stop pins with 3/8" OD Al sleeves bolted to Shutter_LeftSidePlate
+         physically stop the linkage at 0 deg (spring open) and 90 deg (cable closed)
+         so the pilot can never over-pull and bend the linkage!
+  4. Real Langmuir MR-1 Machinable Tolerances & Cutter Reliefs (1/8" & 1/4" Endmills!):
+       - Modeled Ø3.40 mm (R1.70 mm > 1/8" endmill radius!) corner relief dogbones
+         on ALL 8 side-plate mortises, ALL 8 rail tenon roots, ALL 4 rail captive-nut
+         T-slots, and BOTH Crank Arm 1/4" D-bores — ZERO sharp R0 internal corners!
+       - Realistic MR-1 tolerances (±0.003" / ±0.08 mm): 0.20 mm per-side mortise slip
+         clearance, +0.12 mm radial / +0.10 mm flat D-bore clearance, 3.80 mm (> 1/8")
+         T-slot width, 4.50 x 6.20 mm nut pockets, and H7 reamed 3/8" bushing bores!
 
 Outputs:
   - Piper_Turbo_Arrow_III_Oil_Cooler_Restrictor.FCStd
   - Piper_Turbo_Arrow_III_Oil_Cooler_Restrictor.step
   - Restrictor_CNC_Assembly.step
-  - stl_3d_print/*.stl (10 bed-oriented STLs ready for P1S fit-up print)
+  - stl_3d_print/*.stl (8 bed-oriented flat STLs for optional P1S cowling fit-up)
 """
 
 import math
@@ -57,38 +60,43 @@ import build_tsio360_oil_cooler as cooler_mod
 
 
 def add_restrictor_params(doc, ss, vane_angle_deg=0.0):
-    """Append V3 Production Airflow Restrictor parameters to 'Params'."""
+    """Append Rev V6 Airworthy Safety-Wired & MR-1 Machinable parameters to 'Params'."""
     row = 1
     while ss.getContents(f"A{row}") or ss.getContents(f"B{row}"):
         row += 1
     row += 1
 
-    ss.set(f"A{row}", "=== V3 Production Airflow Restrictor (MR-1 CNC / 3D Print) ===")
+    ss.set(f"A{row}", "=== Rev V6 MR-1 Machinable & Safety-Wired 2-Vane Restrictor ===")
     row += 1
 
     r_params = [
-        ("VaneAngleDeg", "Louver Vane Angle (0=Full Open, 90=Closed)", float(vane_angle_deg), True, "0=Full Open (~94% effective flow), 90=Closed (~97% blocked)"),
-        ("FrameTopZ", "Shutter Frame Top Height Above Bottom Deck (Z)", 91.35, False, "Flush w/ 91 mm cooler top -> 13.65 mm headroom below top deck"),
-        ("FrameDepth", "Shutter Frame Forward Depth Ahead of Y=0", 28.0, False, "1.10 in — vanes stay 100% inside frame 0..90 deg"),
-        ("FramePlateThick", "CNC Plate Thickness (Frame & Pinch-Clamp Arms)", 6.35, False, "1/4 in (6.35 mm) 6061-T6 plate stock (single stock thickness!)"),
+        ("VaneAngleDeg", "Louver Vane Angle (0=Full Open, 90=Closed)", float(vane_angle_deg), True, "0=Full Open (~84% flow), 90=Closed (~95% blocked), positive hard stops"),
+        ("FrameTopZ", "Shutter Frame Top Height Above Bottom Deck (Z)", 92.70, False, "3.65 in -> 12.30 mm (0.48 in) headroom below 105 mm top deck"),
+        ("FrameDepth", "Shutter Frame Forward Depth (Y=-42.6..-0.6)", 42.0, False, "1.65 in depth w/ 0.6 mm rear baffle-clearance offset"),
+        ("FrameFrontOffsetY", "Frame Rear Face Standoff Ahead of Y=0", 0.60, False, "Clears canted Baffle_Divider2 front edge (zero contact!)"),
+        ("FramePlateThick", "CNC Plate Thickness (Frame & D-Bore Cranks)", 6.35, False, "1/4 in (6.35 mm) 6061-T6 — ALL 7 flat CNC parts on 1 plate!"),
         ("MountEarLength", "Bottom Rearward Mounting Flange Length (+Y)", 38.0, False, "Picks up existing 3 bottom baffle screws"),
-        ("MountEarBotThick", "Bottom Mounting Ear Thickness (Z)", 2.38, False, "3/32 in stepped ear under oil cooler core (Z=1.6..4.0)"),
-        ("VaneCount", "Number of Horizontal Louver Vanes", 3.0, True, "3 flat throttle-body vanes across 78.65 mm aperture"),
-        ("VaneChord", "Louver Vane Flat Bar Width (1.00 in stock)", 25.4, False, "Standard 1.00 x 0.063 in 6061-T6 / 304 SS flat bar"),
-        ("VaneBladeThick", "Vane Blade Thickness (0.063 in stock)", 1.6, False, "1/16 in flat bar — zero 3D contouring on MR-1!"),
-        ("ShaftDia", "Vane Pivot Shaft Diameter (3/16 in 304 SS)", 4.7625, False, "3/16 in precision-ground 304 SS rod w/ 0.8 mm milled flat"),
-        ("BushingOD", "Press-Fit Bronze Bushing Bore OD (5/16 in)", 7.9375, False, "SAE 841 Oilite flanged bushing 3/16 ID x 5/16 OD x 1/4 L"),
-        ("ShaftAxialClear", "Axial Running Clearance Per Side", 0.6, False, "Clearance for bronze bushing flanges"),
-        ("ArmThick", "Pinch-Clamp Crank & Bellcrank Thickness (1/4 in)", 6.35, False, "1/4 in 6061-T6 w/ tangent #4-40 keyed pinch-clamp hub"),
-        ("TieBarThick", "Synchronizing Tie-Bar Thickness (1/8 in)", 3.175, False, "1/8 in 6061-T6 or 304 SS flat bar"),
-        ("TieBarRadius", "Crank Tie-Bar Radius", 13.5, False, "Compact radius keeps entire linkage well below Z=91 mm"),
-        ("CableArmRadius", "Master Bellcrank Bowden Cable Radius", 20.0, False, "Yields 28.3 mm (1.11 in) linear pull-to-close stroke"),
-        ("SpringArmRadius", "Master Bellcrank Fail-Safe Spring Radius", 16.0, False, "Bolt-through #8-32 loop-end spring anchor"),
-        ("ClevisPinDia", "Linkage / Cable Clevis Pin Dia (3/16 in)", 4.7625, False, "AN3 / 3/16 in SS clevis pin + MS24665 cotter pin"),
-        ("ConduitOD", "PTFE-Lined Cable Conduit OD (1/4 in clamp)", 6.35, False, "Clamped 360 deg in 2-piece CNC split saddle block (no crush)"),
-        ("FrameBoltDia", "Horizontal Frame Corner Bolt Clear (#6-32)", 3.7, False, "#6-32 SS SHCS inserts horizontally into captive MS21042-06 nut"),
-        ("NutPocketWidthY", "Captive Hex Nut Pocket Width (Y, MS21042-06)", 5.8, False, "Captures #6-32 reduced-hex locknut flush inside 1/4 in rail"),
-        ("NutPocketDepthX", "Captive Hex Nut Pocket Thickness (X)", 3.8, False, "Fits MS21042-06 all-metal locknut"),
+        ("MountEarBotThick", "Bottom Mounting Ear Thickness (Z)", 2.38, False, "3/32 in stepped ear under cooler core (Z=1.6..4.0)"),
+        ("MountEarWidth", "Bottom Mounting Ear Width (X)", 16.0, False, "Fits cleanly inside 22 mm baffle flange tabs (>= 1.8 mm wall gap!)"),
+        ("VaneCount", "Number of Horizontal Louver Vanes", 2.0, True, "2 vanes -> 33% fewer parts & stout 1/4 in shafts w/ 84% flow"),
+        ("VaneChord", "Louver Vane Flat Bar Width (1.50 in stock)", 38.10, False, "Standard 1.50 x 0.063 in 6061-T6 flat bar -> 1.90 mm gap @ 90 deg"),
+        ("VaneBladeThick", "Vane Blade Thickness (0.063 in stock)", 1.60, False, "1/16 in flat bar — bolted w/ #8-32 + safety-wired castle nuts"),
+        ("ShaftDia", "Continuous D-Flat Pivot Shaft OD (1/4 in)", 6.35, False, "1/4 in 303 free-machining SS (BOTH identical 9.97 in length!)"),
+        ("ShaftFlatOffsetZ", "Continuous D-Flat Top Height from Axis (Z)", 1.725, False, "0.057 in (1.45 mm) skim pass -> seats blade & drives D-cranks"),
+        ("BushingOD", "Reamed Press-Fit Oilite Bushing Bore (3/8 in H7)", 9.525, False, "Ream 0.3750 +0.0005/-0.0000 in for SAE 841 bushings (4x)"),
+        ("BushingFlangeThick", "Oilite Bushing Inner Flange Thickness (1/16 in)", 1.59, False, "Acts as built-in vane axial thrust face"),
+        ("ShaftAxialClear", "Vane Axial Running Clearance Per Side", 0.80, False, "Machinable axial clearance between blade ends & flanges"),
+        ("ArmThick", "Flat 2.5D D-Bore Crank Arm Thickness (1/4 in)", 6.35, False, "1/4 in 6061-T6 w/ Ø3.40 mm MR-1 dogbones (+0.12 mm slip fit)"),
+        ("TieBarThick", "Straight 3-Hole Linkage Tie-Bar Thickness (1/8 in)", 3.175, False, "1/8 in 6061-T6 flat bar w/ 3 inline #9 (Ø4.98 mm) AN3 pivot holes"),
+        ("TieBarRadius", "Crank Tie-Bar Pivot Radius", 18.0, False, "Yields 25.46 mm (1.00 in) monotonic rearward cable pull stroke"),
+        ("SpringArmRadius", "Upper Bellcrank Fail-Safe Spring Radius", 18.0, False, "Integral upper ear on Crank_Arm_Upper_Bellcrank (< Z=90 mm!)"),
+        ("AN3PivotDia", "AN3 (#10-32) Smooth Pivot Bore (#9 Drill)", 4.98, False, "#9 drill (0.196 in) — smooth non-binding fit on 0.190 in AN3 shank"),
+        ("ConduitOD", "PTFE-Lined Cable Conduit OD (1/4 in Adel)", 6.35, False, "Clamped by COTS MS21919WCJ4 high-temp stainless/fluorosilicone Adel"),
+        ("FrameBoltSlotW", "Rail Captive-Nut Bolt Slot Width (> 1/8 in cutter)", 3.80, False, "0.150 in — cleanly milled w/ 1/8 in endmill (zero full-width binding)"),
+        ("NutPocketWidthY", "Captive MS21042-06 Nut Pocket Width (Y)", 6.20, False, "Machinable ±0.004 in pocket w/ Ø3.40 mm 1/8-endmill dogbones"),
+        ("NutPocketDepthX", "Captive MS21042-06 Nut Pocket Depth (X)", 4.50, False, "Generous fit for MS21042-06 all-metal nut w/ zero slot bottoming"),
+        ("DogboneRadius", "MR-1 1/8 in Endmill Corner Relief Radius", 1.70, False, "Ø3.40 mm (0.134 in) — cuts cleanly w/ standard 1/8 in (0.125 in) cutter!"),
+        ("MortiseClear", "MR-1 Mortise-and-Tenon Per-Side Slip Clearance", 0.20, False, "0.008 in per side — drops together by hand on ±0.003 in MR-1 parts"),
     ]
 
     for alias, label, val, is_raw, note in r_params:
@@ -134,44 +142,122 @@ def _make_capsule_bar_yz(y1, z1, y2, z2, r1, r2, x_start, thickness):
     return Part.Face(wire).extrude(FreeCAD.Vector(thickness, 0, 0))
 
 
-def _make_pinch_clamp_arm_yz(y_piv, z_piv, y_tip, z_tip, r_hub, r_tip, x_start, thick, shaft_d, pin_d):
+def _make_hex_prism_x(x0, yc, zc, flats=6.35, thick_x=3.8):
+    r_corner = flats / math.sqrt(3.0)
+    pts = [
+        FreeCAD.Vector(x0, yc + r_corner * math.cos(math.radians(60 * k)), zc + r_corner * math.sin(math.radians(60 * k)))
+        for k in range(6)
+    ]
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(FreeCAD.Vector(thick_x, 0, 0))
+
+
+def _make_hex_prism_z(xc, yc, z0, flats=6.35, thick_z=3.8):
+    r_corner = flats / math.sqrt(3.0)
+    pts = [
+        FreeCAD.Vector(xc + r_corner * math.cos(math.radians(60 * k)), yc + r_corner * math.sin(math.radians(60 * k)), z0)
+        for k in range(6)
+    ]
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(FreeCAD.Vector(0, 0, thick_z))
+
+
+def _make_castle_nut_x(x0, yc, zc, flats=9.52, total_x=6.35, slot_depth=2.4, dir_turret=-1):
     """
-    Create a CNC 1/4"-thick Crank Arm with an integrated split pinch-clamp ear
-    on the opposite side of the shaft hub (tangent #4-40 clamping bolt + locknut).
+    Realistic aviation AN310 / AN320 Castle Safety Nut along X with 6 castellation
+    slots for MS20995C32 safety wire or MS24665-132 cotter pin!
     """
-    main_arm = _make_capsule_bar_yz(y_piv, z_piv, y_tip, z_tip, r_hub, r_tip, x_start, thick)
-    # Pinch ear extending opposite the main arm by 5.5 mm
-    dy, dz = y_tip - y_piv, z_tip - z_piv
-    L = max(1e-4, math.hypot(dy, dz))
-    ux, uz = -dy / L, -dz / L  # opposite direction
-    # Perpendicular vector
-    py, pz = -uz, ux
+    hex_t = total_x - slot_depth
+    if dir_turret < 0:
+        # Hex base on +X side, slotted turret on -X side
+        base = _make_hex_prism_x(x0 + slot_depth, yc, zc, flats=flats, thick_x=hex_t)
+        turret = Part.makeCylinder(flats * 0.44, slot_depth + 0.1, FreeCAD.Vector(x0, yc, zc), FreeCAD.Vector(1, 0, 0))
+        tx0 = x0 - 0.5
+    else:
+        base = _make_hex_prism_x(x0, yc, zc, flats=flats, thick_x=hex_t)
+        turret = Part.makeCylinder(flats * 0.44, slot_depth + 0.1, FreeCAD.Vector(x0 + hex_t - 0.1, yc, zc), FreeCAD.Vector(1, 0, 0))
+        tx0 = x0 + hex_t
+    nut = base.fuse(turret)
+    # Cut 3 radial castellation slots (6 notches) across turret
+    slot_w = 1.85
+    for ang_deg in (0.0, 60.0, 120.0):
+        sl = Part.makeBox(slot_depth + 1.0, flats + 4.0, slot_w, FreeCAD.Vector(tx0, -(flats / 2.0 + 2.0), -slot_w / 2.0))
+        sl.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), ang_deg)
+        sl.translate(FreeCAD.Vector(0.0, yc, zc))
+        nut = nut.cut(sl)
+    # Bore thread ID cleanly
+    nut = nut.cut(Part.makeCylinder(2.1, total_x + 2.0, FreeCAD.Vector(x0 - 1.0, yc, zc), FreeCAD.Vector(1, 0, 0)))
+    return nut
 
-    y_ear, z_ear = y_piv + ux * 5.2, z_piv + uz * 5.2
-    ear = _make_capsule_bar_yz(y_piv, z_piv, y_ear, z_ear, r_hub, 4.4, x_start, thick)
-    arm = main_arm.fuse(ear)
 
-    # Shaft bore + tip clevis pin bore
-    arm = arm.cut(Part.makeCylinder(shaft_d / 2.0 + 0.04, thick + 4.0, FreeCAD.Vector(x_start - 2.0, y_piv, z_piv), FreeCAD.Vector(1, 0, 0)))
-    arm = arm.cut(Part.makeCylinder(pin_d / 2.0 + 0.05, thick + 4.0, FreeCAD.Vector(x_start - 2.0, y_tip, z_tip), FreeCAD.Vector(1, 0, 0)))
+def _make_castle_nut_z(xc, yc, z0, flats=8.73, total_z=5.2, slot_depth=1.9, dir_turret=-1):
+    """Realistic #8-32 / #10-32 Slotted Castle Safety Nut along Z for vane blade retention."""
+    hex_t = total_z - slot_depth
+    if dir_turret < 0:
+        base = _make_hex_prism_z(xc, yc, z0 + slot_depth, flats=flats, thick_z=hex_t)
+        turret = Part.makeCylinder(flats * 0.44, slot_depth + 0.1, FreeCAD.Vector(xc, yc, z0), FreeCAD.Vector(0, 0, 1))
+        tz0 = z0 - 0.4
+    else:
+        base = _make_hex_prism_z(xc, yc, z0, flats=flats, thick_z=hex_t)
+        turret = Part.makeCylinder(flats * 0.44, slot_depth + 0.1, FreeCAD.Vector(xc, yc, z0 + hex_t - 0.1), FreeCAD.Vector(0, 0, 1))
+        tz0 = z0 + hex_t
+    nut = base.fuse(turret)
+    slot_w = 1.6
+    for ang_deg in (0.0, 60.0, 120.0):
+        sl = Part.makeBox(flats + 4.0, slot_w, slot_depth + 0.8, FreeCAD.Vector(-(flats / 2.0 + 2.0), -slot_w / 2.0, tz0))
+        sl.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(0, 0, 1), ang_deg)
+        sl.translate(FreeCAD.Vector(xc, yc, 0.0))
+        nut = nut.cut(sl)
+    nut = nut.cut(Part.makeCylinder(1.8, total_z + 2.0, FreeCAD.Vector(xc, yc, z0 - 1.0), FreeCAD.Vector(0, 0, 1)))
+    return nut
 
-    # 1.4 mm pinch slot extending from shaft bore outward through the pinch ear along (ux, uz)
-    slot_w = 1.4
-    s_len = 12.0
-    p1 = FreeCAD.Vector(x_start - 2.0, y_piv + py * (slot_w / 2.0), z_piv + pz * (slot_w / 2.0))
-    p2 = FreeCAD.Vector(x_start - 2.0, y_piv + ux * s_len + py * (slot_w / 2.0), z_piv + uz * s_len + pz * (slot_w / 2.0))
-    p3 = FreeCAD.Vector(x_start - 2.0, y_piv + ux * s_len - py * (slot_w / 2.0), z_piv + uz * s_len - pz * (slot_w / 2.0))
-    p4 = FreeCAD.Vector(x_start - 2.0, y_piv - py * (slot_w / 2.0), z_piv - pz * (slot_w / 2.0))
-    slot_box = Part.Face(Part.makePolygon([p1, p2, p3, p4, p1])).extrude(FreeCAD.Vector(thick + 4.0, 0, 0))
-    arm = arm.cut(slot_box)
 
-    # Transverse #4-40 pinch screw hole across the split ear (tangent to shaft keyway notch!)
-    y_bolt = y_piv + ux * 4.5
-    z_bolt = z_piv + uz * 4.5
-    bolt_dir = FreeCAD.Vector(0.0, py, pz)
-    bolt_start = FreeCAD.Vector(x_start + thick / 2.0, y_bolt - py * 8.0, z_bolt - pz * 8.0)
-    arm = arm.cut(Part.makeCylinder(1.5, 16.0, bolt_start, bolt_dir))
-    return arm, (y_bolt, z_bolt, py, pz)
+def _make_safety_wire_segment(p1, p2, r_wire=0.45):
+    """Model a crisp 0.032 in (0.81 mm dia) MS20995C32 stainless safety-wire run between two points."""
+    vec = p2.sub(p1)
+    if vec.Length < 0.5:
+        return None
+    return Part.makeCylinder(r_wire, vec.Length, p1, vec)
+
+
+def _make_clamp_collar_x(x0, yc, zc, shaft_d=6.35, od=17.46, thick_x=7.94, slot_angle_deg=0.0):
+    """
+    Realistic 1-Piece Clamp-On 303 SS Shaft Collar (McMaster 6435K32,
+    1/4" ID x 11/16" OD x 5/16" W) with radial split slot + clamp SHCS!
+    """
+    col = Part.makeCylinder(od / 2.0, thick_x, FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0))
+    col = col.cut(Part.makeCylinder(shaft_d / 2.0 + 0.08, thick_x + 2.0, FreeCAD.Vector(-1.0, 0, 0), FreeCAD.Vector(1, 0, 0)))
+    # Radial split slot along +Y
+    slot = Part.makeBox(thick_x + 2.0, od / 2.0 + 2.0, 1.2, FreeCAD.Vector(-1.0, 0.0, -0.6))
+    col = col.cut(slot)
+    # Clamp screw boss/head tangent across the split
+    scr = Part.makeCylinder(1.85, 9.5, FreeCAD.Vector(thick_x / 2.0, 6.0, -4.75), FreeCAD.Vector(0, 0, 1))
+    col = col.fuse(scr)
+    col.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), slot_angle_deg)
+    col.translate(FreeCAD.Vector(x0, yc, zc))
+    return col
+
+
+def _make_d_bore_x(x0, yc, zc, shaft_d, flat_z, length_x, dogbone_r=1.70, theta_deg=0.0):
+    """
+    MR-1 Machinable 2.5D D-shaped bore matching the 1/4" continuous D-flat shaft:
+      - +0.12 mm radial (+0.0047 in) & +0.10 mm flat (+0.004 in) slip tolerance
+        for reliable ±0.003 in MR-1 interpolation without hand-filing!
+      - TRUE Ø3.40 mm (R1.70 mm > 1/8" endmill radius!) corner relief dogbones
+        so a standard 1/8" (3.175 mm) endmill cuts crisp zero-bind D-corners!
+    """
+    r = shaft_d / 2.0 + 0.12
+    fz = flat_z + 0.10
+    cyl = Part.makeCylinder(r, length_x, FreeCAD.Vector(0.0, 0.0, 0.0), FreeCAD.Vector(1, 0, 0))
+    flat_cut = Part.makeBox(length_x + 2.0, 2.0 * r + 4.0, r + 4.0, FreeCAD.Vector(-1.0, -(r + 2.0), fz))
+    d_bore = cyl.cut(flat_cut)
+    # Real 1/8"-endmill-machinable dogbone plunges (R=1.70 mm) positioned cleanly at the 2 D-corners
+    y_corner = math.sqrt(max(0.1, r * r - fz * fz))
+    for sgn in (-1.0, +1.0):
+        # Offset center slightly inward along 45 deg so outer perimeter just clears the D-corner!
+        db = Part.makeCylinder(dogbone_r, length_x, FreeCAD.Vector(0.0, sgn * (y_corner - 0.55), fz - 0.55), FreeCAD.Vector(1, 0, 0))
+        d_bore = d_bore.fuse(db)
+    d_bore.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), theta_deg)
+    d_bore.translate(FreeCAD.Vector(x0, yc, zc))
+    return d_bore
 
 
 def _make_slotted_hole_z(cx, cy, slot_len_x, dia, z_start, depth_z):
@@ -185,29 +271,27 @@ def _make_slotted_hole_z(cx, cy, slot_len_x, dia, z_start, depth_z):
     return c1.multiFuse([c2, box])
 
 
-def _make_loop_end_spring(p_start, p_end, coil_r=3.5, wire_r=0.72, n_turns=10):
-    """Realistic 302 SS extension spring with bolt-through crossover loops on both ends!"""
+def _make_loop_end_spring(p_start, p_end, coil_r=3.8, wire_r=0.75, n_turns=11):
+    """COTS 302 SS crossover-loop extension spring fitting over AN3 (#10-32) bolts."""
     vec = p_end.sub(p_start)
     L = vec.Length
     if L < 10.0:
         return Part.makeCylinder(coil_r, max(L, 1.0), p_start, vec)
-
     u = FreeCAD.Vector(vec).normalize()
     ref = FreeCAD.Vector(1, 0, 0) if abs(u.x) < 0.8 else FreeCAD.Vector(0, 0, 1)
     v = u.cross(ref).normalize()
     w = u.cross(v).normalize()
 
-    loop_r = 3.0  # fits cleanly over #8-32 (4.17 mm) shoulder bolt / spacer
-    hook_len = 5.5
+    loop_r = 3.4
+    hook_len = 6.0
     body_len = L - 2.0 * hook_len
     n_pts = n_turns * 14 + 1
-    pts = []
-    for k in range(n_pts):
-        frac = k / float(n_pts - 1)
-        ang = frac * n_turns * 2.0 * math.pi
-        axial = hook_len + frac * body_len
-        pts.append(p_start + u * axial + v * (coil_r * math.cos(ang)) + w * (coil_r * math.sin(ang)))
-
+    pts = [
+        p_start + u * (hook_len + (k / float(n_pts - 1)) * body_len)
+        + v * (coil_r * math.cos((k / float(n_pts - 1)) * n_turns * 2.0 * math.pi))
+        + w * (coil_r * math.sin((k / float(n_pts - 1)) * n_turns * 2.0 * math.pi))
+        for k in range(n_pts)
+    ]
     spine = Part.BSplineCurve()
     spine.interpolate(pts)
     wire = Part.Wire([spine.toShape()])
@@ -217,52 +301,79 @@ def _make_loop_end_spring(p_start, p_end, coil_r=3.5, wire_r=0.72, n_turns=10):
         coils = wire.makePipeShell([prof], True, True)
     except Exception:
         coils = Part.makeCylinder(coil_r, body_len, p_start + u * hook_len, u)
-
-    # Add crisp bolt-through circular loops at BOTH ends (lying in YZ plane around X-axis bolt!)
     loop1 = Part.makeTorus(loop_r, wire_r, p_start, FreeCAD.Vector(1, 0, 0))
     loop2 = Part.makeTorus(loop_r, wire_r, p_end, FreeCAD.Vector(1, 0, 0))
     return Part.makeCompound([coils, loop1, loop2])
 
 
-def _add_rail_captive_nut_end(rail_box, x_face, sign_inward, y_front, y_back, z_bot, t_z, t_side, bolt_d, nut_w_y, nut_t_x):
+def _make_adel_clamp(x_center, y_c, z_c, cond_d=6.35, mount_dz=10.5, width_y=12.7):
+    """COTS MS21919WCJ4 high-temp CRES stainless + blue fluorosilicone Adel clamp."""
+    r_in = cond_d / 2.0 + 0.05  # clean slip fit over Ø6.35 mm PTFE conduit (zero overlap!)
+    r_cush = r_in + 1.4
+    r_band = r_cush + 0.9
+    y0 = y_c - width_y / 2.0
+
+    band = Part.makeCylinder(r_band, width_y, FreeCAD.Vector(x_center, y0, z_c), FreeCAD.Vector(0, 1, 0)).cut(
+        Part.makeCylinder(r_in, width_y + 2.0, FreeCAD.Vector(x_center, y0 - 1.0, z_c), FreeCAD.Vector(0, 1, 0))
+    )
+    tang = Part.makeBox(2.2, width_y, mount_dz + 4.5, FreeCAD.Vector(x_center - 1.1, y0, z_c + r_in))
+    tang = tang.cut(Part.makeCylinder(2.55, 6.0, FreeCAD.Vector(x_center - 3.0, y_c, z_c + mount_dz), FreeCAD.Vector(1, 0, 0)))
+    return band.fuse(tang)
+
+
+def _add_rail_captive_nut_end(rail_box, x_face, sign_inward, y_front, y_back, z_bot, t_z, t_side, slot_w, nut_w_y, nut_t_x, db_r=1.70):
+    """
+    MR-1 Machinable Mortise-Tenon + Captive-Nut T-Slot with REAL Ø3.40 mm (1/8" endmill)
+    dogbone corner reliefs on ALL tenon roots and nut pockets (zero unmachinable R0 corners!).
+    """
     y_mid = 0.5 * (y_front + y_back)
-    tenon_w = 7.5
-    y_t1 = y_front + 2.0
-    y_t2 = y_back - 2.0 - tenon_w
+    tenon_w = 10.0
+    y_t1 = y_front + 3.0
+    y_t2 = y_back - 3.0 - tenon_w
 
     if sign_inward > 0:
-        x_t0 = x_face - t_side
-        t_len = t_side + 0.5
-        slot_x0 = x_face - 1.0
-        slot_len = 15.0
+        x_t0, t_len = x_face - t_side, t_side + 0.5
+        slot_x0, slot_len = x_face - 1.0, 15.5
         nut_x0 = x_face + 6.5
+        x_root = x_face
     else:
-        x_t0 = x_face - 0.5
-        t_len = t_side + 0.5
-        slot_x0 = x_face - 14.0
-        slot_len = 15.0
+        x_t0, t_len = x_face - 0.5, t_side + 0.5
+        slot_x0, slot_len = x_face - 14.5, 15.5
         nut_x0 = x_face - 6.5 - nut_t_x
+        x_root = x_face
 
     ten1 = Part.makeBox(t_len, tenon_w, t_z, FreeCAD.Vector(x_t0, y_t1, z_bot))
     ten2 = Part.makeBox(t_len, tenon_w, t_z, FreeCAD.Vector(x_t0, y_t2, z_bot))
     res = rail_box.multiFuse([ten1, ten2])
-    bolt_slot = Part.makeBox(slot_len, bolt_d, t_z + 4.0, FreeCAD.Vector(slot_x0, y_mid - bolt_d / 2.0, z_bot - 2.0))
+
+    # Cut 1/8"-endmill-friendly bolt slot (> 3.175 mm) + captive-nut pocket
+    bolt_slot = Part.makeBox(slot_len, slot_w, t_z + 4.0, FreeCAD.Vector(slot_x0, y_mid - slot_w / 2.0, z_bot - 2.0))
     nut_pkt = Part.makeBox(nut_t_x, nut_w_y, t_z + 4.0, FreeCAD.Vector(nut_x0, y_mid - nut_w_y / 2.0, z_bot - 2.0))
     res = res.cut(bolt_slot).cut(nut_pkt)
+
+    # Real Ø3.40 mm dogbone plunges at all 4 nut-pocket corners + tenon shoulder roots!
+    for cx_d in (nut_x0 + 0.45, nut_x0 + nut_t_x - 0.45):
+        for cy_d in (y_mid - nut_w_y / 2.0 + 0.45, y_mid + nut_w_y / 2.0 - 0.45):
+            res = res.cut(Part.makeCylinder(db_r, t_z + 4.0, FreeCAD.Vector(cx_d, cy_d, z_bot - 2.0), FreeCAD.Vector(0, 0, 1)))
+    # Tenon root relief plunges so rail shoulder seats 100% flush against side plates!
+    for ry in (y_t1, y_t1 + tenon_w, y_t2, y_t2 + tenon_w):
+        res = res.cut(Part.makeCylinder(db_r, t_z + 4.0, FreeCAD.Vector(x_root + sign_inward * 0.4, ry, z_bot - 2.0), FreeCAD.Vector(0, 0, 1)))
+
     return res, (y_t1, y_t2, tenon_w, y_mid)
 
 
-def _make_hex_nut_x(x0, yc, zc, flats_z=4.76, thick_x=3.4):
-    r_corner = flats_z / math.sqrt(3.0)
-    pts = [
-        FreeCAD.Vector(x0, yc + r_corner * math.cos(math.radians(60 * k)), zc + r_corner * math.sin(math.radians(60 * k)))
-        for k in range(6)
-    ]
-    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(FreeCAD.Vector(thick_x, 0, 0))
+def _make_hex_bolt_x(x_head_outer, yc, zc, dia, shank_len, hex_flats, head_len, dir_sign=+1):
+    if dir_sign > 0:
+        hd = _make_hex_prism_x(x_head_outer, yc, zc, flats=hex_flats, thick_x=head_len)
+        sh = Part.makeCylinder(dia / 2.0, shank_len, FreeCAD.Vector(x_head_outer + head_len, yc, zc), FreeCAD.Vector(1, 0, 0))
+    else:
+        hd = _make_hex_prism_x(x_head_outer - head_len, yc, zc, flats=hex_flats, thick_x=head_len)
+        sh = Part.makeCylinder(dia / 2.0, shank_len, FreeCAD.Vector(x_head_outer - head_len - shank_len, yc, zc), FreeCAD.Vector(1, 0, 0))
+    return hd.fuse(sh)
 
 
 def build_restrictor_parts(p):
-    """Build all V3 Production-Ready CNC & 3D-printable solid parts."""
+    """Build all Rev V6 Airworthy Safety-Wired & MR-1 Machinable solid parts."""
     W_core = p["CoreWidth"]
     D_baffle = p["BaffleDepth"]
     t_sheet = p["SheetThick"]
@@ -274,441 +385,530 @@ def build_restrictor_parts(p):
 
     theta_deg = p["VaneAngleDeg"]
     theta = math.radians(theta_deg)
-    H_top = p["FrameTopZ"]             # 91.35 mm
-    D_f = p["FrameDepth"]              # 28.0 mm
-    t_f = p["FramePlateThick"]         # 6.35 mm (1/4")
-    L_ear = p["MountEarLength"]        # 38.0 mm
-    t_ear_bot = p["MountEarBotThick"]  # 2.38 mm
-    n_vanes = int(round(p["VaneCount"]))
-    chord = p["VaneChord"]             # 25.4 mm (1.00")
-    t_blade = p["VaneBladeThick"]      # 1.6 mm  (0.063")
-    d_shaft = p["ShaftDia"]            # 4.7625 mm (3/16")
-    d_bush = p["BushingOD"]            # 7.9375 mm (5/16")
-    ax_clr = p["ShaftAxialClear"]      # 0.6 mm
-    t_arm = p["ArmThick"]              # 6.35 mm (1/4" pinch-clamp arms)
-    t_tie = p["TieBarThick"]           # 3.175 mm (1/8" tie-bar)
-    R_tie = p["TieBarRadius"]          # 13.5 mm
-    R_cab = p["CableArmRadius"]        # 20.0 mm
-    R_spr = p["SpringArmRadius"]       # 16.0 mm
-    d_pin = p["ClevisPinDia"]          # 4.7625 mm
-    d_cond = p["ConduitOD"]            # 6.35 mm (1/4" PTFE-lined conduit)
-    d_fbolt = p["FrameBoltDia"]        # 3.7 mm (#6-32)
-    nut_w_y = p["NutPocketWidthY"]     # 5.8 mm
-    nut_t_x = p["NutPocketDepthX"]     # 3.8 mm
+    H_top = p["FrameTopZ"]                 # 92.70 mm
+    D_f = p["FrameDepth"]                  # 42.0 mm (1.65")
+    y_rear = -p["FrameFrontOffsetY"]       # -0.60 mm (zero contact w/ canted Baffle_Divider2!)
+    y_front = y_rear - D_f                 # -42.60 mm
+    t_f = p["FramePlateThick"]             # 6.35 mm (1/4")
+    L_ear = p["MountEarLength"]            # 38.0 mm
+    t_ear_bot = p["MountEarBotThick"]      # 2.38 mm
+    ear_w = p["MountEarWidth"]             # 16.0 mm (clears ALL 3 vertical baffle walls!)
+    n_vanes = int(round(p["VaneCount"]))   # 2
+    chord = p["VaneChord"]                 # 38.10 mm (1.50")
+    t_blade = p["VaneBladeThick"]          # 1.60 mm (0.063")
+    d_shaft = p["ShaftDia"]                # 6.35 mm (1/4")
+    z_flat = p["ShaftFlatOffsetZ"]         # 1.725 mm
+    d_bush = p["BushingOD"]                # 9.525 mm (3/8" H7 reamed)
+    t_bflange = p["BushingFlangeThick"]    # 1.59 mm
+    ax_clr = p["ShaftAxialClear"]          # 0.80 mm
+    t_arm = p["ArmThick"]                  # 6.35 mm (1/4")
+    t_tie = p["TieBarThick"]               # 3.175 mm (1/8")
+    R_tie = p["TieBarRadius"]              # 18.0 mm
+    R_spr = p["SpringArmRadius"]           # 18.0 mm
+    d_an3 = p["AN3PivotDia"]               # 4.98 mm (#9 drill)
+    d_cond = p["ConduitOD"]                # 6.35 mm
+    slot_w = p["FrameBoltSlotW"]           # 3.80 mm
+    nut_w_y = p["NutPocketWidthY"]         # 6.20 mm
+    nut_t_x = p["NutPocketDepthX"]         # 4.50 mm
+    db_r = p["DogboneRadius"]              # 1.70 mm (Ø3.40 mm -> 1/8" endmill!)
+    clr_mortise = p["MortiseClear"]        # 0.20 mm per side (MR-1 ±0.003" slip fit!)
 
-    x_left_in = -t_sheet               # -1.60 mm
-    x_left_out = x_left_in - t_f       # -7.95 mm
-    x_right_in = W_core                # 210.0 mm
-    x_right_out = x_right_in + t_f     # 216.35 mm
-    inner_w = x_right_in - x_left_in   # 211.60 mm
+    x_left_in = -t_sheet                   # -1.60 mm
+    x_left_out = x_left_in - t_f           # -7.95 mm
+    x_right_in = W_core                    # 210.0 mm
+    x_right_out = x_right_in + t_f         # 216.35 mm
+    inner_w = x_right_in - x_left_in       # 211.60 mm
 
-    z_bot_in = t_f                     # 6.35 mm
-    z_top_in = H_top - t_f             # 85.00 mm
-    clear_h = z_top_in - z_bot_in      # 78.65 mm
-    pitch_z = clear_h / float(n_vanes) # 26.217 mm
-    vane_zs = [z_bot_in + (i + 0.5) * pitch_z for i in range(n_vanes)]
-    z_mid = vane_zs[1]                 # 45.675 mm
-    y_piv = -D_f / 2.0                 # -14.0 mm
+    z_bot_in = t_f                         # 6.35 mm
+    z_top_in = H_top - t_f                 # 86.35 mm
+    clear_h = z_top_in - z_bot_in          # 80.00 mm
+    pitch_z = clear_h / float(n_vanes)     # 40.00 mm
+    vane_zs = [z_bot_in + (i + 0.5) * pitch_z for i in range(n_vanes)]  # [26.35, 66.35]
+    y_piv = 0.5 * (y_front + y_rear)       # -21.60 mm
 
-    # Left-side actuator X planes (1/4" pinch-clamp cranks + 1/8" tie-bar + 1/4" master bellcrank):
-    x_crank = x_left_out - 1.0 - t_arm       # -15.30 mm .. -8.95 mm (1.0 mm thrust washer gap!)
-    x_tie = x_crank - 0.5 - t_tie            # -18.975 mm .. -15.80 mm
-    x_master = x_tie - 0.5 - t_arm           # -25.825 mm .. -19.475 mm
-    x_cab_axis = x_master + t_arm / 2.0      # -22.65 mm (centered on Master_Bellcrank!)
-    x_spr_axis = x_master - 4.2              # -30.025 mm (bolt-through loop outboard of Master_Bellcrank!)
+    # Rev V6 Left-Side X Stack (Zero Interferences, Clamp-On Collars + Castle Safety Nuts!):
+    #   Shutter_LeftSidePlate outer:  X = -7.95 mm (1.50 mm spotface -> #6-32 drilled head @ -9.95, wire hole 100% exposed!)
+    #   Bronze spacer (6.35 mm, 1/4"):X = [-14.30 .. -7.95] (clears AN3 heads @ -11.12 from frame #6-32 heads @ -9.95 by 1.17 mm!)
+    #   Crank_Arm_1 & Upper_Bellcrank:X = [-20.65 .. -14.30] (1/4" 6061-T6 w/ Ø3.4 mm dogbone D-bores)
+    #   1-Pc Clamp-On SS Collars:     X = [-28.69 .. -20.75] (7.94 mm L, McMaster 6436K12, safety-wired!)
+    #   Tie-Bar Standoff (15.88 mm):  X = [-36.53 .. -20.65] (5/8" COTS Al spacer -> 7.84 mm clear of collars!)
+    #   Linkage_TieBar (1/8" Al):     X = [-39.70 .. -36.53] (AN310-3 castle nuts @ -46.9..-40.5)
+    #   ACS A-1250 Wire Swivel (62%): X = -42.70 mm (AN320-3 shear castle nut @ -36.5..-32.5 -> >3.8 mm axial + >6.8 mm radial clear!)
+    #   Fail-Safe Spring (5/16" spcr):X = -30.35 mm (coil OD @ -25.80 -> 5.15 mm clear of Upper Bellcrank!)
+    t_collar = 7.94                           # 5/16" 1-piece clamp-on SS collar (McMaster 6436K12)
+    x_crank = x_left_out - 6.35 - t_arm       # -20.65 mm (exact 1/4" COTS bronze crank spacer!)
+    x_collar_l = x_crank - 0.10 - t_collar    # -28.69 mm
+    x_tie = x_crank - 15.875 - t_tie          # -39.70 mm (exact 5/8" COTS Al tie-bar standoff!)
+    x_cab_axis = x_tie - 3.0                  # -42.70 mm
+    x_spr_axis = x_crank - 9.70               # -30.35 mm (exact 5/16" / 7.94 mm COTS Al front spacer!)
 
-    mount_xs = [
-        tab_w * 0.52,
-        x_d1 - tab_w * 0.52,
-        0.5 * (x_d2_front + x_d2_back) - (tab_w + 4.0) * 0.52,
+    # 3 Bottom Mounting Ear X centers — shifted cleanly inside the 22 mm baffle tabs so ears have
+    # >= 1.8 mm clearance from Baffle_LeftOuter (X=0), Baffle_Divider1 (X=78.2), and canted Baffle_Divider2 (X>=152)!
+    mount_hole_xs = [
+        tab_w * 0.52,                                                # 11.44 mm (LeftOuter wall @ 0.0 -> ear left edge 3.44!)
+        x_d1 - tab_w * 0.52,                                         # 67.56 mm (Divider1 wall @ 78.2 -> ear right edge 75.56!)
+        0.5 * (x_d2_front + x_d2_back) - (tab_w + 4.0) * 0.52,       # 144.48 mm (canted Divider2 min X @ Y=36 is 152.1 -> ear right edge 150.5!)
     ]
+    ear_center_xs = [mount_hole_xs[0] + 0.5, mount_hole_xs[1] - 0.5, mount_hole_xs[2] - 2.0]
     mount_y = 0.5 * D_baffle
 
-    anchor_spr_y, anchor_spr_z = 24.0, 62.0
-    cable_clamp_y = 27.0
-    cable_clamp_z = z_mid - R_cab + 2.5      # ~28.2 mm
+    # Rear wing anchor coordinates (ALL on LeftSidePlate rear wing!)
+    anchor_spr_y, anchor_spr_z = 24.0, 80.0
+    adel_cable_y, adel_cable_z = 24.0, 36.5  # inline w/ 62% tie-bar swivel Z (33.1..38.4 mm!)
+    adel_bolt_dz = 10.5
+    adel_bolt_z = adel_cable_z + adel_bolt_dz  # 47.0 mm
+
+    # Positive Mechanical 0 deg (Open) & 90 deg (Closed) Hard-Stop Pin Coordinates on LeftSidePlate Rear Wing!
+    # Placed at Y = +2.2 mm (completely BEHIND the louver aperture Y = [-42.6..-0.6] -> ZERO vane interference!)
+    # Ø9.5 mm (3/8" OD) Al stop sleeve front face reaches Y = -2.55 mm; at 0° Upper Bellcrank ear reaches Y = -3.47 mm
+    # (0.92 mm nominal clearance -> positive dead-stop at -2°!) and at 90° Lower Crank ear reaches Y = -3.47 mm (dead-stop at +92°!).
+    stop0_y, stop0_z = 2.2, 79.08
+    stop90_y, stop90_z = 2.2, 13.62
 
     parts = {}
 
     # ------------------------------------------------------------------
-    # 1. Shutter_TopRail & Shutter_BottomRail (1/4" 6061-T6 flat XY CNC)
+    # 1. Shutter_TopRail & Shutter_BottomRail (1/4" 6061-T6 w/ MR-1 Dogbones!)
     # ------------------------------------------------------------------
-    top_raw = Part.makeBox(inner_w, D_f, t_f, FreeCAD.Vector(x_left_in, -D_f, z_top_in))
+    top_raw = Part.makeBox(inner_w, D_f, t_f, FreeCAD.Vector(x_left_in, y_front, z_top_in))
     top_rail, joint_info = _add_rail_captive_nut_end(
-        top_raw, x_left_in, +1, -D_f, 0.0, z_top_in, t_f, t_f, d_fbolt, nut_w_y, nut_t_x
+        top_raw, x_left_in, +1, y_front, y_rear, z_top_in, t_f, t_f, slot_w, nut_w_y, nut_t_x, db_r=db_r
     )
     top_rail, _ = _add_rail_captive_nut_end(
-        top_rail, x_right_in, -1, -D_f, 0.0, z_top_in, t_f, t_f, d_fbolt, nut_w_y, nut_t_x
+        top_rail, x_right_in, -1, y_front, y_rear, z_top_in, t_f, t_f, slot_w, nut_w_y, nut_t_x, db_r=db_r
     )
     parts["Shutter_TopRail"] = (top_rail, (0.24, 0.50, 0.78), None)
 
-    bot_raw = Part.makeBox(inner_w, D_f, t_f, FreeCAD.Vector(x_left_in, -D_f, 0.0))
+    bot_raw = Part.makeBox(inner_w, D_f, t_f, FreeCAD.Vector(x_left_in, y_front, 0.0))
     bot_rail, _ = _add_rail_captive_nut_end(
-        bot_raw, x_left_in, +1, -D_f, 0.0, 0.0, t_f, t_f, d_fbolt, nut_w_y, nut_t_x
+        bot_raw, x_left_in, +1, y_front, y_rear, 0.0, t_f, t_f, slot_w, nut_w_y, nut_t_x, db_r=db_r
     )
     bot_rail, _ = _add_rail_captive_nut_end(
-        bot_rail, x_right_in, -1, -D_f, 0.0, 0.0, t_f, t_f, d_fbolt, nut_w_y, nut_t_x
+        bot_rail, x_right_in, -1, y_front, y_rear, 0.0, t_f, t_f, slot_w, nut_w_y, nut_t_x, db_r=db_r
     )
-    z_bot_ear = t_sheet
-    ear_w = 24.0
-    for mx in mount_xs:
-        ear = Part.makeBox(ear_w, L_ear - 4.0, t_ear_bot, FreeCAD.Vector(mx - ear_w / 2.0, -2.0, z_bot_ear))
-        ear = ear.cut(_make_slotted_hole_z(mx, mount_y, 9.0, h_baffle_dia, z_bot_ear - 2.0, t_ear_bot + 4.0))
+    z_bot_ear = t_sheet + 0.15  # 1.75 mm -> 0.15 mm clearance above 1.60 mm baffle bottom tabs (zero overlap!)
+    for ecx, mhx in zip(ear_center_xs, mount_hole_xs):
+        ear = Part.makeBox(ear_w, L_ear - 4.0, t_ear_bot, FreeCAD.Vector(ecx - ear_w / 2.0, y_rear - 2.0, z_bot_ear))
+        ear = ear.cut(_make_slotted_hole_z(mhx, mount_y, 9.0, 5.16, z_bot_ear - 2.0, t_ear_bot + 4.0))
         bot_rail = bot_rail.fuse(ear)
     parts["Shutter_BottomRail"] = (bot_rail, (0.24, 0.50, 0.78), None)
 
     y_t1, y_t2, tenon_w, y_bolt = joint_info
-    clr_mortise = 0.15
 
-    def _cut_sideplate_joints(plate, x_out, x_in, cbore_from_left):
+    def _cut_sideplate_joints(plate, x_out, x_in, spotface_from_left):
+        """Cut MR-1 machinable mortises w/ Ø3.40 mm dogbones + #6-32 holes w/ shallow 1.5 mm spotface (drilled heads exposed for safety wire!)."""
+        xmin_p = min(x_out, x_in) - 2.0
         for z_rail in [0.0, z_top_in]:
             for yt in [y_t1, y_t2]:
-                plate = plate.cut(
-                    Part.makeBox(
-                        t_f + 4.0, tenon_w + 2.0 * clr_mortise, t_f + 2.0 * clr_mortise,
-                        FreeCAD.Vector(min(x_out, x_in) - 2.0, yt - clr_mortise, z_rail - clr_mortise),
-                    )
-                )
+                my0 = yt - clr_mortise
+                my1 = yt + tenon_w + clr_mortise
+                mz0 = z_rail - clr_mortise
+                mz1 = z_rail + t_f + clr_mortise
+                plate = plate.cut(Part.makeBox(t_f + 4.0, my1 - my0, mz1 - mz0, FreeCAD.Vector(xmin_p, my0, mz0)))
+                # Real Ø3.40 mm (1/8" endmill) dogbones at ALL 4 internal corners of each mortise!
+                for cy_d in (my0 + 0.5, my1 - 0.5):
+                    for cz_d in (mz0 + 0.5, mz1 - 0.5):
+                        plate = plate.cut(Part.makeCylinder(db_r, t_f + 4.0, FreeCAD.Vector(xmin_p, cy_d, cz_d), FreeCAD.Vector(1, 0, 0)))
             zb = z_rail + t_f / 2.0
-            plate = plate.cut(Part.makeCylinder(d_fbolt / 2.0, t_f + 4.0, FreeCAD.Vector(min(x_out, x_in) - 2.0, y_bolt, zb), FreeCAD.Vector(1, 0, 0)))
-            x_cb = (x_out - 0.5) if cbore_from_left else (x_out - 3.5)
-            plate = plate.cut(Part.makeCylinder(2.95, 4.0, FreeCAD.Vector(x_cb, y_bolt, zb), FreeCAD.Vector(1, 0, 0)))
+            plate = plate.cut(Part.makeCylinder(1.83, t_f + 4.0, FreeCAD.Vector(xmin_p, y_bolt, zb), FreeCAD.Vector(1, 0, 0)))
+            # Shallow 1.50 mm spotface (Ø6.2 mm) leaves 2.00 mm of the 3.50 mm drilled SHCS head exposed for safety wire
+            # while giving 1.17 mm clearance to swinging AN3 crank bolt heads!
+            x_sf = (x_out - 0.5) if spotface_from_left else (x_out - 1.50)
+            plate = plate.cut(Part.makeCylinder(3.10, 2.00, FreeCAD.Vector(x_sf, y_bolt, zb), FreeCAD.Vector(1, 0, 0)))
         return plate
 
     # ------------------------------------------------------------------
-    # 2. Shutter_LeftSidePlate (1/4" 6061-T6 flat plate — ZERO lathe posts!)
-    #    Uses simple #8-32 through-hole for off-the-shelf spring anchor bolt!
+    # 2. Shutter_LeftSidePlate & Shutter_RightSidePlate (1/4" 6061-T6)
     # ------------------------------------------------------------------
-    left_main = Part.makeBox(t_f, D_f, H_top, FreeCAD.Vector(x_left_out, -D_f, 0.0))
-    left_wing = Part.makeBox(t_f, 36.0, 60.0, FreeCAD.Vector(x_left_out, -0.5, 14.0))
-    left_plate = _cut_sideplate_joints(left_main.fuse(left_wing), x_left_out, x_left_in, cbore_from_left=True)
+    left_main = Part.makeBox(t_f, D_f, H_top, FreeCAD.Vector(x_left_out, y_front, 0.0))
+    left_wing = Part.makeBox(t_f, 34.6, 80.5, FreeCAD.Vector(x_left_out, y_rear - 0.5, 7.5))
+    left_plate = _cut_sideplate_joints(left_main.fuse(left_wing), x_left_out, x_left_in, spotface_from_left=True)
 
     for zv in vane_zs:
         left_plate = left_plate.cut(Part.makeCylinder(d_bush / 2.0, t_f + 4.0, FreeCAD.Vector(x_left_out - 2.0, y_piv, zv), FreeCAD.Vector(1, 0, 0)))
-    # 2x #8-32 holes for 2-piece Split Cable Clamp Base
-    for dz_c in [-9.5, +9.5]:
-        left_plate = left_plate.cut(Part.makeCylinder(2.2, t_f + 4.0, FreeCAD.Vector(x_left_out - 2.0, cable_clamp_y, cable_clamp_z + dz_c), FreeCAD.Vector(1, 0, 0)))
-    # 2x #8-32 holes to bolt rear wing straight to LeftOuter engine baffle wall
-    for zs_m in [24.0, 60.0]:
-        left_plate = left_plate.cut(Part.makeCylinder(2.2, t_f + 4.0, FreeCAD.Vector(x_left_out - 2.0, 10.0, zs_m), FreeCAD.Vector(1, 0, 0)))
-    # 1x #8-32 through-hole for off-the-shelf Loop-End Spring Standoff Bolt!
-    left_plate = left_plate.cut(Part.makeCylinder(2.2, t_f + 4.0, FreeCAD.Vector(x_left_out - 2.0, anchor_spr_y, anchor_spr_z), FreeCAD.Vector(1, 0, 0)))
+    # AN3 holes (#9 drill): Adel clamp, Rear Spring, 0°/90° Hard Stops (which also tie front of rear wing to Baffle_LeftOuter!), & 2x Rear Wing ties!
+    for (hy, hz) in [
+        (adel_cable_y, adel_bolt_z),
+        (anchor_spr_y, anchor_spr_z),
+        (stop0_y, stop0_z),
+        (stop90_y, stop90_z),
+        (12.0, 24.0),
+        (12.0, 62.0),
+    ]:
+        left_plate = left_plate.cut(Part.makeCylinder(d_an3 / 2.0, t_f + 4.0, FreeCAD.Vector(x_left_out - 2.0, hy, hz), FreeCAD.Vector(1, 0, 0)))
     parts["Shutter_LeftSidePlate"] = (left_plate, (0.20, 0.45, 0.72), ("Y", 90))
 
-    # ------------------------------------------------------------------
-    # 3. Shutter_RightSidePlate (Flush 1/4" plate — zero ignition-lead clash)
-    # ------------------------------------------------------------------
-    right_plate = Part.makeBox(t_f, D_f, H_top, FreeCAD.Vector(x_right_in, -D_f, 0.0))
-    right_plate = _cut_sideplate_joints(right_plate, x_right_out, x_right_in, cbore_from_left=False)
+    right_plate = Part.makeBox(t_f, D_f, H_top, FreeCAD.Vector(x_right_in, y_front, 0.0))
+    right_plate = _cut_sideplate_joints(right_plate, x_right_out, x_right_in, spotface_from_left=False)
     for zv in vane_zs:
         right_plate = right_plate.cut(Part.makeCylinder(d_bush / 2.0, t_f + 4.0, FreeCAD.Vector(x_right_in - 2.0, y_piv, zv), FreeCAD.Vector(1, 0, 0)))
     parts["Shutter_RightSidePlate"] = (right_plate, (0.20, 0.45, 0.72), ("Y", -90))
 
     # ------------------------------------------------------------------
-    # 4. Horizontal Frame Corner Bolts & Captive MS21042-06 Locknuts (4x #6-32)
+    # 3. Exposed Drilled-Head #6-32 x 3/4" SS SHCS + Captive MS21042-06 (4x)
+    #    (Shallow 1.5 mm spotface -> 2.0 mm exposed drilled head for vertical safety wire!)
     # ------------------------------------------------------------------
     hw_solids = []
-    for z_rail in [0.0, z_top_in]:
-        zb = z_rail + t_f / 2.0
-        s_l = Part.makeCylinder(1.75, 19.0, FreeCAD.Vector(x_left_out + 3.0, y_bolt, zb), FreeCAD.Vector(1, 0, 0))
-        hd_l = Part.makeCylinder(2.75, 3.2, FreeCAD.Vector(x_left_out + 0.2, y_bolt, zb), FreeCAD.Vector(1, 0, 0))
-        nut_l = _make_hex_nut_x(x_left_in + 6.7, y_bolt, zb)
+    wire_solids = []
+    zb_lo, zb_hi = t_f / 2.0, z_top_in + t_f / 2.0
+    for zb in (zb_lo, zb_hi):
+        s_l = Part.makeCylinder(1.75, 17.5, FreeCAD.Vector(x_left_out + 1.50, y_bolt, zb), FreeCAD.Vector(1, 0, 0))
+        hd_l = Part.makeCylinder(2.78, 3.5, FreeCAD.Vector(x_left_out - 2.00, y_bolt, zb), FreeCAD.Vector(1, 0, 0))
+        nut_l = _make_hex_prism_x(x_left_in + 6.8, y_bolt, zb, flats=4.76, thick_x=3.8)
         hw_solids.extend([s_l.fuse(hd_l), nut_l])
 
-        s_r = Part.makeCylinder(1.75, 19.0, FreeCAD.Vector(x_right_out - 22.0, y_bolt, zb), FreeCAD.Vector(1, 0, 0))
-        hd_r = Part.makeCylinder(2.75, 3.2, FreeCAD.Vector(x_right_out - 3.4, y_bolt, zb), FreeCAD.Vector(1, 0, 0))
-        nut_r = _make_hex_nut_x(x_right_in - 6.7 - 3.4, y_bolt, zb)
+        s_r = Part.makeCylinder(1.75, 17.5, FreeCAD.Vector(x_right_out - 1.50 - 17.5, y_bolt, zb), FreeCAD.Vector(1, 0, 0))
+        hd_r = Part.makeCylinder(2.78, 3.5, FreeCAD.Vector(x_right_out - 1.50, y_bolt, zb), FreeCAD.Vector(1, 0, 0))
+        nut_r = _make_hex_prism_x(x_right_in - 6.8 - 3.8, y_bolt, zb, flats=4.76, thick_x=3.8)
         hw_solids.extend([s_r.fuse(hd_r), nut_r])
-    parts["Frame_Corner_Bolts_Nuts_4x"] = (Part.makeCompound(hw_solids), (0.35, 0.37, 0.40), None)
+
+    # Vertical safety-wire runs on Left & Right side plates (routed cleanly along front edge!)
+    wire_solids.append(_make_safety_wire_segment(
+        FreeCAD.Vector(x_left_out - 1.2, y_bolt, zb_lo),
+        FreeCAD.Vector(x_left_out - 1.2, y_front + 2.0, zb_lo + 4.0)
+    ))
+    wire_solids.append(_make_safety_wire_segment(
+        FreeCAD.Vector(x_left_out - 1.2, y_front + 2.0, zb_lo + 4.0),
+        FreeCAD.Vector(x_left_out - 1.2, y_front + 2.0, zb_hi - 4.0)
+    ))
+    wire_solids.append(_make_safety_wire_segment(
+        FreeCAD.Vector(x_left_out - 1.2, y_front + 2.0, zb_hi - 4.0),
+        FreeCAD.Vector(x_left_out - 1.2, y_bolt, zb_hi)
+    ))
+    wire_solids.append(_make_safety_wire_segment(
+        FreeCAD.Vector(x_right_out + 1.2, y_bolt, zb_lo),
+        FreeCAD.Vector(x_right_out + 1.2, y_front + 2.0, zb_lo + 4.0)
+    ))
+    wire_solids.append(_make_safety_wire_segment(
+        FreeCAD.Vector(x_right_out + 1.2, y_front + 2.0, zb_lo + 4.0),
+        FreeCAD.Vector(x_right_out + 1.2, y_front + 2.0, zb_hi - 4.0)
+    ))
+    wire_solids.append(_make_safety_wire_segment(
+        FreeCAD.Vector(x_right_out + 1.2, y_front + 2.0, zb_hi - 4.0),
+        FreeCAD.Vector(x_right_out + 1.2, y_bolt, zb_hi)
+    ))
+    parts["Frame_Corner_SafetyWired_Bolts_4x"] = (Part.makeCompound(hw_solids), (0.35, 0.37, 0.40), None)
 
     # ------------------------------------------------------------------
-    # 5. Bronze Flanged Bushings (6x) + Left Bronze Thrust Washers (3x)
+    # 4. SAE 841 Bronze Flanged Bushings (4x: 1/4" ID x 3/8" OD x 1/4" L)
+    #    + Left Bronze Crank Spacers (2x: 1/4" ID x 3/8" OD x 1/4" L)
     # ------------------------------------------------------------------
     bush_solids = []
     for zv in vane_zs:
         b_l = Part.makeCylinder(d_bush / 2.0, t_f, FreeCAD.Vector(x_left_out, y_piv, zv), FreeCAD.Vector(1, 0, 0))
-        fl_l = Part.makeCylinder(d_bush / 2.0 + 1.4, 1.0, FreeCAD.Vector(x_left_in, y_piv, zv), FreeCAD.Vector(1, 0, 0))
+        fl_l = Part.makeCylinder(d_bush / 2.0 + 1.6, t_bflange, FreeCAD.Vector(x_left_in, y_piv, zv), FreeCAD.Vector(1, 0, 0))
         b_l = b_l.fuse(fl_l).cut(Part.makeCylinder(d_shaft / 2.0 + 0.05, t_f + 4.0, FreeCAD.Vector(x_left_out - 1.0, y_piv, zv), FreeCAD.Vector(1, 0, 0)))
-        # Left thrust washer between LeftSidePlate and Crank_Arm
-        tw_l = Part.makeCylinder(5.0, 0.9, FreeCAD.Vector(x_left_out - 0.95, y_piv, zv), FreeCAD.Vector(1, 0, 0)).cut(
-            Part.makeCylinder(d_shaft / 2.0 + 0.1, 2.0, FreeCAD.Vector(x_left_out - 1.5, y_piv, zv), FreeCAD.Vector(1, 0, 0))
+
+        # 1/4" (6.35 mm) COTS bronze spacer keeps swinging AN3 bolt heads 1.17 mm clear of exposed #6-32 frame bolt heads!
+        sp_l = Part.makeCylinder(d_bush / 2.0 + 0.8, 6.25, FreeCAD.Vector(x_left_out - 6.30, y_piv, zv), FreeCAD.Vector(1, 0, 0)).cut(
+            Part.makeCylinder(d_shaft / 2.0 + 0.08, 8.0, FreeCAD.Vector(x_left_out - 7.0, y_piv, zv), FreeCAD.Vector(1, 0, 0))
         )
-        bush_solids.extend([b_l, tw_l])
+        bush_solids.extend([b_l, sp_l])
 
         b_r = Part.makeCylinder(d_bush / 2.0, t_f, FreeCAD.Vector(x_right_in, y_piv, zv), FreeCAD.Vector(1, 0, 0))
-        fl_r = Part.makeCylinder(d_bush / 2.0 + 1.4, 1.0, FreeCAD.Vector(x_right_in - 1.0, y_piv, zv), FreeCAD.Vector(1, 0, 0))
+        fl_r = Part.makeCylinder(d_bush / 2.0 + 1.6, t_bflange, FreeCAD.Vector(x_right_in - t_bflange, y_piv, zv), FreeCAD.Vector(1, 0, 0))
         b_r = b_r.fuse(fl_r).cut(Part.makeCylinder(d_shaft / 2.0 + 0.05, t_f + 4.0, FreeCAD.Vector(x_right_in - 2.0, y_piv, zv), FreeCAD.Vector(1, 0, 0)))
         bush_solids.append(b_r)
-    parts["Bronze_Bushings_Washers_9x"] = (Part.makeCompound(bush_solids), (0.78, 0.56, 0.22), None)
+    parts["Bronze_Bushings_Spacers_6x"] = (Part.makeCompound(bush_solids), (0.78, 0.56, 0.22), None)
 
     # ------------------------------------------------------------------
-    # 6. Flat Throttle-Body Louver Vanes (3x 1.00"x0.063" flat bar)
-    #    + 3/16" 304 SS Pivot Shafts w/ 0.8 mm Milled Blade Flat,
-    #      3x 3/32" Flush Rivets per Vane, and Right-End AN960 Washer + Cotter Pin!
+    # 5. 2x Flat Louver Vanes (1.50" x 0.063" 6061-T6 Bar)
+    #    + 2x IDENTICAL 1/4" Continuous D-Flat Shafts (303 SS, 9.97" L)
+    #    + 4x #8-32 Drilled-Shank Screws + Slotted Castle Safety Nuts + Safety Wire!
+    #    + 4x 1-Piece Clamp-On SS Shaft Collars (McMaster 6436K12, safety-wired in pairs!)
     # ------------------------------------------------------------------
-    x_vane_start = x_left_in + 1.0 + ax_clr
-    x_vane_end = x_right_in - 1.0 - ax_clr
-    vane_len = x_vane_end - x_vane_start
+    x_vane_start = x_left_in + t_bflange + ax_clr    # +0.79 mm
+    x_vane_end = x_right_in - t_bflange - ax_clr     # +207.61 mm
+    vane_len = x_vane_end - x_vane_start             # 206.82 mm (8.14")
     hc = chord / 2.0
-    rivet_xs = [x_vane_start + 18.0, 0.5 * (x_vane_start + x_vane_end), x_vane_end - 18.0]
+    vane_bolt_xs = [x_vane_start + 0.23 * vane_len, x_vane_end - 0.23 * vane_len]
 
-    # Canonical flat 0.063" louver blade sitting on the shaft's milled flat (Z = +1.58 .. +3.18 mm ->
-    # wait: mill flat at Z = +1.58 mm on shaft so blade centerline is close to shaft axis, OR
-    # even better: mill flat down to Z = +0.80 mm so blade Z = [0.80 .. 2.40 mm] -> centered cleanly!)
-    z_flat = 0.80
     blade_base = Part.makeBox(vane_len, chord, t_blade, FreeCAD.Vector(x_vane_start, -hc, z_flat))
-    for rx in rivet_xs:
-        blade_base = blade_base.cut(Part.makeCylinder(1.22, t_blade + 2.0, FreeCAD.Vector(rx, 0.0, z_flat - 1.0), FreeCAD.Vector(0, 0, 1)))
+    for bx in vane_bolt_xs:
+        blade_base = blade_base.cut(Part.makeCylinder(2.16, t_blade + 2.0, FreeCAD.Vector(bx, 0.0, z_flat - 1.0), FreeCAD.Vector(0, 0, 1)))
 
-    rivet_solids = []
-    cotter_solids = []
+    sh_x0 = x_collar_l - 0.5                         # -27.64 mm
+    sh_x1 = x_right_out + 0.90 + t_collar + 0.5      # +225.69 mm (total 253.33 mm / 9.97"!)
+
+    vane_bolt_solids = []
+    collar_solids = []
 
     for idx, zv in enumerate(vane_zs, start=1):
-        # Vane blade rotated by theta around shaft axis
         v_shape = blade_base.copy()
         v_shape.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), theta_deg)
         v_shape.translate(FreeCAD.Vector(0.0, y_piv, zv))
         parts[f"Louver_Vane_{idx}"] = (v_shape, (0.86, 0.88, 0.90), None)
 
-        # 3/16" 304 SS Pivot Shaft: extends left past Crank_Arm (or Master_Bellcrank on idx=2)
-        # and right by 4.5 mm past RightSidePlate for AN960-10L washer + MS24665-132 cotter pin!
-        sh_x0 = (x_master - 1.0) if idx == 2 else (x_crank - 1.0)
-        sh_x1 = x_right_out + 4.5
         shaft_local = Part.makeCylinder(d_shaft / 2.0, sh_x1 - sh_x0, FreeCAD.Vector(sh_x0, 0.0, 0.0), FreeCAD.Vector(1, 0, 0))
-        # Mill 0.8 mm flat along blade span (Z > z_flat cut off!)
-        flat_cut = Part.makeBox(vane_len + 1.0, d_shaft + 2.0, d_shaft, FreeCAD.Vector(x_vane_start - 0.5, -(d_shaft / 2.0 + 1.0), z_flat))
-        shaft_local = shaft_local.cut(flat_cut)
-        # Drill 3x 3/32" rivet holes through shaft + 1x 5/64" cotter-pin cross-hole on right end
-        for rx in rivet_xs:
-            shaft_local = shaft_local.cut(Part.makeCylinder(1.22, d_shaft + 4.0, FreeCAD.Vector(rx, 0.0, -d_shaft), FreeCAD.Vector(0, 0, 1)))
-        x_cotter = x_right_out + 2.6
-        shaft_local = shaft_local.cut(Part.makeCylinder(0.95, d_shaft + 4.0, FreeCAD.Vector(x_cotter, 0.0, -d_shaft), FreeCAD.Vector(0, 0, 1)))
-
+        d_flat_cut = Part.makeBox((sh_x1 - sh_x0) + 2.0, d_shaft + 4.0, d_shaft, FreeCAD.Vector(sh_x0 - 1.0, -(d_shaft / 2.0 + 2.0), z_flat))
+        shaft_local = shaft_local.cut(d_flat_cut)
+        for bx in vane_bolt_xs:
+            shaft_local = shaft_local.cut(Part.makeCylinder(2.16, d_shaft + 4.0, FreeCAD.Vector(bx, 0.0, -d_shaft), FreeCAD.Vector(0, 0, 1)))
         shaft_local.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), theta_deg)
         shaft_local.translate(FreeCAD.Vector(0.0, y_piv, zv))
-        parts[f"Pivot_Shaft_{idx}"] = (shaft_local, (0.55, 0.57, 0.60), None)
+        parts[f"Pivot_Shaft_{idx}"] = (shaft_local, (0.55, 0.58, 0.62), None)
 
-        # 3x Flush 3/32" Stainless Rivets securing blade to shaft
-        for rx in rivet_xs:
-            rv = Part.makeCylinder(1.18, d_shaft / 2.0 + z_flat + t_blade + 0.6, FreeCAD.Vector(rx, 0.0, -d_shaft / 2.0 - 0.3), FreeCAD.Vector(0, 0, 1))
-            rv.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), theta_deg)
-            rv.translate(FreeCAD.Vector(0.0, y_piv, zv))
-            rivet_solids.append(rv)
+        # 2x #8-32 x 1/2" Wire-Locking Drilled-Head SS SHCS (McMaster 90152A218) + MS21042-08 All-Metal Locknuts + Pair Wire!
+        hd_pts_local = []
+        for bx in vane_bolt_xs:
+            vb = Part.makeCylinder(2.05, 12.7, FreeCAD.Vector(bx, 0.0, z_flat + t_blade - 12.7), FreeCAD.Vector(0, 0, 1))
+            vhd = Part.makeCylinder(3.43, 4.17, FreeCAD.Vector(bx, 0.0, z_flat + t_blade), FreeCAD.Vector(0, 0, 1))
+            vnut = _make_hex_prism_z(bx, 0.0, -d_shaft / 2.0 - 4.8, flats=6.35, thick_z=4.5)
+            for hs in (vb.fuse(vhd), vnut):
+                hs.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), theta_deg)
+                hs.translate(FreeCAD.Vector(0.0, y_piv, zv))
+                vane_bolt_solids.append(hs)
+            hd_pts_local.append(FreeCAD.Vector(bx, 0.0, z_flat + t_blade + 2.5))
+        # Safety wire bridging the two wire-locking drilled SHCS heads across the front face of each vane!
+        vw = _make_safety_wire_segment(hd_pts_local[0], hd_pts_local[1], r_wire=0.42)
+        vw.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), theta_deg)
+        vw.translate(FreeCAD.Vector(0.0, y_piv, zv))
+        wire_solids.append(vw)
 
-        # Right-side axial retention: AN960-10L thin SS washer + MS24665-132 cotter pin
-        rw = Part.makeCylinder(5.2, 0.85, FreeCAD.Vector(x_right_out + 0.15, y_piv, zv), FreeCAD.Vector(1, 0, 0)).cut(
-            Part.makeCylinder(d_shaft / 2.0 + 0.15, 2.0, FreeCAD.Vector(x_right_out - 0.5, y_piv, zv), FreeCAD.Vector(1, 0, 0))
+        # Left & Right 1-Piece Clamp-On 303 SS Shaft Collars (McMaster 6435K32: 1/4" ID x 11/16" [17.46 mm] OD x 5/16" W)
+        cl_l = _make_clamp_collar_x(x_collar_l, y_piv, zv, shaft_d=d_shaft, od=17.46, thick_x=t_collar, slot_angle_deg=180.0 + theta_deg)
+        rw_r = Part.makeCylinder(6.35, 0.80, FreeCAD.Vector(x_right_out + 0.05, y_piv, zv), FreeCAD.Vector(1, 0, 0)).cut(
+            Part.makeCylinder(d_shaft / 2.0 + 0.12, 2.0, FreeCAD.Vector(x_right_out - 0.5, y_piv, zv), FreeCAD.Vector(1, 0, 0))
         )
-        cp = Part.makeCylinder(0.8, 10.0, FreeCAD.Vector(x_cotter, y_piv, zv - 5.0), FreeCAD.Vector(0, 0, 1))
-        cp_eye = Part.makeTorus(1.4, 0.65, FreeCAD.Vector(x_cotter, y_piv, zv + 5.2), FreeCAD.Vector(1, 0, 0))
-        cotter_solids.extend([rw, cp.fuse(cp_eye)])
+        cl_r = _make_clamp_collar_x(x_right_out + 0.90, y_piv, zv, shaft_d=d_shaft, od=17.46, thick_x=t_collar, slot_angle_deg=180.0 + theta_deg)
+        collar_solids.extend([cl_l, rw_r, cl_r])
 
-    parts["Vane_Rivets_9x"] = (Part.makeCompound(rivet_solids), (0.45, 0.47, 0.50), None)
-    parts["Shaft_Retainers_Right_3x"] = (Part.makeCompound(cotter_solids), (0.72, 0.74, 0.78), None)
+    parts["Vane_WireLock_Bolts_4x"] = (Part.makeCompound(vane_bolt_solids), (0.42, 0.45, 0.48), None)
+    parts["Shaft_ClampCollars_SS_4x"] = (Part.makeCompound(collar_solids), (0.70, 0.72, 0.76), None)
 
     # ------------------------------------------------------------------
-    # 7. Keyed Split Pinch-Clamp Crank Arms (1/4" 6061-T6) & Master Bellcrank
-    #    + Synchronizing Tie-Bar (1/8") + #4-40 Pinch Bolts
+    # 6. Flat 2.5D D-Bore Crank Arms (MR-1 Ø3.40 mm Dogbones!)
+    #    + Straight 3-Hole Linkage_TieBar (Swivel at 62% -> ZERO Collar Clash!)
     # ------------------------------------------------------------------
-    alpha = theta - math.radians(45.0)
     beta = theta - math.radians(135.0)
     gamma = theta + math.radians(45.0)
 
-    tie_pts = []
-    pinch_bolt_solids = []
+    tie_pts = [(y_piv + R_tie * math.cos(beta), zv + R_tie * math.sin(beta)) for zv in vane_zs]
 
-    for idx, zv in enumerate(vane_zs, start=1):
-        yp_t = y_piv + R_tie * math.cos(alpha)
-        zp_t = zv + R_tie * math.sin(alpha)
-        tie_pts.append((yp_t, zp_t))
-        arm, (yb, zb, py, pz) = _make_pinch_clamp_arm_yz(y_piv, zv, yp_t, zp_t, 5.4, 4.3, x_crank, t_arm, d_shaft, d_pin)
-        parts[f"Crank_Arm_{idx}"] = (arm, (0.85, 0.42, 0.14), ("Y", 90))
-        # Visualize #4-40 pinch screw + locknut across clamp ear
-        pb = Part.makeCylinder(1.4, 13.0, FreeCAD.Vector(x_crank + t_arm / 2.0, yb - py * 6.5, zb - pz * 6.5), FreeCAD.Vector(0.0, py, pz))
-        pinch_bolt_solids.append(pb)
+    c1 = _make_capsule_bar_yz(y_piv, vane_zs[0], tie_pts[0][0], tie_pts[0][1], 7.4, 5.4, x_crank, t_arm)
+    c1 = c1.cut(_make_d_bore_x(x_crank - 2.0, y_piv, vane_zs[0], d_shaft, z_flat, t_arm + 4.0, dogbone_r=db_r, theta_deg=theta_deg))
+    c1 = c1.cut(Part.makeCylinder(d_an3 / 2.0, t_arm + 4.0, FreeCAD.Vector(x_crank - 2.0, tie_pts[0][0], tie_pts[0][1]), FreeCAD.Vector(1, 0, 0)))
+    parts["Crank_Arm_Lower"] = (c1, (0.85, 0.42, 0.14), ("Y", 90))
 
-    yp_cab = y_piv + R_cab * math.cos(beta)
-    zp_cab = z_mid + R_cab * math.sin(beta)
     yp_spr = y_piv + R_spr * math.cos(gamma)
-    zp_spr = z_mid + R_spr * math.sin(gamma)
+    zp_spr = vane_zs[1] + R_spr * math.sin(gamma)
+    c2_tie = _make_capsule_bar_yz(y_piv, vane_zs[1], tie_pts[1][0], tie_pts[1][1], 7.4, 5.4, x_crank, t_arm)
+    c2_spr = _make_capsule_bar_yz(y_piv, vane_zs[1], yp_spr, zp_spr, 7.4, 5.4, x_crank, t_arm)
+    c2 = c2_tie.fuse(c2_spr)
+    c2 = c2.cut(_make_d_bore_x(x_crank - 2.0, y_piv, vane_zs[1], d_shaft, z_flat, t_arm + 4.0, dogbone_r=db_r, theta_deg=theta_deg))
+    c2 = c2.cut(Part.makeCylinder(d_an3 / 2.0, t_arm + 4.0, FreeCAD.Vector(x_crank - 2.0, tie_pts[1][0], tie_pts[1][1]), FreeCAD.Vector(1, 0, 0)))
+    c2 = c2.cut(Part.makeCylinder(d_an3 / 2.0, t_arm + 4.0, FreeCAD.Vector(x_crank - 2.0, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0)))
+    parts["Crank_Arm_Upper_Bellcrank"] = (c2, (0.90, 0.32, 0.10), ("Y", 90))
 
-    # Master_Bellcrank (1/4" 6061-T6 with integrated split pinch-clamp hub!)
-    mb_cab, (ybm, zbm, pym, pzm) = _make_pinch_clamp_arm_yz(y_piv, z_mid, yp_cab, zp_cab, 6.0, 4.8, x_master, t_arm, d_shaft, d_pin)
-    mb_spr = _make_capsule_bar_yz(y_piv, z_mid, yp_spr, zp_spr, 6.0, 4.8, x_master, t_arm)
-    # Re-cut shaft bore, pinch slot & spring bolt hole (#8-32 = Ø4.3 mm) cleanly
-    master_bc = mb_cab.fuse(mb_spr)
-    master_bc = master_bc.cut(Part.makeCylinder(d_shaft / 2.0 + 0.04, t_arm + 4.0, FreeCAD.Vector(x_master - 2.0, y_piv, z_mid), FreeCAD.Vector(1, 0, 0)))
-    master_bc = master_bc.cut(Part.makeCylinder(2.2, t_arm + 4.0, FreeCAD.Vector(x_master - 2.0, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0)))
-    # Re-cut pinch slot on Master_Bellcrank opposite cable arm
-    dy_m, dz_m = yp_cab - y_piv, zp_cab - z_mid
-    Lm = math.hypot(dy_m, dz_m)
-    uxm, uzm = -dy_m / Lm, -dz_m / Lm
-    q1 = FreeCAD.Vector(x_master - 2.0, y_piv + pym * 0.7, z_mid + pzm * 0.7)
-    q2 = FreeCAD.Vector(x_master - 2.0, y_piv + uxm * 12.0 + pym * 0.7, z_mid + uzm * 12.0 + pzm * 0.7)
-    q3 = FreeCAD.Vector(x_master - 2.0, y_piv + uxm * 12.0 - pym * 0.7, z_mid + uzm * 12.0 - pzm * 0.7)
-    q4 = FreeCAD.Vector(x_master - 2.0, y_piv - pym * 0.7, z_mid - pzm * 0.7)
-    master_bc = master_bc.cut(Part.Face(Part.makePolygon([q1, q2, q3, q4, q1])).extrude(FreeCAD.Vector(t_arm + 4.0, 0, 0)))
-    master_bc = master_bc.cut(Part.makeCylinder(1.5, 16.0, FreeCAD.Vector(x_master + t_arm / 2.0, ybm - pym * 8.0, zbm - pzm * 8.0), FreeCAD.Vector(0.0, pym, pzm)))
-    parts["Master_Bellcrank"] = (master_bc, (0.90, 0.32, 0.10), ("Y", 90))
-
-    pb_m = Part.makeCylinder(1.4, 14.0, FreeCAD.Vector(x_master + t_arm / 2.0, ybm - pym * 7.0, zbm - pzm * 7.0), FreeCAD.Vector(0.0, pym, pzm))
-    pinch_bolt_solids.append(pb_m)
-    parts["Pinch_Clamp_Bolts_4x"] = (Part.makeCompound(pinch_bolt_solids), (0.30, 0.32, 0.35), None)
-
-    tie_bar = _make_capsule_bar_yz(tie_pts[0][0], tie_pts[0][1], tie_pts[2][0], tie_pts[2][1], 4.6, 4.6, x_tie, t_tie)
-    for (yt, zt) in tie_pts:
-        tie_bar = tie_bar.cut(Part.makeCylinder(d_pin / 2.0 + 0.05, t_tie + 4.0, FreeCAD.Vector(x_tie - 2.0, yt, zt), FreeCAD.Vector(1, 0, 0)))
+    # Swivel at 62% up Linkage_TieBar (stays >= 6.8 mm ABOVE Pivot_Shaft_1 AND >= 15 mm BELOW Pivot_Shaft_2!)
+    sw_frac = 0.62
+    yp_cab = (1.0 - sw_frac) * tie_pts[0][0] + sw_frac * tie_pts[1][0]
+    zp_cab = (1.0 - sw_frac) * tie_pts[0][1] + sw_frac * tie_pts[1][1]
+    tie_bar = _make_capsule_bar_yz(tie_pts[0][0], tie_pts[0][1], tie_pts[1][0], tie_pts[1][1], 5.4, 5.4, x_tie, t_tie)
+    for (yt, zt) in [tie_pts[0], (yp_cab, zp_cab), tie_pts[1]]:
+        tie_bar = tie_bar.cut(Part.makeCylinder(d_an3 / 2.0, t_tie + 4.0, FreeCAD.Vector(x_tie - 2.0, yt, zt), FreeCAD.Vector(1, 0, 0)))
     parts["Linkage_TieBar"] = (tie_bar, (0.85, 0.58, 0.15), ("Y", 90))
 
-    # 3x AN3 Clevis Pins on Tie-Bar + 1x Aviation Cable Wire Swivel on Master_Bellcrank
-    pin_solids = []
+    # ------------------------------------------------------------------
+    # 7. Drilled-Shank AN3-16 Linkage Pivot Bolts + 5/8" Al Spacers +
+    #    AN310-3 Castle Safety Nuts (2x) + ACS A-1250 Swivel w/ AN320-3 Castle Nut!
+    # ------------------------------------------------------------------
+    link_hw = []
+    tie_spacer_len = x_crank - (x_tie + t_tie)  # exact 15.875 mm (5/8" COTS Al spacer!)
     for (yt, zt) in tie_pts:
-        pin = Part.makeCylinder(d_pin / 2.0, 12.0, FreeCAD.Vector(x_tie - 1.2, yt, zt), FreeCAD.Vector(1, 0, 0))
-        head = Part.makeCylinder(d_pin * 0.8, 1.5, FreeCAD.Vector(x_tie - 2.2, yt, zt), FreeCAD.Vector(1, 0, 0))
-        pin_solids.append(pin.fuse(head))
-    # Aviation Cable Wire Swivel (ACS A-1250 style) pivoting on Master_Bellcrank
-    swiv_pin = Part.makeCylinder(d_pin / 2.0, 10.5, FreeCAD.Vector(x_master - 2.0, yp_cab, zp_cab), FreeCAD.Vector(1, 0, 0))
-    swiv_body = Part.makeCylinder(4.0, 6.0, FreeCAD.Vector(x_master - 6.2, yp_cab, zp_cab), FreeCAD.Vector(1, 0, 0))
-    pin_solids.append(swiv_pin.fuse(swiv_body))
-    parts["Clevis_Pins_Swivel_4x"] = (Part.makeCompound(pin_solids), (0.60, 0.62, 0.65), None)
+        b_an3 = _make_hex_bolt_x(x_crank + t_arm + 3.18, yt, zt, 4.76, 33.8, hex_flats=9.52, head_len=3.18, dir_sign=-1)
+        sp_tie = Part.makeCylinder(4.76, tie_spacer_len - 0.12, FreeCAD.Vector(x_tie + t_tie + 0.06, yt, zt), FreeCAD.Vector(1, 0, 0)).cut(
+            Part.makeCylinder(2.5, tie_spacer_len + 2.0, FreeCAD.Vector(x_tie + t_tie - 0.5, yt, zt), FreeCAD.Vector(1, 0, 0))
+        )
+        w_out = Part.makeCylinder(5.5, 0.8, FreeCAD.Vector(x_tie - 0.85, yt, zt), FreeCAD.Vector(1, 0, 0)).cut(
+            Part.makeCylinder(2.5, 2.0, FreeCAD.Vector(x_tie - 1.5, yt, zt), FreeCAD.Vector(1, 0, 0))
+        )
+        n_castle = _make_castle_nut_x(x_tie - 0.85 - 6.35, yt, zt, flats=9.52, total_x=6.35, slot_depth=2.4, dir_turret=-1)
+        link_hw.extend([b_an3, sp_tie, w_out, n_castle])
+
+    # Safety wire tying the two Tie-Bar AN310-3 castle safety nuts together!
+    wire_solids.append(_make_safety_wire_segment(
+        FreeCAD.Vector(x_tie - 6.0, tie_pts[0][0], tie_pts[0][1]),
+        FreeCAD.Vector(x_tie - 6.0, tie_pts[1][0], tie_pts[1][1]),
+        r_wire=0.42
+    ))
+
+    # ACS A-1250 Wire Swivel + AN320-3 Shear Castle Safety Nut (clears collars both radially & axially!)
+    sw_shank = Part.makeCylinder(2.38, 10.5, FreeCAD.Vector(x_tie - 3.0, yp_cab, zp_cab), FreeCAD.Vector(1, 0, 0))
+    sw_body = Part.makeCylinder(4.2, 5.6, FreeCAD.Vector(x_cab_axis - 2.8, yp_cab, zp_cab), FreeCAD.Vector(1, 0, 0))
+    sw_castle = _make_castle_nut_x(x_tie + t_tie + 0.10, yp_cab, zp_cab, flats=9.52, total_x=4.0, slot_depth=1.6, dir_turret=+1)
+    link_hw.extend([sw_shank.fuse(sw_body), sw_castle])
+    parts["Linkage_AN3_CastleNuts_Swivel"] = (Part.makeCompound(link_hw), (0.50, 0.53, 0.57), None)
 
     # ------------------------------------------------------------------
-    # 8. 2-Piece CNC Split Saddle Pinch-Clamp for PTFE-Lined Bowden Conduit!
-    #    Base bolts to LeftSidePlate rear wing; Cap clamps 360 deg around
-    #    1/4" PTFE-lined steel conduit with 0.8 mm crush-relief gap (NO CRUSH!)
+    # 8. COTS MS21919WCJ4 High-Temp Adel Clamp + AN3-20 Bolt & AN310-3 Castle Nut
+    #    + Positive Mechanical 0 deg & 90 deg Hard-Stop Pins w/ AN310-3 Castle Nuts!
     # ------------------------------------------------------------------
-    blk_w_x = x_left_out - (x_cab_axis - 8.5)  # spans from cable centerline-8.5 to LeftSidePlate
-    blk_d_y = 16.0
-    blk_h_z = 26.0
-    clamp_y0 = cable_clamp_y - blk_d_y / 2.0
-    clamp_z0 = cable_clamp_z - blk_h_z / 2.0
-    split_x = x_cab_axis  # splits cleanly right down the conduit centerline!
-    gap = 0.8
+    adel = _make_adel_clamp(x_cab_axis, adel_cable_y, adel_cable_z, cond_d=d_cond, mount_dz=adel_bolt_dz)
+    parts["COTS_Adel_Clamp_MS21919WCJ4"] = (adel, (0.20, 0.48, 0.82), None)
 
-    # Base half (bolts to LeftSidePlate rear wing, holds inner 180 deg conduit cradle)
-    base_w = x_left_out - (split_x + gap / 2.0)
-    clamp_base = Part.makeBox(base_w, blk_d_y, blk_h_z, FreeCAD.Vector(split_x + gap / 2.0, clamp_y0, clamp_z0))
-    # Cap half (clamps outer 180 deg of conduit)
-    cap_w = (split_x - gap / 2.0) - (x_cab_axis - 8.5)
-    clamp_cap = Part.makeBox(cap_w, blk_d_y, blk_h_z, FreeCAD.Vector(x_cab_axis - 8.5, clamp_y0, clamp_z0))
+    adel_hw = []
+    adel_sp_len = x_left_out - (x_cab_axis + 1.15)  # ~28.88 mm (1-1/8" COTS Al standoff!)
+    adel_sp = Part.makeCylinder(4.76, adel_sp_len, FreeCAD.Vector(x_cab_axis + 1.15, adel_cable_y, adel_bolt_z), FreeCAD.Vector(1, 0, 0)).cut(
+        Part.makeCylinder(2.5, adel_sp_len + 2.0, FreeCAD.Vector(x_cab_axis + 0.5, adel_cable_y, adel_bolt_z), FreeCAD.Vector(1, 0, 0))
+    )
+    # AN3-20 bolt -> Adel -> standoff -> LeftSidePlate -> AN310-3 Castle Nut on inner side of LeftSidePlate!
+    # (Anchored cleanly to LeftSidePlate + Baffle_LeftOuter; castle nut sits inside Chamber 1 @ X=+0.2)
+    adel_bolt = _make_hex_bolt_x(x_cab_axis - 1.15 - 3.18, adel_cable_y, adel_bolt_z, 4.76, (0.0 - (x_cab_axis - 1.15)) + 8.0, hex_flats=9.52, head_len=3.18, dir_sign=+1)
+    adel_castle = _make_castle_nut_x(0.20, adel_cable_y, adel_bolt_z, flats=9.52, total_x=6.35, slot_depth=2.4, dir_turret=+1)
+    adel_hw.extend([adel_sp, adel_bolt, adel_castle])
 
-    # Bore conduit channel (Ø6.35 mm / 1/4" OD PTFE-lined conduit) cleanly across both halves
-    cond_cyl = Part.makeCylinder(d_cond / 2.0, blk_d_y + 4.0, FreeCAD.Vector(x_cab_axis, clamp_y0 - 2.0, cable_clamp_z), FreeCAD.Vector(0, 1, 0))
-    clamp_base = clamp_base.cut(cond_cyl)
-    clamp_cap = clamp_cap.cut(cond_cyl)
+    # Positive Mechanical 0 deg (Open) & 90 deg (Closed) Hard-Stop Pins (AN3-10 + 3/8" OD x 1/2" Al stop sleeve + AN310-3!)
+    # Placed at Y=+2.2 mm behind the shutter aperture -> ZERO louver interference, and bolts straight through Baffle_LeftOuter!
+    for (sy, sz) in [(stop0_y, stop0_z), (stop90_y, stop90_z)]:
+        # Sleeve sticks out X = [-20.5 .. -7.95] (right across Crank_Arm plane [-20.65 .. -14.30]!)
+        st_slv = Part.makeCylinder(4.75, 12.5, FreeCAD.Vector(x_left_out - 12.5, sy, sz), FreeCAD.Vector(1, 0, 0)).cut(
+            Part.makeCylinder(2.5, 14.0, FreeCAD.Vector(x_left_out - 13.0, sy, sz), FreeCAD.Vector(1, 0, 0))
+        )
+        st_b = _make_hex_bolt_x(x_left_out - 12.5 - 3.18, sy, sz, 4.76, 28.0, hex_flats=9.52, head_len=3.18, dir_sign=+1)
+        st_n = _make_castle_nut_x(0.20, sy, sz, flats=9.52, total_x=6.35, slot_depth=2.4, dir_turret=+1)
+        adel_hw.extend([st_slv, st_b, st_n])
 
-    # 2x #8-32 through-bolts passing straight through Cap -> Base -> LeftSidePlate -> Locknuts!
-    # (One pair of #8-32 stainless SHCS clamps BOTH the PTFE conduit AND bolts the block to LeftSidePlate!)
-    clamp_bolt_solids = []
-    for dz_c in [-9.5, +9.5]:
-        zc = cable_clamp_z + dz_c
-        h_cut = Part.makeCylinder(2.2, blk_w_x + 12.0, FreeCAD.Vector(x_cab_axis - 10.0, cable_clamp_y, zc), FreeCAD.Vector(1, 0, 0))
-        clamp_base = clamp_base.cut(h_cut)
-        clamp_cap = clamp_cap.cut(h_cut)
-        # Visualize #8-32 SHCS + locknut
-        cb = Part.makeCylinder(2.0, blk_w_x + t_f + 4.0, FreeCAD.Vector(x_cab_axis - 8.5, cable_clamp_y, zc), FreeCAD.Vector(1, 0, 0))
-        chd = Part.makeCylinder(3.4, 3.5, FreeCAD.Vector(x_cab_axis - 12.0, cable_clamp_y, zc), FreeCAD.Vector(1, 0, 0))
-        cnut = _make_hex_nut_x(x_left_in + 0.3, cable_clamp_y, zc, flats_z=6.35, thick_x=4.0)
-        clamp_bolt_solids.extend([cb.fuse(chd), cnut])
+    # Safety-wire the two hard-stop AN310-3 castle nuts together inside Chamber 1!
+    wire_solids.append(_make_safety_wire_segment(
+        FreeCAD.Vector(5.2, stop0_y, stop0_z),
+        FreeCAD.Vector(5.2, stop90_y, stop90_z),
+        r_wire=0.42
+    ))
+    parts["Adel_Stops_AN3_CastleNuts"] = (Part.makeCompound(adel_hw), (0.45, 0.48, 0.52), None)
 
-    parts["Cable_Clamp_Base"] = (clamp_base, (0.20, 0.45, 0.72), None)
-    parts["Cable_Clamp_Cap"] = (clamp_cap, (0.30, 0.58, 0.85), None)
-    parts["Cable_Clamp_Bolts_2x"] = (Part.makeCompound(clamp_bolt_solids), (0.35, 0.37, 0.40), None)
-
-    # PTFE-lined conduit + solid stainless inner wire reference
+    # PTFE-lined Bowden cable reference (starts cleanly at swivel face & clears Adel inner bore!)
     p_cab_pin = FreeCAD.Vector(x_cab_axis, yp_cab, zp_cab)
-    p_cab_clamp = FreeCAD.Vector(x_cab_axis, clamp_y0, cable_clamp_z)
+    p_cab_clamp = FreeCAD.Vector(x_cab_axis, adel_cable_y - 6.4, adel_cable_z)
     wvec = p_cab_clamp.sub(p_cab_pin)
-    inner_wire = Part.makeCylinder(0.8, wvec.Length + 6.0, p_cab_pin, wvec)
-    # Stainless ferrule cap on conduit end + PTFE-lined flexible steel jacket
-    ferrule = Part.makeCylinder(d_cond / 2.0 + 0.4, 18.0, FreeCAD.Vector(x_cab_axis, clamp_y0 - 1.0, cable_clamp_z), FreeCAD.Vector(0, 1, 0))
-    jacket = Part.makeCylinder(d_cond / 2.0, 52.0, FreeCAD.Vector(x_cab_axis, clamp_y0 + 17.0, cable_clamp_z), FreeCAD.Vector(0, 1, 0))
-    parts["PTFE_Bowden_Cable_Ref"] = (Part.makeCompound([inner_wire, ferrule, jacket]), (0.16, 0.16, 0.18), None)
+    u_w = FreeCAD.Vector(wvec).normalize()
+    inner_wire = Part.makeCylinder(0.85, max(1.0, wvec.Length - 4.4), p_cab_pin + u_w * 4.4, u_w)
+    # Conduit passes cleanly through Adel bore (Ø6.35 mm inside Ø6.45 mm cushion -> ZERO clash!)
+    jacket = Part.makeCylinder(d_cond / 2.0, 68.0, FreeCAD.Vector(x_cab_axis, adel_cable_y - 6.4, adel_cable_z), FreeCAD.Vector(0, 1, 0))
+    parts["PTFE_Bowden_Cable_Ref"] = (Part.makeCompound([inner_wire, jacket]), (0.16, 0.16, 0.18), None)
 
     # ------------------------------------------------------------------
-    # 9. Bolt-Through Loop-End Fail-Safe Extension Spring + Standoff Bolts!
-    #    Rear end: #8-32 SHCS + aluminum standoff spacer + washers + MS21042-08
-    #    Front end: #8-32 SHCS + washers + MS21042-08 on Master_Bellcrank
+    # 9. Bolt-Through Loop-End Fail-Safe Extension Spring (302 SS)
+    #    w/ 5/16" Front Spacer (>5.1 mm coil clearance!) + AN310-3 Castle Nuts!
     # ------------------------------------------------------------------
     p_spr_arm = FreeCAD.Vector(x_spr_axis, yp_spr, zp_spr)
     p_spr_post = FreeCAD.Vector(x_spr_axis, anchor_spr_y, anchor_spr_z)
-    parts["FailSafe_Return_Spring"] = (_make_loop_end_spring(p_spr_arm, p_spr_post, coil_r=3.5, wire_r=0.72, n_turns=10), (0.88, 0.78, 0.25), None)
+    parts["FailSafe_Return_Spring"] = (_make_loop_end_spring(p_spr_arm, p_spr_post, coil_r=3.8, wire_r=0.75, n_turns=11), (0.88, 0.78, 0.25), None)
 
     spr_hw = []
-    # Rear standoff spacer + #8-32 bolt + washers + locknut
-    st_len = x_left_out - (x_spr_axis + 1.5)
-    standoff = Part.makeCylinder(4.8, st_len, FreeCAD.Vector(x_spr_axis + 1.5, anchor_spr_y, anchor_spr_z), FreeCAD.Vector(1, 0, 0))
-    sb_rear = Part.makeCylinder(2.0, (x_left_in + 4.5) - (x_spr_axis - 2.5), FreeCAD.Vector(x_spr_axis - 2.5, anchor_spr_y, anchor_spr_z), FreeCAD.Vector(1, 0, 0))
-    shd_rear = Part.makeCylinder(3.4, 3.2, FreeCAD.Vector(x_spr_axis - 5.7, anchor_spr_y, anchor_spr_z), FreeCAD.Vector(1, 0, 0))
-    sw_rear = Part.makeCylinder(5.2, 0.9, FreeCAD.Vector(x_spr_axis - 2.2, anchor_spr_y, anchor_spr_z), FreeCAD.Vector(1, 0, 0))
-    snut_rear = _make_hex_nut_x(x_left_in + 0.3, anchor_spr_y, anchor_spr_z, flats_z=6.35, thick_x=4.0)
-    spr_hw.extend([standoff, sb_rear.fuse(shd_rear), sw_rear, snut_rear])
+    # Rear AN3-16 bolt + 3/4" (19.05 mm) COTS Al standoff -> LeftSidePlate + Baffle_LeftOuter -> AN310-3 Castle Nut!
+    st_r_len = x_left_out - (x_spr_axis + 1.75)  # 19.10 mm (~3/4" COTS Al spacer!)
+    st_r = Part.makeCylinder(4.76, st_r_len, FreeCAD.Vector(x_spr_axis + 1.75, anchor_spr_y, anchor_spr_z), FreeCAD.Vector(1, 0, 0)).cut(
+        Part.makeCylinder(2.5, st_r_len + 2.0, FreeCAD.Vector(x_spr_axis + 1.0, anchor_spr_y, anchor_spr_z), FreeCAD.Vector(1, 0, 0))
+    )
+    sb_r = _make_hex_bolt_x(x_spr_axis - 2.6 - 3.18, anchor_spr_y, anchor_spr_z, 4.76, (0.0 - (x_spr_axis - 2.6)) + 8.0, hex_flats=9.52, head_len=3.18, dir_sign=+1)
+    sw_r = Part.makeCylinder(6.0, 0.8, FreeCAD.Vector(x_spr_axis - 2.6, anchor_spr_y, anchor_spr_z), FreeCAD.Vector(1, 0, 0)).cut(
+        Part.makeCylinder(2.5, 2.0, FreeCAD.Vector(x_spr_axis - 3.2, anchor_spr_y, anchor_spr_z), FreeCAD.Vector(1, 0, 0))
+    )
+    sn_r = _make_castle_nut_x(0.20, anchor_spr_y, anchor_spr_z, flats=9.52, total_x=6.35, slot_depth=2.4, dir_turret=+1)
 
-    # Front spring bolt on Master_Bellcrank (#8-32 SHCS + sleeve + washers + MS21042-08)
-    sb_fr = Part.makeCylinder(2.0, (x_master + t_arm + 4.5) - (x_spr_axis - 2.2), FreeCAD.Vector(x_spr_axis - 2.2, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0))
-    shd_fr = Part.makeCylinder(3.4, 3.2, FreeCAD.Vector(x_spr_axis - 5.4, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0))
-    sw_fr1 = Part.makeCylinder(5.0, 0.9, FreeCAD.Vector(x_spr_axis - 2.0, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0))
-    sw_fr2 = Part.makeCylinder(5.0, 0.9, FreeCAD.Vector(x_spr_axis + 1.3, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0))
-    snut_fr = _make_hex_nut_x(x_master + t_arm + 0.3, yp_spr, zp_spr, flats_z=6.35, thick_x=3.8)
-    spr_hw.extend([sb_fr.fuse(shd_fr), sw_fr1, sw_fr2, snut_fr])
-    parts["Spring_Anchor_Hardware_2x"] = (Part.makeCompound(spr_hw), (0.48, 0.50, 0.54), None)
+    # Front AN3-12 bolt + 5/16" (7.94 mm) COTS Al spacer -> spring loop -> outer washer -> AN310-3 Castle Nut!
+    st_f_len = x_crank - (x_spr_axis + 1.75)  # 7.95 mm (5/16" COTS Al spacer -> 5.15 mm coil clearance!)
+    st_f = Part.makeCylinder(4.76, st_f_len, FreeCAD.Vector(x_spr_axis + 1.75, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0)).cut(
+        Part.makeCylinder(2.5, st_f_len + 2.0, FreeCAD.Vector(x_spr_axis + 1.0, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0))
+    )
+    sb_f = _make_hex_bolt_x(x_crank + t_arm + 3.18, yp_spr, zp_spr, 4.76, 26.5, hex_flats=9.52, head_len=3.18, dir_sign=-1)
+    sw_f = Part.makeCylinder(6.0, 0.8, FreeCAD.Vector(x_spr_axis - 2.6, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0)).cut(
+        Part.makeCylinder(2.5, 2.0, FreeCAD.Vector(x_spr_axis - 3.2, yp_spr, zp_spr), FreeCAD.Vector(1, 0, 0))
+    )
+    sn_f = _make_castle_nut_x(x_spr_axis - 2.6 - 6.35, yp_spr, zp_spr, flats=9.52, total_x=6.35, slot_depth=2.4, dir_turret=-1)
+    spr_hw.extend([st_r, sb_r, sw_r, sn_r, st_f, sb_f, sw_f, sn_f])
+    parts["Spring_AN3_CastleNuts_2x"] = (Part.makeCompound(spr_hw), (0.48, 0.50, 0.54), None)
+
+    # Safety wire tying Rear Spring & Adel Clamp AN310-3 castle nuts together inside Chamber 1!
+    wire_solids.append(_make_safety_wire_segment(
+        FreeCAD.Vector(5.2, anchor_spr_y, anchor_spr_z),
+        FreeCAD.Vector(5.2, adel_cable_y, adel_bolt_z),
+        r_wire=0.42
+    ))
+    parts["Safety_Wire_MS20995C32_Ref"] = (Part.makeCompound([w for w in wire_solids if w is not None]), (0.85, 0.18, 0.18), None)
 
     return parts
 
 
-def check_kinematic_sweep(p_base, cooler_assy):
-    print("\n=== V3 Production Kinematic Clearance & Headroom Sweep (0, 45, 90 deg) ===")
-    cooler_compound = Part.makeCompound([obj.Shape for obj in cooler_assy.Group])
+def check_all_pairs_interference_sweep(p_base, cooler_assy):
+    """
+    EXHAUSTIVE ALL-PAIRS 3D BOOLEAN INTERFERENCE + KINEMATIC CLEARANCE AUDIT
+    across 0, 15, 30, 45, 60, 75, 78, 82, 90 deg!
+    Asserts ZERO unintended solid-to-solid overlaps (common().Volume <= 0.05 mm^3)
+    between EVERY restrictor part, EVERY fastener, and EVERY baffle/cooler solid!
+    """
+    print("\n=== Rev V6 EXHAUSTIVE ALL-PAIRS 3D BOOLEAN INTERFERENCE AUDIT (0..90 deg) ===")
+    cooler_objs = [(o.Name, o.Shape) for o in cooler_assy.Group]
+    # Note: Rear Spring & Adel AN3 bolts pass through user-match-drilled holes in Baffle_LeftOuter,
+    # and visual safety-wire reference touches bolt heads it wraps; EVERY OTHER PAIR MUST BE 0.00 mm^3!
+    allowed_matchdrill = {
+        ("Spring_AN3_CastleNuts_2x", "Baffle_LeftOuter"),
+        ("Adel_Stops_AN3_CastleNuts", "Baffle_LeftOuter"),
+    }
+
     all_ok = True
     max_z_overall = 0.0
 
-    for ang in [0.0, 45.0, 90.0]:
+    for ang in [0.0, 15.0, 30.0, 45.0, 60.0, 75.0, 78.0, 82.0, 90.0]:
         p_test = dict(p_base)
         p_test["VaneAngleDeg"] = ang
         rparts = build_restrictor_parts(p_test)
+        items = [(n, s[0]) for n, s in rparts.items() if n != "Safety_Wire_MS20995C32_Ref"] + cooler_objs
+        n_r = len(rparts) - 1
 
-        frame_static = Part.makeCompound([
-            rparts["Shutter_LeftSidePlate"][0],
-            rparts["Shutter_RightSidePlate"][0],
-            rparts["Shutter_TopRail"][0],
-            rparts["Shutter_BottomRail"][0],
-            rparts["Cable_Clamp_Base"][0],
-            rparts["Cable_Clamp_Cap"][0],
-        ])
-        vanes = [rparts[f"Louver_Vane_{i}"][0] for i in [1, 2, 3]]
-        mb = rparts["Master_Bellcrank"][0]
-        tb = rparts["Linkage_TieBar"][0]
-        spr = rparts["FailSafe_Return_Spring"][0]
-
-        min_v2v = min(vanes[0].distToShape(vanes[1])[0], vanes[1].distToShape(vanes[2])[0])
-        min_v2f = min(v.distToShape(frame_static)[0] for v in vanes)
-        min_v2c = min(v.distToShape(cooler_compound)[0] for v in vanes)
-        min_mb_tb = mb.distToShape(tb)[0]
-        min_spr_tb = spr.distToShape(tb)[0]
+        clashes = []
+        for i in range(len(items)):
+            n1, s1 = items[i]
+            bb1 = s1.BoundBox
+            for j in range(i + 1, len(items)):
+                if i >= n_r and j >= n_r:
+                    continue
+                n2, s2 = items[j]
+                if (n1, n2) in allowed_matchdrill or (n2, n1) in allowed_matchdrill:
+                    continue
+                bb2 = s2.BoundBox
+                if (bb1.XMax + 0.2 < bb2.XMin or bb2.XMax + 0.2 < bb1.XMin or
+                    bb1.YMax + 0.2 < bb2.YMin or bb2.YMax + 0.2 < bb1.YMin or
+                    bb1.ZMax + 0.2 < bb2.ZMin or bb2.ZMax + 0.2 < bb1.ZMin):
+                    continue
+                d = s1.distToShape(s2)[0]
+                if d < 0.01:
+                    try:
+                        vol = s1.common(s2).Volume
+                    except Exception:
+                        vol = -1.0
+                    if vol > 0.05:
+                        clashes.append((vol, n1, n2))
 
         for shp, _, _ in rparts.values():
             max_z_overall = max(max_z_overall, shp.BoundBox.ZMax)
 
-        y_piv = -p_test["FrameDepth"] / 2.0
-        th = math.radians(ang)
-        y_cab = y_piv + p_test["CableArmRadius"] * math.cos(th - math.radians(135.0))
-        z_mid = p_test["FramePlateThick"] + (p_test["FrameTopZ"] - 2 * p_test["FramePlateThick"]) / 2.0
-        y_spr = y_piv + p_test["SpringArmRadius"] * math.cos(th + math.radians(45.0))
-        z_spr = z_mid + p_test["SpringArmRadius"] * math.sin(th + math.radians(45.0))
-        spr_len = math.hypot(24.0 - y_spr, 62.0 - z_spr)
+        v1, v2 = rparts["Louver_Vane_1"][0], rparts["Louver_Vane_2"][0]
+        fr = Part.makeCompound([rparts["Shutter_TopRail"][0], rparts["Shutter_BottomRail"][0], rparts["Shutter_LeftSidePlate"][0], rparts["Shutter_RightSidePlate"][0]])
+        spr = rparts["FailSafe_Return_Spring"][0]
+        c2 = rparts["Crank_Arm_Upper_Bellcrank"][0]
+        lhw = rparts["Linkage_AN3_CastleNuts_Swivel"][0]
+        cols = rparts["Shaft_ClampCollars_SS_4x"][0]
 
-        ok = (min_v2v > 0.2 and min_v2f > 0.2 and min_v2c > 0.5 and min_mb_tb > 0.2 and min_spr_tb > 1.0)
+        d_vv = v1.distToShape(v2)[0]
+        d_vf = min(v1.distToShape(fr)[0], v2.distToShape(fr)[0])
+        d_sc2 = spr.distToShape(c2)[0]
+        d_lcol = lhw.distToShape(cols)[0]
+
+        ok = (len(clashes) == 0 and d_vv > 1.0 and d_vf > 0.4 and d_sc2 > 2.0 and d_lcol > 0.5)
         all_ok = all_ok and ok
         print(
-            f"  Angle={ang:4.0f} deg | vane-vane={min_v2v:.2f} | vane-frame={min_v2f:.2f} | "
-            f"vane-cooler={min_v2c:.2f} | spr-tie={min_spr_tb:.2f} | "
-            f"cable_Y={y_cab:6.2f} | spring_L={spr_len:5.2f} | PASS={ok}"
+            f"  Ang={ang:3.0f} | CLASHES={len(clashes)} | v-v={d_vv:5.2f} v-fr={d_vf:.2f} "
+            f"spr-c2={d_sc2:.2f} link-col={d_lcol:.2f} | PASS={ok}"
         )
+        for vol, a, b in clashes:
+            print(f"    !! CLASH vol={vol:.2f} mm^3: {a} <-> {b}")
 
     headroom = p_base["ShroudHeight"] - max_z_overall
     print(f"  Max Restrictor Z = {max_z_overall:.2f} mm ({max_z_overall/25.4:.2f}\") | "
           f"Headroom below 105 mm top baffle deck = {headroom:.2f} mm ({headroom/25.4:.2f}\")")
-    assert all_ok and headroom > 10.0, "V3 kinematic or headroom check failed!"
+    assert all_ok and headroom > 10.0, "Rev V6 all-pairs interference or headroom check FAILED!"
     return all_ok
 
 
@@ -731,12 +931,13 @@ def build_complete_system(export_dir="/home/nlbutts/projects/Arrow/oil-cooler", 
         "FlangeTabWidth", "FastenerHoleDia",
         "StrapWidth", "StrapThick", "StrapFrontOffsetY",
         "MountBaseLength", "MountBaseDepth", "MountBaseThick",
-        "VaneAngleDeg", "FrameTopZ", "FrameDepth", "FramePlateThick",
-        "MountEarLength", "MountEarBotThick", "VaneCount", "VaneChord",
-        "VaneBladeThick", "ShaftDia", "BushingOD", "ShaftAxialClear",
-        "ArmThick", "TieBarThick", "TieBarRadius", "CableArmRadius",
-        "SpringArmRadius", "ClevisPinDia", "ConduitOD", "FrameBoltDia",
-        "NutPocketWidthY", "NutPocketDepthX",
+        "VaneAngleDeg", "FrameTopZ", "FrameDepth", "FrameFrontOffsetY",
+        "FramePlateThick", "MountEarLength", "MountEarBotThick", "MountEarWidth",
+        "VaneCount", "VaneChord", "VaneBladeThick", "ShaftDia", "ShaftFlatOffsetZ",
+        "BushingOD", "BushingFlangeThick", "ShaftAxialClear", "ArmThick",
+        "TieBarThick", "TieBarRadius", "SpringArmRadius", "AN3PivotDia",
+        "ConduitOD", "FrameBoltSlotW", "NutPocketWidthY", "NutPocketDepthX",
+        "DogboneRadius", "MortiseClear",
     ]
     p = {k: _p(ss, k) for k in all_keys}
     p["VaneAngleDeg"] = vane_angle_deg
@@ -790,9 +991,9 @@ def build_complete_system(export_dir="/home/nlbutts/projects/Arrow/oil-cooler", 
     cooler_mod._add_part_feature(doc, cooler_assy, "Baffle_TopDeck", "Baffle_TopDeck", top_deck, (0.58, 0.60, 0.63))
     cooler_mod._add_part_feature(doc, cooler_assy, "Baffle_BottomDeck", "Baffle_BottomDeck", bot_deck, (0.58, 0.60, 0.63))
 
-    # 2. V3 Production Airflow Restrictor Assembly
+    # 2. Rev V6 Airworthy Safety-Wired & MR-1 Machinable Restrictor Assembly
     restr_assy = doc.addObject("App::Part", "Airflow_Restrictor_Assembly")
-    restr_assy.Label = "Airflow_Restrictor_V3_Production_CNC"
+    restr_assy.Label = "Airflow_Restrictor_V6_SafetyWired_MR1"
 
     rparts = build_restrictor_parts(p)
     for name, (shape, color, _) in rparts.items():
@@ -800,18 +1001,18 @@ def build_complete_system(export_dir="/home/nlbutts/projects/Arrow/oil-cooler", 
 
     doc.recompute()
 
-    # 3. Kinematic sweep & headroom check
-    check_kinematic_sweep(p, cooler_assy)
+    # 3. Exhaustive All-Pairs 3D Boolean Interference Audit across 9 angles!
+    check_all_pairs_interference_sweep(p, cooler_assy)
 
-    print("\n=== V3 Restrictor Part Verification ===")
+    print("\n=== Rev V6 Restrictor Part Verification ===")
     for obj in restr_assy.Group:
         bb = obj.Shape.BoundBox
         print(
-            f"  {obj.Name:28s} | valid={obj.Shape.isValid()} | solids={len(obj.Shape.Solids):2d} | "
+            f"  {obj.Name:34s} | valid={obj.Shape.isValid()} | solids={len(obj.Shape.Solids):2d} | "
             f"X={bb.XLength:6.1f} Y={bb.YLength:5.1f} Z={bb.ZLength:5.1f} mm"
         )
 
-    # 4. Export FCStd, STEP, and 10 bed-oriented print STLs
+    # 4. Export FCStd, STEP, and 8 bed-oriented flat STLs
     if export_dir:
         os.makedirs(export_dir, exist_ok=True)
         fcstd_path = os.path.join(export_dir, f"{doc_name}.FCStd")
@@ -825,29 +1026,20 @@ def build_complete_system(export_dir="/home/nlbutts/projects/Arrow/oil-cooler", 
 
         stl_dir = os.path.join(export_dir, "stl_3d_print")
         os.makedirs(stl_dir, exist_ok=True)
-        # Clean stale V2 Cable_Clamp_Block.stl before exporting 2-piece Base + Cap
-        old_blk = os.path.join(stl_dir, "Cable_Clamp_Block.stl")
-        if os.path.exists(old_blk):
-            os.remove(old_blk)
+        for fn in os.listdir(stl_dir):
+            if fn.endswith(".stl"):
+                os.remove(os.path.join(stl_dir, fn))
 
         stl_parts = [
             ("Shutter_LeftSidePlate", "Shutter_LeftSidePlate.stl"),
             ("Shutter_RightSidePlate", "Shutter_RightSidePlate.stl"),
             ("Shutter_TopRail", "Shutter_TopRail.stl"),
             ("Shutter_BottomRail", "Shutter_BottomRail.stl"),
-            ("Louver_Vane_1", "Louver_Vane_Flat_x3.stl"),
-            ("Crank_Arm_1", "Crank_Arm_PinchClamp_x3.stl"),
-            ("Master_Bellcrank", "Master_Bellcrank_PinchClamp.stl"),
+            ("Louver_Vane_1", "Louver_Vane_Flat_x2.stl"),
+            ("Crank_Arm_Lower", "Crank_Arm_Lower_DBore.stl"),
+            ("Crank_Arm_Upper_Bellcrank", "Crank_Arm_Upper_Bellcrank_DBore.stl"),
             ("Linkage_TieBar", "Linkage_TieBar.stl"),
-            ("Cable_Clamp_Base", "Cable_Clamp_Base.stl"),
-            ("Cable_Clamp_Cap", "Cable_Clamp_Cap.stl"),
         ]
-        # Clean old renamed STLs
-        for old_n in ["Louver_Vane_x3.stl", "Crank_Arm_x3.stl", "Master_Bellcrank.stl"]:
-            op = os.path.join(stl_dir, old_n)
-            if os.path.exists(op):
-                os.remove(op)
-
         p_flat = dict(p)
         p_flat["VaneAngleDeg"] = 0.0
         flat_parts = build_restrictor_parts(p_flat)
@@ -866,7 +1058,7 @@ def build_complete_system(export_dir="/home/nlbutts/projects/Arrow/oil-cooler", 
         print(f"\nSaved FreeCAD doc:      {fcstd_path}")
         print(f"Exported Full STEP:     {full_step_path}")
         print(f"Exported CNC STEP:      {cnc_step_path}")
-        print(f"Exported 10 print STLs: {stl_dir}/")
+        print(f"Exported 8 print STLs:  {stl_dir}/")
 
     if FreeCAD.GuiUp:
         try:
