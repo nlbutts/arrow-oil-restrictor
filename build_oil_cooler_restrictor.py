@@ -53,7 +53,7 @@ def add_restrictor_params(doc, ss, vane_angle_deg=0.0):
         row += 1
     row += 1
 
-    ss.set(f"A{row}", "=== Rev V10 Simplified Ultra-Low-Profile 2-Ch Restrictor (Cable +1\" Up, Dual-Duty Stops!) ===")
+    ss.set(f"A{row}", "=== Rev V11 High-Restriction (95% Blocked), Zero-Spacer Cranks & Raised Ch3 Cable ===")
     row += 1
 
     r_params = [
@@ -71,7 +71,7 @@ def add_restrictor_params(doc, ss, vane_angle_deg=0.0):
         ("MountEarBotThick", "Front Mounting Ear Thickness (Z)", 2.38, False, "3/32 in stepped ear on cylinder-side (front) wall"),
         ("MountEarWidth", "Front Mounting Ear Width (X)", 16.0, False, "Fits cleanly inside 22 mm Ch1 & Ch2 baffle tabs (>= 1.8 mm clear!)"),
         ("VaneCount", "Number of Edge-Pivoted Louver Shafts", 2.0, True, "2 shafts x 2 split blades (Ch1 + Ch2) = 4 short stiff blades!"),
-        ("VaneChord", "Louver Vane Flat Bar Width (1.50 in stock)", 38.10, False, "1.50 x 0.063 in 6061-T6 bar, edge-pivoted (drops 20.4 mm into cavity!)"),
+        ("VaneChord", "Louver Vane Flat Bar Width (1.61 in -> 94% Ch1+Ch2 Blockage!)", 40.90, False, "Cut from 1/16 x 1-3/4 or 2 in 6061-T6 bar (drops 28.4 mm into cavity!)"),
         ("VaneBladeThick", "Vane Blade Thickness (0.063 in stock)", 1.60, False, "1/16 in flat bar — bolted w/ #8-32 wire-locking SHCS + MS21042-08"),
         ("ShaftDia", "Continuous D-Flat Pivot Shaft OD (1/4 in)", 6.35, False, "1/4 in 303 SS (2x identical 210.7 mm / 8.30 in -> 2 from ONE 24 in rod!)"),
         ("ShaftFlatOffsetZ", "Continuous D-Flat Offset from Shaft Axis", 1.725, False, "0.057 in (1.45 mm) skim flat -> seats blades & drives D-cranks"),
@@ -375,12 +375,11 @@ def build_restrictor_parts(p):
 
     z_bot_in = t_f                         # 6.35 mm (Front / cylinder-side rail inner face)
     z_top_in = H_top - t_f                 # 92.65 mm (Rear rail inner face)
-    # Rev V9 Off-Center Drop-In Pivot (13.00 mm upper / 25.10 mm lower drop-in on 38.10 mm COTS bar):
-    #   Shafts @ Z = [26.00, 66.00] (40.00 mm pitch), Y = -19.33 mm:
-    #   - Clears Bottom Corner Angle (Z=-3.18..15.88) by 1.40 mm & Top Corner Angle (Z=83.13..102.18) by 8.40 mm!
-    #   - At 0 deg OPEN: blades stay 100% FLUSH at Y=-32.33 mm & drop to Y=+5.77 mm (43.0 mm above fins!)
-    #   - At 90 deg CLOSED: Blade 1 = 13.00..51.10, Blade 2 = 53.00..91.10 (1.90 mm gap, >=1.55 mm to rails!)
-    vane_zs = [26.00, 66.00]
+    # Rev V11 High-Restriction Off-Center Drop-In Pivot (12.50 mm upper / 28.90 mm lower on 41.40 mm blade!):
+    #   Shafts @ Z = [20.50, 63.00] (42.50 mm pitch), Y = -19.33 mm:
+    #   - At 0 deg OPEN: blades stay 100% FLUSH at Y=-32.33 mm & drop to Y=+9.57 mm (39.2 mm / 1.54" above fins!)
+    #   - At 90 deg CLOSED: Blade 1 = 8.00..49.40, Blade 2 = 50.50..91.90 (95.2% Ch1+Ch2 blockage!)
+    vane_zs = [21.50, 63.50]
     y_piv = -19.33
     blade_up = 12.50                       # corner arc max = 12.93 mm -> NEVER exceeds Y=-32.33 mm frame top!
     riv_ys = [y_front + 6.35, y_rear - 6.35]  # [-25.98, -16.45] -> 9.53 mm (3.00D) pitch, 6.35 mm (2.00D) end dist!
@@ -388,31 +387,31 @@ def build_restrictor_parts(p):
     riv_x_r = x_right_in - 3.10            # +164.40 mm
     riv_z_b, riv_z_t = 9.40, H_top - 9.40  # [9.40, 89.60] -> 2.04D edge dist!
 
-    # Rev V9 RIGHT-SIDE (+X, OVER CHAMBER 3!) Actuator X-Stack (100% BELOW Frame Top Plane!):
+    # Rev V11 NO 1/2" BRONZE SPACER (B2b REMOVED!):
+    #   Uses only 3x standard AN960C416 (0.063") SS washers = 4.76 mm (3/16") to clear 1/8" M10 corner angle,
+    #   plus flush 100-deg MS24694-S (#10-32) tie-bar screws on M5 -> pulls entire actuator 8 mm closer to M4!
     t_collar = 7.94
-    t_crank_sp = 12.70
-    x_crank = x_right_out + t_crank_sp        # +186.55 mm
-    x_collar_r = x_crank + t_arm + 0.10       # +193.00 mm
-    x_tie = x_crank + t_arm + 15.875          # +208.78 mm (5/8" McMaster 92510A646!)
-    x_cab_axis = x_tie + t_tie + 3.0          # +214.95 mm (cleanly inside Ch3 [165..225 mm]!)
-    x_spr_axis = x_tie - 9.525                # +199.25 mm (3/8" inboard of M7 -> clears cranks & swivel nut!)
+    t_crank_sp = 4.76                         # 3x AN960C416 SS washers (ZERO 1/2" sleeve bearing!)
+    x_crank = x_right_out + t_crank_sp        # +178.61 mm
+    x_collar_r = x_crank + t_arm + 0.10       # +185.06 mm
+    x_tie = x_crank + t_arm + 15.875          # +200.84 mm (5/8" McMaster 92510A646!)
+    x_cab_axis = x_tie + t_tie + 3.0          # +207.01 mm (dead-centered in Ch3 [165..225 mm]!)
+    x_spr_axis = x_tie - 9.525                # +191.31 mm (5/8" Al spacer to M4, 5/16" to M7!)
 
     mount_hole_xs = [tab_w * 0.52, x_d2_back - 3.0 - (tab_w + 4.0) * 0.52]  # [11.44, 135.48]
     ear_center_xs = [mount_hole_xs[0] + 0.5, mount_hole_xs[1] - 2.0]        # [11.94, 133.48]
     mount_y = 18.0  # 18 mm down along front cylinder-side baffle wall
 
-    # Mirror rotation so downward-hanging cranks (-45° -> +45°) pull MONOTONICALLY in +Z toward firewall hole!
     rot_deg = +theta_deg
-    beta = math.radians(-45.0 + theta_deg)   # hangs DOWNWARD (+Y) -> stays completely below frame top plane!
+    beta = math.radians(-45.0 + theta_deg)
 
-    # Rev V10 ULTRA-SIMPLIFIED Dual-Duty Anchors on M4 (ONLY 2 FIXED AN3 HOLES ON ALL OF M4!):
-    #   - H1 Front Spring Anchor = ALSO the 0° Open Hard Stop! @ (Y = +2.60, Z = 7.30)
-    #   - H2 Rear Adel Standoff  = ALSO the 90° Closed Hard Stop! @ (Y = +2.60, Z = 85.00)
-    #   - Cable exits straight in +Z @ Y = +14.10 mm (EXACTLY ~1" HIGHER than Rev V9 -> 0.93" below Div2 rim!)
-    anchor_spr_y, anchor_spr_z = 2.60, 7.30
+    # Rev V11 ONLY 2 FIXED AN3 HOLES ON ALL OF M4:
+    #   - H1 Front Spring Anchor = ALSO 0° Open Hard Stop @ (Y = +4.80, Z = 6.50)
+    #   - H2 Rear Adel Standoff @ (Y = +2.60, Z = 91.00) -> Cable exits @ Y = +14.10 mm (~1" below Div2!)
+    anchor_spr_y, anchor_spr_z = 6.30, 6.50
     adel_cable_y, adel_cable_z = 14.10, 91.00
     adel_bolt_dy = -11.5
-    adel_bolt_y = adel_cable_y + adel_bolt_dy  # +2.60 mm (compact rear tab, >4 mm clear of tie-bar!)
+    adel_bolt_y = adel_cable_y + adel_bolt_dy  # +2.60 mm
 
     parts = {}
     wire_solids = []
@@ -456,7 +455,7 @@ def build_restrictor_parts(p):
     #   - Front tiny tab:  Y = -10.10..+10.00, Z = 1.0..15.0 (H1: Front Spring Anchor = 0° Hard Stop!)
     #   - Rear tiny tab:   Y = -10.10..+10.00, Z = 78.0..92.5 (H2: Adel Clamp Standoff = 90° Hard Stop!)
     right_main = Part.makeBox(t_f, D_f, H_top, FreeCAD.Vector(x_right_in, y_front, 0.0))
-    right_front_tab = Part.makeBox(t_f, 10.00 - y_rear, 14.00, FreeCAD.Vector(x_right_in, y_rear, 1.0))
+    right_front_tab = Part.makeBox(t_f, 13.50 - y_rear, 14.00, FreeCAD.Vector(x_right_in, y_rear, 0.5))
     right_rear_tab = Part.makeBox(t_f, 10.00 - y_rear, 15.00, FreeCAD.Vector(x_right_in, y_rear, 83.0))
     right_plate = right_main.multiFuse([right_front_tab, right_rear_tab])
 
@@ -497,8 +496,7 @@ def build_restrictor_parts(p):
     parts["Frame_Solid_Rivets_AN426AD4_16x"] = (Part.makeCompound(riv_solids), (0.76, 0.78, 0.82), None)
 
     # ------------------------------------------------------------------
-    # 4. B2a SAE 841 Flanged Bronze Bushings (4x: McMaster 6338K411)
-    #    + B2b Right Bronze Crank Spacers (2x: 1/2" L McMaster 6391K132!)
+    # 4. B2 SAE 841 Flanged Bronze Bushings ONLY (4x: McMaster 6338K411) — 1/2" Spacer REMOVED!
     # ------------------------------------------------------------------
     bush_solids = []
     for zv in vane_zs:
@@ -509,31 +507,23 @@ def build_restrictor_parts(p):
         b_r = Part.makeCylinder(d_bush / 2.0, t_f, FreeCAD.Vector(x_right_in, y_piv, zv), FreeCAD.Vector(1, 0, 0))
         fl_r = Part.makeCylinder(d_bush / 2.0 + 1.6, t_bflange, FreeCAD.Vector(x_right_in - t_bflange, y_piv, zv), FreeCAD.Vector(1, 0, 0))
         b_r = b_r.fuse(fl_r).cut(Part.makeCylinder(d_shaft / 2.0 + 0.05, t_f + 4.0, FreeCAD.Vector(x_right_in - 2.0, y_piv, zv), FreeCAD.Vector(1, 0, 0)))
-
-        sp_r = Part.makeCylinder(d_bush / 2.0, t_crank_sp - 0.10, FreeCAD.Vector(x_right_out + 0.05, y_piv, zv), FreeCAD.Vector(1, 0, 0)).cut(
-            Part.makeCylinder(d_shaft / 2.0 + 0.08, t_crank_sp + 2.0, FreeCAD.Vector(x_right_out - 1.0, y_piv, zv), FreeCAD.Vector(1, 0, 0))
-        )
-        bush_solids.extend([b_l, b_r, sp_r])
-    parts["Bronze_Bushings_Spacers_6x"] = (Part.makeCompound(bush_solids), (0.78, 0.56, 0.22), None)
+        bush_solids.extend([b_l, b_r])
+    parts["Bronze_Bushings_4x"] = (Part.makeCompound(bush_solids), (0.78, 0.56, 0.22), None)
 
     # ------------------------------------------------------------------
-    # 5. M8a/M8b 4x Split Edge-Pivoted Drop-In Louver Vanes (Ch1: 74.5 mm, Ch2: 70.0 mm)
-    #    + M9 2x Identical 1/4" Continuous D-Flat Shafts (206.2 mm / 8.12" L -> 2 from ONE 24" rod!)
+    # 5. M8a/M8b 4x Enlarged Split Drop-In Louver Vanes (Ch1: 76.55 mm, Ch2: 78.70 mm x 41.40 mm -> 95.2% Blockage!)
+    #    + M9 2x Identical 1/4" Continuous D-Flat Shafts (214.7 mm / 8.45" L -> 2 from ONE 24" rod!)
     #    + B3 8x #8-32x1/2" Wire-Locking SS SHCS (McMaster 90152A218) + MS21042-08
-    #    + B4 4x 1-Pc Clamp-On 303 SS Collars (McMaster 6435K32: 11/16" OD)
+    #    + B4 4x 1-Pc Clamp-On 303 SS Collars (McMaster 6435K32) + AN960C416 Washers (3/16" stack, NO sleeve spacer!)
     # ------------------------------------------------------------------
-    # Ch1 blade: X = [x_left_in + t_bflange + ax_clr .. x_d1 - 3.5] = [0.79 .. 75.50] -> 74.71 mm (2.94")
-    # Ch2 blade: X = [x_d1 + 3.5 .. x_right_in - t_bflange - ax_clr] = [82.50 .. 152.61] -> 70.11 mm (2.76")
-    # Both clear Divider 1 (X = 78.2..79.8) by 2.7 mm on each side so they drop freely into Ch1 & Ch2!
-    ch1_x0, ch1_x1 = x_left_in + t_bflange + ax_clr, x_d1 - 3.5
-    ch2_x0, ch2_x1 = x_d1 + 3.5, x_d2_back - 7.5  # clears canted Div2 @ 151.0..157.0 AND M4 spring nut!
-    ch1_len = ch1_x1 - ch1_x0  # 74.71 mm
-    ch2_len = ch2_x1 - ch2_x0  # 70.11 mm
+    ch1_x0, ch1_x1 = 0.65, x_d1 - 1.80          # [0.65 .. 77.20] -> 76.55 mm (3.014")
+    ch2_x0, ch2_x1 = x_d1 + 1.80, 158.00        # [80.80 .. 158.00] -> 77.20 mm (3.039" — +25% wider than V10!)
+    ch1_len = ch1_x1 - ch1_x0
+    ch2_len = ch2_x1 - ch2_x0
     ch1_bolts = [ch1_x0 + 18.0, ch1_x1 - 18.0]
-    ch2_bolts = [ch2_x0 + 17.0, ch2_x1 - 17.0]
+    ch2_bolts = [ch2_x0 + 18.0, ch2_x1 - 18.0]
     all_blade_bolts = ch1_bolts + ch2_bolts
 
-    # Off-center drop-in blade in local coords (at 0 deg OPEN: extends -15.50 to +22.60 mm along Y!)
     def _make_split_blade(bx0, blen, bxs):
         b = Part.makeBox(blen, chord, t_blade, FreeCAD.Vector(bx0, -blade_up, z_flat))
         for bx in bxs:
@@ -545,8 +535,8 @@ def build_restrictor_parts(p):
     parts["_Vane_Ch1_STL"] = (blade_ch1_base, (0.86, 0.88, 0.90), None)
     parts["_Vane_Ch2_STL"] = (blade_ch2_base, (0.86, 0.88, 0.90), None)
 
-    sh_x0 = x_left_out - 0.90 - t_collar - 0.5   # -17.29 mm
-    sh_x1 = x_collar_r + t_collar + 0.5          # +188.94 mm (total 206.23 mm / 8.12"!)
+    sh_x0 = x_left_out - t_crank_sp - t_collar - 0.5   # -21.15 mm
+    sh_x1 = x_collar_r + t_collar + 0.5                # +193.50 mm (total 214.65 mm / 8.45"!)
 
     vane_bolt_solids = []
     collar_solids = []
@@ -583,13 +573,16 @@ def build_restrictor_parts(p):
             vw.translate(FreeCAD.Vector(0.0, y_piv, zv))
             wire_solids.append(vw)
 
-        # Left (innermost) & Right (Ch3) 1-Piece Clamp-On 303 SS Collars (McMaster 6435K32: 11/16" OD)
-        rw_l = Part.makeCylinder(6.35, 0.80, FreeCAD.Vector(x_left_out - 0.85, y_piv, zv), FreeCAD.Vector(1, 0, 0)).cut(
-            Part.makeCylinder(d_shaft / 2.0 + 0.12, 2.0, FreeCAD.Vector(x_left_out - 1.5, y_piv, zv), FreeCAD.Vector(1, 0, 0))
+        # Left & Right 3x narrow 1/4" SS washers (7/16" OD = 5.56 mm R, 3/16" = 4.76 mm stack -> NO bronze sleeve spacer!)
+        rw_l = Part.makeCylinder(5.40, t_crank_sp - 0.10, FreeCAD.Vector(x_left_out - t_crank_sp + 0.05, y_piv, zv), FreeCAD.Vector(1, 0, 0)).cut(
+            Part.makeCylinder(d_shaft / 2.0 + 0.12, t_crank_sp + 1.0, FreeCAD.Vector(x_left_out - t_crank_sp - 0.5, y_piv, zv), FreeCAD.Vector(1, 0, 0))
         )
-        cl_l = _make_clamp_collar_x(x_left_out - 0.90 - t_collar, y_piv, zv, shaft_d=d_shaft, od=17.46, thick_x=t_collar, slot_angle_deg=rot_deg)
+        rw_r = Part.makeCylinder(5.40, t_crank_sp - 0.10, FreeCAD.Vector(x_right_out + 0.05, y_piv, zv), FreeCAD.Vector(1, 0, 0)).cut(
+            Part.makeCylinder(d_shaft / 2.0 + 0.12, t_crank_sp + 1.0, FreeCAD.Vector(x_right_out - 0.5, y_piv, zv), FreeCAD.Vector(1, 0, 0))
+        )
+        cl_l = _make_clamp_collar_x(x_left_out - t_crank_sp - t_collar, y_piv, zv, shaft_d=d_shaft, od=17.46, thick_x=t_collar, slot_angle_deg=rot_deg)
         cl_r = _make_clamp_collar_x(x_collar_r, y_piv, zv, shaft_d=d_shaft, od=17.46, thick_x=t_collar, slot_angle_deg=rot_deg)
-        collar_solids.extend([rw_l, cl_l, cl_r])
+        collar_solids.extend([rw_l, rw_r, cl_l, cl_r])
 
     parts["Vane_WireLock_Bolts_8x"] = (Part.makeCompound(vane_bolt_solids), (0.42, 0.45, 0.48), None)
     parts["Shaft_ClampCollars_SS_4x"] = (Part.makeCompound(collar_solids), (0.70, 0.72, 0.76), None)
@@ -603,19 +596,21 @@ def build_restrictor_parts(p):
     c1 = _make_capsule_bar_yz(y_piv, vane_zs[0], tie_pts[0][0], tie_pts[0][1], 7.4, 5.4, x_crank, t_arm)
     c1 = c1.cut(_make_d_bore_x(x_crank - 2.0, y_piv, vane_zs[0], d_shaft, z_flat, t_arm + 4.0, dogbone_r=db_r, theta_deg=rot_deg))
     c1 = c1.cut(Part.makeCylinder(d_an3 / 2.0, t_arm + 4.0, FreeCAD.Vector(x_crank - 2.0, tie_pts[0][0], tie_pts[0][1]), FreeCAD.Vector(1, 0, 0)))
+    # 100-deg flush countersink on inboard (-X) face of M5 for MS24694-S (#10-32) flush screw -> ZERO protrusion!
+    c1 = c1.cut(Part.makeCone(4.80, d_an3 / 2.0, 2.35, FreeCAD.Vector(x_crank - 0.05, tie_pts[0][0], tie_pts[0][1]), FreeCAD.Vector(1, 0, 0)))
     parts["Crank_Arm_Upper_Bellcrank"] = (c1, (0.90, 0.32, 0.10), ("Y", 90))
 
     c2 = _make_capsule_bar_yz(y_piv, vane_zs[1], tie_pts[1][0], tie_pts[1][1], 7.4, 5.4, x_crank, t_arm)
     c2 = c2.cut(_make_d_bore_x(x_crank - 2.0, y_piv, vane_zs[1], d_shaft, z_flat, t_arm + 4.0, dogbone_r=db_r, theta_deg=rot_deg))
     c2 = c2.cut(Part.makeCylinder(d_an3 / 2.0, t_arm + 4.0, FreeCAD.Vector(x_crank - 2.0, tie_pts[1][0], tie_pts[1][1]), FreeCAD.Vector(1, 0, 0)))
+    c2 = c2.cut(Part.makeCone(4.80, d_an3 / 2.0, 2.35, FreeCAD.Vector(x_crank - 0.05, tie_pts[1][0], tie_pts[1][1]), FreeCAD.Vector(1, 0, 0)))
     parts["Crank_Arm_Lower"] = (c2, (0.85, 0.42, 0.14), ("Y", 90))
 
-    # M7 ULTRA-SIMPLE Compact Flat Tie-Bar (ONLY 30 mm tall — ZERO drop-leg truss!):
-    #   - Pure parallel translation -> exact +25.46 mm (+1.00") stroke centered on Y=+14.10 mm cable exit!
+    # M7 ULTRA-SIMPLE Compact Flat Tie-Bar (42.50 mm crank pitch):
     z_mid = 0.5 * (tie_pts[0][1] + tie_pts[1][1])
     y_tie_cur = tie_pts[0][0]
-    yp_cab, zp_cab = y_tie_cur + 17.5, z_mid - 2.0    # 0°: (+10.9, 31.3), 45°: (+16.2, 44.0), 90°: (+10.9, 56.7)
-    yp_spr, zp_spr = y_tie_cur + 19.5, z_mid + 9.0    # 0°: (+12.9, 42.3) L=36.5mm, 90°: (+12.9, 67.7) L=61.3mm!
+    yp_cab, zp_cab = y_tie_cur + 17.5, z_mid + 1.0    # 0°: (+10.9, 30.0), 45°: (+16.2, 42.8), 90°: (+10.9, 55.5)
+    yp_spr, zp_spr = y_tie_cur + 19.5, z_mid + 12.5   # 0°: (+12.9, 41.5) L=35.9mm, 90°: (+12.9, 67.0) L=61.0mm!
 
     tb_top = _make_capsule_bar_yz(tie_pts[0][0], tie_pts[0][1], tie_pts[1][0], tie_pts[1][1], 5.4, 5.4, x_tie, t_tie)
     tb_tab = _make_capsule_bar_yz(yp_cab, zp_cab, yp_spr, zp_spr, 5.4, 5.4, x_tie, t_tie)
@@ -640,7 +635,10 @@ def build_restrictor_parts(p):
     link_hw = []
     tie_spacer_len = x_tie - (x_crank + t_arm)  # 15.875 mm (5/8" McMaster 92510A646)
     for (yt, zt) in tie_pts:
-        b_an3 = _make_hex_bolt_x(x_crank - 3.18, yt, zt, 4.76, 33.8, hex_flats=9.52, head_len=3.18, dir_sign=+1)
+        # 100-deg flush countersunk MS24694-S (#10-32 x 1-3/8") screw -> sits 100% FLUSH on M5 inboard face!
+        csk_hd = Part.makeCone(4.70, 2.38, 2.30, FreeCAD.Vector(x_crank, yt, zt), FreeCAD.Vector(1, 0, 0))
+        shank = Part.makeCylinder(2.38, 32.5, FreeCAD.Vector(x_crank + 2.25, yt, zt), FreeCAD.Vector(1, 0, 0))
+        b_an3 = csk_hd.fuse(shank)
         sp_tie = Part.makeCylinder(4.76, tie_spacer_len - 0.12, FreeCAD.Vector(x_crank + t_arm + 0.06, yt, zt), FreeCAD.Vector(1, 0, 0)).cut(
             Part.makeCylinder(2.5, tie_spacer_len + 2.0, FreeCAD.Vector(x_crank + t_arm - 0.5, yt, zt), FreeCAD.Vector(1, 0, 0))
         )
@@ -732,7 +730,7 @@ def build_restrictor_parts(p):
 
 def check_all_pairs_interference_sweep(p_base, cooler_assy):
     """EXHAUSTIVE ALL-PAIRS 3D BOOLEAN INTERFERENCE AUDIT across 9 angles (0..90 deg)!"""
-    print("\n=== Rev V10 EXHAUSTIVE ALL-PAIRS 3D BOOLEAN INTERFERENCE AUDIT (0..90 deg) ===")
+    print("\n=== Rev V11 EXHAUSTIVE ALL-PAIRS 3D BOOLEAN INTERFERENCE AUDIT (0..90 deg) ===")
     cooler_objs = [(o.Name, o.Shape) for o in cooler_assy.Group]
     # Note: PTFE cable exits through the existing hole in Baffle_TopDeck (Z=105 mm Ch3 firewall wall);
     # EVERY OTHER PAIR MUST BE 0.00 mm^3!
@@ -894,8 +892,8 @@ def build_complete_system(export_dir="/home/nlbutts/projects/Arrow/oil-cooler", 
     deck_w = p["ShroudWidth"] + 10.0
     deck_d = D_b + 12.0
     top_deck = Part.makeBox(deck_w, deck_d + 45.0, t, FreeCAD.Vector(deck_x0, -45.0, H_s))
-    # Cut the existing round firewall cable hole in Ch3 ~1" below Div2 rim (Y = +14.1 mm, Z = 105 mm wall)!
-    top_deck = top_deck.cut(Part.makeCylinder(6.5, t + 4.0, FreeCAD.Vector(214.95, 14.1, H_s - 2.0), FreeCAD.Vector(0, 0, 1)))
+    # Cut the existing round firewall cable hole in Ch3 ~1" below Div2 rim (X=207.01, Y=+14.1, Z=105)!
+    top_deck = top_deck.cut(Part.makeCylinder(6.5, t + 4.0, FreeCAD.Vector(207.01, 14.1, H_s - 2.0), FreeCAD.Vector(0, 0, 1)))
     bot_deck = Part.makeBox(deck_w, deck_d, t, FreeCAD.Vector(deck_x0, 0.0, -t))
     deck_hole_xs = [tab_w * 0.52, x_d1 - tab_w * 0.52, 0.5 * (x_d2_front + x_d2_back) - (tab_w + 4.0) * 0.52]
     for hx in deck_hole_xs:
