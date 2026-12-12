@@ -1,10 +1,10 @@
 """
-Generate an 8-Page Production Engineering Drawing, Rev V8 2-Chamber Drop-In
-Riveted Corner-Angle Frame (Ch1 + Ch2 Only; Ch3 Actuator & +Z Firewall Cable),
-Verified McMaster/Aircraft Spruce BOM (with MAC's Hardware Fargo, ND
-Cross-Reference) & Dimensioned Shop Drawings (M1-M10) PDF Package for the
-1977 Piper Turbo Arrow III (PA-28R-201T, Continental TSIO-360) Oil Cooler
-Airflow Restrictor.
+Generate an 8-Page Production Engineering Drawing, Rev V9 Ultra-Low-Profile
+Zero-Protrusion 2-Chamber Drop-In Riveted Frame (Ch1+Ch2 Only; Downward Ch3
+Actuator & Low Firewall Cable ~2" Below Div2), Verified McMaster/Aircraft
+Spruce BOM (with MAC's Hardware Fargo, ND Cross-Reference) & Dimensioned Shop
+Drawings (M1-M10) PDF Package for the 1977 Piper Turbo Arrow III
+(PA-28R-201T, Continental TSIO-360) Oil Cooler Airflow Restrictor.
 
 Callout Cross-Reference System:
   - M1..M10 (Navy)       -> Sheet 3 Summary & Sheets 5-8 Shop Drawings (Stock S1-S4)
@@ -25,7 +25,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import Rectangle, Circle, Polygon, Arc
 from PIL import Image
 
-VIEWS_DIR = "/home/nlbutts/.gemini/antigravity/brain/2b7347f9-d630-45b5-8a95-983f59688ee9/scratch/pdf_views_v8"
+VIEWS_DIR = "/home/nlbutts/.gemini/antigravity/brain/2b7347f9-d630-45b5-8a95-983f59688ee9/scratch/pdf_views_v9"
 OUT_PDF = "/home/nlbutts/projects/Arrow/oil-cooler/Piper_Turbo_Arrow_III_Oil_Cooler_Restrictor_Package.pdf"
 
 NAVY = "#142234"
@@ -74,16 +74,16 @@ def draw_page_frame(fig, sheet_num, total_sheets, sheet_title):
     ax.add_patch(Rectangle((0.30, 0.30), 10.40, 7.90, fill=False, edgecolor=SLATE, linewidth=0.5))
 
     ax.add_patch(Rectangle((0.30, 7.72), 10.40, 0.48, facecolor=NAVY, edgecolor="none"))
-    txt(ax, 0.45, 7.96, "1977 PIPER TURBO ARROW III (PA-28R-201T / TSIO-360)  —  OIL COOLER RESTRICTOR (REV V8 2-CH DROP-IN)",
-        color="white", fontsize=8.85, fontweight="bold", va="center")
+    txt(ax, 0.45, 7.96, "1977 PIPER TURBO ARROW III (PA-28R-201T / TSIO-360)  —  OIL COOLER RESTRICTOR (REV V9 LOW-PROFILE)",
+        color="white", fontsize=8.8, fontweight="bold", va="center")
     txt(ax, 10.55, 7.96, f"SHEET {sheet_num} OF {total_sheets}",
         color="#93C5FD", fontsize=9.2, fontweight="bold", va="center", ha="right")
-    txt(ax, 0.45, 7.56, sheet_title, color=NAVY, fontsize=8.75, fontweight="bold", va="center")
+    txt(ax, 0.45, 7.56, sheet_title, color=NAVY, fontsize=8.7, fontweight="bold", va="center")
     ax.plot([0.30, 10.70], [7.43, 7.43], color=BORDER, linewidth=0.8)
 
     ax.plot([0.30, 10.70], [0.58, 0.58], color=NAVY, linewidth=0.9)
-    txt(ax, 0.42, 0.44, "REV V8 VERIFIED: 0 Clashes (0°–90°)  |  Ch1+Ch2 Drop-In (1.00\" Tall)  |  Ch3 Actuator & +Z Firewall Cable  |  M1–M10 / B1–B11",
-        color=MUTED, fontsize=6.1, va="center")
+    txt(ax, 0.42, 0.44, "REV V9 VERIFIED: 0 Clashes (0°–90°)  |  0.875\" Slim Frame (ZERO Upper Bolts!)  |  Low Ch3 Cable (~2\" Below Div2)  |  M1–M10 / B1–B11",
+        color=MUTED, fontsize=6.05, va="center")
     txt(ax, 10.58, 0.44, "UNITS: mm [in]  |  FAA Approval Req'd for Certified Flight",
         color=RED, fontsize=6.35, fontweight="bold", va="center", ha="right")
     return ax
@@ -136,50 +136,48 @@ def draw_styled_table(ax, x, y_top, col_widths, headers, rows, row_h=0.22, heade
 
 
 def build_page_1_exploded(pdf):
-    """Page 1: Rev V8 21-Balloon Exploded View (M1-M10 Navy -> Sh 3/5-8; B1-B11 Gold/Red -> Sh 4)."""
+    """Page 1: Rev V9 20-Balloon Exploded View (M1-M10 Navy -> Sh 3/5-8; B1-B11 Gold/Red -> Sh 4)."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
         fig, 1, 8,
-        "REV V8 EXPLODED ASSEMBLY — 2-CHAMBER DROP-IN RIVETED FRAME: M1–M10 (SH 3 & 5–8) & B1–B11 (BOM, SH 4)"
+        "REV V9 EXPLODED ASSEMBLY — ZERO-PROTRUSION DROP-IN FRAME: M1–M10 (SH 3 & 5–8) & B1–B11 (BOM, SH 4)"
     )
 
     img = Image.open(os.path.join(VIEWS_DIR, "fig_exploded.png"))
     w_im, h_im = img.size  # 2200 x 1380
     ax_img = fig.add_axes([0.04, 0.312, 0.92, 0.548])
     ax_img.imshow(img)
-    # Crop tightly around the exploded assembly (x=14%..88%, y_from_bottom=6%..95%)
-    ax_img.set_xlim(w_im * 0.14, w_im * 0.88)
-    ax_img.set_ylim(h_im * 0.94, h_im * 0.04)
+    # Crop tightly around the horizontal exploded assembly (x=18%..82%, y_from_bottom=25%..77%)
+    ax_img.set_xlim(w_im * 0.18, w_im * 0.82)
+    ax_img.set_ylim(h_im * 0.75, h_im * 0.23)
     ax_img.axis("off")
 
     def gp(gx, gy_bot):
-        """Convert 0..100 grid coords (gy_bot from bottom) to image pixel coords."""
         return (w_im * gx / 100.0, h_im * (100.0 - gy_bot) / 100.0)
 
     balloons = [
         # --- Machined Parts (M1-M10 -> Sheet 3 & Sheets 5-8) ---
-        ("M1",  gp(38, 51), gp(25, 62)),   # Shutter_RearRail (TopRail)
-        ("M2",  gp(52, 26), gp(55, 11)),   # Shutter_FrontRail (BottomRail w/ 2 ears)
-        ("M3",  gp(31, 23), gp(20, 20)),   # Shutter_LeftSidePlate (Ch1 Innermost)
-        ("M4",  gp(55, 52), gp(46, 73)),   # Shutter_RightSidePlate (Ch3 Actuator Plate)
-        ("M5",  gp(64, 57), gp(79, 53)),   # Crank_Arm_Lower_Bellcrank (w/ Spring Ear)
-        ("M6",  gp(60, 64), gp(50, 84)),   # Crank_Arm_Upper
-        ("M7",  gp(67, 66), gp(82, 67)),   # Linkage_TieBar
-        ("M8",  gp(40, 41), gp(25, 48)),   # Split Drop-In Louver Blades (Ch1 & Ch2, 4x)
-        ("M9",  gp(53, 45), gp(63, 33)),   # Pivot_Shaft (2x Identical 8.61" 303 SS)
-        ("M10", gp(50, 56), gp(35, 70)),   # Corner_Angle_Bracket (4x 3/4"x3/4"x1/8"x1.00")
+        ("M1",  gp(42, 56), gp(41, 71)),   # Shutter_RearRail
+        ("M2",  gp(42, 47), gp(41, 31)),   # Shutter_FrontRail (2x front ears)
+        ("M3",  gp(26, 52), gp(21, 56)),   # Shutter_LeftSidePlate (Ch1 flat)
+        ("M4",  gp(55, 51), gp(57, 68)),   # Shutter_RightSidePlate (Ch3 zero-protrusion)
+        ("M5",  gp(63, 49), gp(65, 65)),   # Crank_Arm_Identical (2x D-bore, M5/M6)
+        ("M7",  gp(69, 44), gp(72, 62)),   # Linkage_TieBar (Drop-Leg!)
+        ("M8",  gp(33, 45), gp(26, 36)),   # Split Drop-In Vanes (Ch1 & Ch2, 4x)
+        ("M9",  gp(44, 52), gp(36, 71)),   # Pivot_Shaft (2x Identical 8.61" 303 SS)
+        ("M10", gp(31, 60), gp(24, 65)),   # Corner_Angle_Bracket (4x 7/8" L)
         # --- Purchased BOM Items (B1-B11 -> Sheet 4 in exact ascending order!) ---
-        ("B1",  gp(57, 42), gp(69, 40)),   # 16x MS20426AD4-9 / AN426AD4-9 Flush Rivets
-        ("B2",  gp(33, 28), gp(20, 35)),   # SAE 841 Flanged Bushings + 1/2" Crank Spacers
-        ("B3",  gp(42, 26), gp(34, 11)),   # 8x #8-32x1/2" Wire-Locking SHCS + MS21042-08
-        ("B4",  gp(62, 55), gp(74, 46)),   # 1-Pc 303 SS Clamp Collars (6435K32) + Washers
-        ("B5",  gp(70, 69), gp(83, 76)),   # Tie-Bar AN3-13 + 5/8" Spacers + Castle Nuts
-        ("B6",  gp(69, 64), gp(83, 60)),   # Wire Swivel (05-15090) + AN320-3 Castle Nut
-        ("B7",  gp(61, 76), gp(52, 92)),   # MS21919WCJ4 Adel Clamp + Standoff + AN3-23
-        ("B8",  gp(62, 85), gp(74, 91)),   # 1/4" PTFE Push-Pull Cable (+Z Ch3 Firewall)
-        ("B9",  gp(65, 65), gp(74, 57)),   # 302 SS Spring (7749N198) + Spacers + AN3/Nuts
-        ("B10", gp(57, 64), gp(41, 80)),   # 0°/90° Hard-Stop Pins (3/4" Al + AN3-14 + Castle)
-        ("B11", gp(72, 71), gp(83, 84)),   # MS20995C32 (.032") SS Safety Wire
+        ("B1",  gp(51, 63), gp(48, 72)),   # 16x AN426AD4-9 Flush Rivets
+        ("B2",  gp(29, 53), gp(21, 46)),   # SAE 841 Flanged Bushings + 1/2" Crank Spacers
+        ("B3",  gp(38, 42), gp(34, 31)),   # 8x #8-32x1/2" Wire-Lock SHCS + MS21042-08
+        ("B4",  gp(61, 50), gp(61, 64)),   # 1-Pc 303 SS Clamp Collars (6435K32) + Washers
+        ("B5",  gp(72, 47), gp(77, 56)),   # Tie-Bar AN3-13 + 5/8" Spacers + Castle Nuts
+        ("B6",  gp(70, 39), gp(76, 33)),   # Wire Swivel (05-15090) + AN320-3 Castle Nut
+        ("B7",  gp(67, 41), gp(67, 29)),   # MS21919WCJ4 Adel Clamp (~2" below Div2!)
+        ("B8",  gp(71, 40), gp(79, 40)),   # 1/4" PTFE Push-Pull Cable (+Z Ch3 Firewall)
+        ("B9",  gp(66, 39), gp(60, 29)),   # 302 SS Spring (7749N198) + Spacers + AN3/Nuts
+        ("B10", gp(59, 45), gp(52, 31)),   # Lower 0°/90° Hard-Stop Pins (3/4" Al + AN3-14)
+        ("B11", gp(74, 46), gp(79, 48)),   # MS20995C32 (.032") SS Safety Wire
     ]
 
     for code, (tx, ty), (bx, by) in balloons:
@@ -208,22 +206,21 @@ def build_page_1_exploded(pdf):
     txt(ax, 0.45, 2.555, "MACHINED PARTS (M1–M10  ->  SH 3 & 5–8)", color="white", fontsize=6.0, fontweight="bold", va="center")
 
     mach_key = [
-        ("M1",  "Shutter_RearRail (6.66\"x1.00\", S1)"),
+        ("M1",  "Shutter_RearRail (6.66\"x0.875\", S1)"),
         ("M2",  "Shutter_FrontRail (2x Ch1/Ch2 ears, S1)"),
         ("M3",  "Shutter_LeftSidePlate (Ch1 flat, S1)"),
-        ("M4",  "Shutter_RightSidePlate (Ch3 ears, S1)"),
-        ("M5",  "Crank_Arm_Bellcrank (D-bore+spr, S1)"),
-        ("M6",  "Crank_Arm_Upper (1/4\" D-bore, S1)"),
-        ("M7",  "Linkage_TieBar (1/8\" Al, 62% swiv, S1)"),
+        ("M4",  "Shutter_RightSidePlate (ZERO top ears, S1)"),
+        ("M5",  "Crank_Arm_D-Bore (2x IDENTICAL! S1)"),
+        ("M7",  "Linkage_TieBar (Drop-Leg, 1/8\" Al, S1)"),
         ("M8",  "Split Drop-In Vanes (2x Ch1+2x Ch2, S2)"),
         ("M9",  "Pivot_Shaft (2x 1/4\"x8.61\" 303 SS, S3)"),
-        ("M10", "Corner_Angle_Bracket (4x 1.00\" L, S4)"),
+        ("M10", "Corner_Angle_Bracket (4x 7/8\" L, S4)"),
     ]
     for i, (code, desc) in enumerate(mach_key):
-        ly = 2.34 - i * 0.174
-        txt(ax, 0.56, ly, code, color="white", fontsize=4.95, fontweight="bold", ha="center", va="center",
+        ly = 2.33 - i * 0.194
+        txt(ax, 0.56, ly, code, color="white", fontsize=5.0, fontweight="bold", ha="center", va="center",
             bbox=dict(boxstyle="round,pad=0.13", facecolor=NAVY, edgecolor="none"))
-        txt(ax, 0.76, ly, desc, color=TEXT, fontsize=5.12, va="center")
+        txt(ax, 0.76, ly, desc, color=TEXT, fontsize=5.15, va="center")
 
     # Box 2: B1-B11 Purchased BOM (Sheet 4)
     ax.add_patch(Rectangle((3.40, 0.66), 4.46, 2.00, facecolor=LIGHT_BG, edgecolor=AMBER_DARK, linewidth=0.85))
@@ -237,10 +234,10 @@ def build_page_1_exploded(pdf):
         ("B4",  "1-Pc 303 SS Clamp Collars (6435K32) + Washers"),
         ("B5",  "Tie-Bar AN3-13 + 5/8\" Spcrs + Castle Nuts (2x)"),
         ("B6",  "Wire Swivel (05-15090) + AN320-3 Castle Nut"),
-        ("B7",  "MS21919WCJ4 Adel + 1-9/16\" Stdf + AN3-23/Nut"),
-        ("B8",  "1/4\" PTFE Push-Pull Cable (Thru Ch3 Firewall)"),
+        ("B7",  "MS21919WCJ4 Adel + 1-9/16\" Stdf (~2\" Below Div2)"),
+        ("B8",  "1/4\" PTFE Push-Pull Cable (Thru Low Ch3 Hole)"),
         ("B9",  "302 SS Spring (7749N198) + Spcrs + AN3/Nuts"),
-        ("B10", "0°/90° Hard Stops (3/4\" Al + AN3-14 + Castle)"),
+        ("B10", "Lower 0°/90° Hard Stops (3/4\" Al + AN3-14)"),
         ("B11", "MS20995C32 (.032\") SS Safety Wire + Cotters"),
     ]
     for idx, (code, desc) in enumerate(bom_key):
@@ -263,15 +260,15 @@ def build_page_1_exploded(pdf):
         ("3-Place Dec (.XXX):",  "±0.003\"  [±0.08 mm]"),
         ("Reamed Bushing Bore:", "Ø0.3750\" +0.0005/-0.0000\" (H7)"),
         ("Rivet Holes (16x):",   "#30 Drill (Ø0.1285\"), 100° Csk"),
-        ("Rivet Edge / Pitch:",  ">= 2.02D Edge / 4.0D Pitch"),
-        ("D-Bore Relief (M5/6):","Ø0.134\" (R1.70 mm, 1/8\" mill)"),
-        ("Surface Finish:",      "Alodine 1200S Chromate (6061)"),
+        ("Rivet Edge / Pitch:",  ">= 2.00D Edge / 3.00D Pitch"),
+        ("D-Bore Relief (M5):",  "Ø0.134\" (R1.70 mm, 1/8\" mill)"),
+        ("Peak Height Above Div2:","0.90\" [22.9 mm] (ZERO Top Bolts!)"),
         ("Safetying Spec:",      "AC 43.13-1B  MS20995C32 (.032\")"),
     ]
     ty = 2.32
     for lbl, val in tol_lines:
-        txt(ax, tx0 + 0.07, ty, lbl, color=NAVY, fontsize=5.3, fontweight="bold", va="center")
-        txt(ax, tx0 + 1.21, ty, val, color=TEXT, fontsize=5.3, va="center")
+        txt(ax, tx0 + 0.07, ty, lbl, color=NAVY, fontsize=5.25, fontweight="bold", va="center")
+        txt(ax, tx0 + 1.24, ty, val, color=TEXT, fontsize=5.25, va="center")
         ty -= 0.212
 
     pdf.savefig(fig)
@@ -279,16 +276,16 @@ def build_page_1_exploded(pdf):
 
 
 def build_page_2_details(pdf):
-    """Page 2: Rev V8 Mounted Views + 2-Chamber Drop-In & Ch3 Actuator Summary."""
+    """Page 2: Rev V9 Mounted Views + Ultra-Low-Profile Zero-Protrusion Engineering Summary."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
         fig, 2, 8,
-        "REV V8 ENGINE-BAY INSTALLATION — Ch1+Ch2 DROP-IN SHUTTER, Ch3 ACTUATOR, +Z FIREWALL CABLE & 0-CLASH AUDIT"
+        "REV V9 ENGINE-BAY INSTALLATION — 0.90\" PEAK PROFILE ABOVE DIV2, ZERO TOP BOLTS & LOW CH3 CABLE EXIT"
     )
 
     panels = [
-        ("fig_iso_mounted.png",  [0.038, 0.565, 0.308, 0.285], "A. 3/4 MOUNTED VIEW (Ch1+Ch2 SHUTTER & Ch3 ACTUATOR)"),
-        ("fig_right_detail.png", [0.360, 0.565, 0.302, 0.285], "B. CH3 ACTUATOR CLOSE-UP (CRANKS, SPRING, STOPS, ADEL)"),
+        ("fig_iso_mounted.png",  [0.038, 0.565, 0.308, 0.285], "A. 3/4 MOUNTED VIEW (RAZOR-FLAT TOP & LOW CH3 CABLE)"),
+        ("fig_right_detail.png", [0.360, 0.565, 0.302, 0.285], "B. CH3 LOW-PROFILE ACTUATOR (DROP-LEG, SPRING & ADEL)"),
         ("fig_left_detail.png",  [0.676, 0.565, 0.286, 0.285], "C. CH1 INNERMOST SIDE & 2X FRONT BAFFLE MOUNT EARS"),
     ]
     for fname, rect, title in panels:
@@ -307,33 +304,33 @@ def build_page_2_details(pdf):
     tax.axis("off")
     ax.add_patch(Rectangle((0.418, 0.72), 4.46, 3.64, fill=False, edgecolor=BORDER, linewidth=0.8))
     ax.add_patch(Rectangle((0.418, 4.36), 4.46, 0.22, facecolor=SLATE, edgecolor="none"))
-    txt(ax, 0.48, 4.47, "D. TOP VIEW — Ch1+Ch2 COVERED, Ch3 UNCOVERED & CABLE THRU EXISTING HOLE",
-        color="white", fontsize=5.75, fontweight="bold", va="center")
+    txt(ax, 0.48, 4.47, "D. TOP VIEW — Ch1+Ch2 COVERED, Ch3 UNCOVERED & LOW CABLE THRU FIREWALL",
+        color="white", fontsize=5.7, fontweight="bold", va="center")
 
     qx, qy, qw, qh = 5.02, 0.72, 5.58, 3.86
     ax.add_patch(Rectangle((qx, qy), qw, qh, facecolor=LIGHT_BG, edgecolor=NAVY, linewidth=0.9))
     ax.add_patch(Rectangle((qx, qy + qh - 0.22), qw, 0.22, facecolor=NAVY, edgecolor="none"))
-    txt(ax, qx + 0.10, qy + qh - 0.11, "REV V8 ENGINEERING SUMMARY — ENGINE-BAY FIT, DROP-IN GEOMETRY & 0-CLASH AUDIT",
+    txt(ax, qx + 0.10, qy + qh - 0.11, "REV V9 ENGINEERING SUMMARY — ABSOLUTE MINIMUM HEIGHT & 0-CLASH AUDIT",
         color="white", fontsize=6.4, fontweight="bold", va="center")
 
     qa_blocks = [
-        ("1. 2-Chamber Coverage (Ch1 + Ch2 Only) — Clears Orange Spark Plug Leads in Ch3:",
-         "Shutter frame (169.1 mm clear span) covers ONLY the Innermost (Ch1) and Middle (Ch2) chambers, leaving Outermost Ch3 uncovered so the orange Slick/Champion ignition leads have full breathing room. All crank arms, tie-bar, return spring, stops, and Adel clamp sit compactly over Ch3."),
-        ("2. Off-Center Drop-In Louvers & Ultra-Slim 1.00\" (25.4 mm) Riveted Frame:",
-         "Using caliper-measured baffle depths (48.76 mm Div1, 58.23 mm Div2), the frame is only 25.4 mm (1.00\") tall—sitting 0.63 mm above the 58.23 mm Div2 rim! Split Ch1/Ch2 blades (M8a/M8b) pivot off-center (15.5 / 22.6 mm) so at 0° OPEN they stay flush with the frame top and drop cleanly into the cavity with 46.07 mm (1.81\") clearance above the oil cooler fins!"),
-        ("3. Direct +Z Firewall Cable Routing Through Existing Ch3 Hole:",
-         "Adel clamp (B7a) aims the 1/4\" PTFE conduit (B8) straight in +Z through the existing round hole in the Ch3 firewall wall. Pulling the cockpit knob +25.46 mm (+1.00\") smoothly closes louvers 0° -> 90° against the 90° hard stop."),
-        ("4. 2-Bolt Front Cylinder-Side Mounting (Ch1 & Ch2 Accessible Baffle Screws):",
-         "M2 FrontRail carries 2x stepped 3/32\" mounting ears with 5.16x9.0 mm slots dropping down to the 2 accessible front baffle bolts in Ch1 (X=11.4 mm) & Ch2 (X=140.5 mm)."),
+        ("1. ZERO Protrusion Above Frame Top Plane (Peak Height Slashed Nearly in Half!):",
+         "Eliminated ALL upper ears and high bolts from Shutter_RightSidePlate (M4)! Slimmed the riveted frame to 7/8\" (22.23 mm) tall so the ENTIRE assembly stays at or below Y = -32.33 mm—ONLY 0.90\" (22.86 mm) above the 58.23 mm Div2 rim (down from 1.73\" in Rev V8)!"),
+        ("2. All-Downward Ch3 Actuator & Low Cable Exit (~2\" Below Div2 Top Rim):",
+         "Both 100% identical D-bore cranks (M5) hang downward into empty Ch3 space, driving a triangulated drop-leg tie-bar (M7). The MS21919WCJ4 Adel clamp (B7a) mounts on M4's rear downward tab, aiming the 1/4\" PTFE cable straight in +Z at Y = +39.0 mm (1.91\" / ~2\" below Div2 top rim) through the existing Ch3 firewall hole (+1.00\" pull stroke)."),
+        ("3. Off-Center Drop-In Split Louvers (Ch1 + Ch2 Only, Clears Orange Spark Wires):",
+         "Split blades (M8a Ch1 74.7 mm, M8b Ch2 62.0 mm) pivot off-center (12.50 mm up / 25.60 mm drop-in) so even through the full 0°–90° arc they NEVER rise above the -32.33 mm frame top plane while keeping 42.49 mm (1.67\") clearance above the oil cooler fins!"),
+        ("4. Compact Lower 0°/90° Hard-Stop Pins & Tucked Fail-Safe Return Spring:",
+         "Both hard-stop pins (B10) and the 302 SS return spring (B9a, L=1.37\"..2.37\" vs 2.56\" max) sit down on M4's front & rear downward tabs—leaving Ch3 center wide open and keeping all castle nuts facing the open +X side for easy wrenching & safety-wiring."),
         ("5. Exhaustive All-Pairs 3D Boolean Audit Passed (CLASHES = 0 Across All 9 Angles):",
-         "Verified all 23 restrictor/rivet/hardware solids & 7 cooler/baffle solids at 0/15/30/45/60/75/78/82/90°: min vane-vane 1.90 mm, vane-frame 2.39 mm, spring-crank 5.15 mm, link-collar 3.74 mm, link-rivet 4.76 mm, fin clearance 46.07 mm (1.81\")."),
-        ("6. 100% Solid Rivets (B1) + Positive Castle-Nut & Wire-Lock Safetying (B11):",
-         "16x AN426AD4-9 flush rivets join M1–M4 via 4x 1.00\" 6061 corner angles (M10). All AN3 joints use castle nuts (AN310-3 / McMaster 91853A510) + MS20995C32 wire; 8x vane screws (B3) are factory wire-locking SS SHCS (90152A218) + MS21042-08."),
+         "Audited all 23 restrictor/rivet/hardware solids & 7 cooler/baffle solids at 0/15/30/45/60/75/78/82/90°: min vane-vane 1.90 mm, vane-frame 0.84 mm, spring-crank 12.38 mm, link-collar 4.51 mm, link-rivet 5.80 mm, fin clearance 42.49 mm, and verified YMin = -32.33 mm (0.00 mm protrusion!)."),
+        ("6. 100% Solid Rivets (B1) + Positive Aviation Safetying (B11):",
+         "16x AN426AD4-9 flush rivets join M1–M4 via 4x 7/8\" corner angles (M10). All AN3 joints use castle nuts (AN310-3 / McMaster 91853A510) + MS20995C32 wire; 8x vane screws (B3) are wire-locking #8-32 SS SHCS (90152A218) + MS21042-08."),
     ]
 
     draw_wrapped_blocks(
         ax, qx + 0.10, qy + qh - 0.27, max_chars=101, blocks=qa_blocks,
-        hdr_size=5.92, body_size=5.38, hdr_step=0.115, line_step=0.099, block_gap=0.042, indent=0.05
+        hdr_size=5.90, body_size=5.36, hdr_step=0.114, line_step=0.098, block_gap=0.040, indent=0.05
     )
 
     pdf.savefig(fig)
@@ -341,35 +338,34 @@ def build_page_2_details(pdf):
 
 
 def build_page_3_mr1_cnc(pdf):
-    """Page 3: Custom Machined Parts M1-M10 (Exact Rev V8 Dimensions) + Raw Stock S1-S4."""
+    """Page 3: Custom Machined Parts M1-M10 (Exact Rev V9 Dimensions) + Raw Stock S1-S4."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
         fig, 3, 8,
-        "CUSTOM MACHINED PARTS (M1–M10) — REV V8 MR-1 CNC SUMMARY (DETAILED DRAWINGS ON SHEETS 5–8)"
+        "CUSTOM MACHINED PARTS (M1–M10) — REV V9 MR-1 CNC SUMMARY (DETAILED DRAWINGS ON SHEETS 5–8)"
     )
 
-    txt(ax, 0.40, 7.26, "1. ALL CUSTOM MACHINED PARTS (M1–M10 MATCHES SHEET 1 NAVY BALLOONS; STOCK S1–S4 ON SHEET 4 BOM)",
-        color=NAVY, fontsize=7.65, fontweight="bold", va="center")
+    txt(ax, 0.40, 7.26, "1. ALL CUSTOM MACHINED PARTS (ONLY 9 UNIQUE PATTERNS — M5 CRANKS ARE 2X IDENTICAL!; STOCK S1–S4 ON SHEET 4)",
+        color=NAVY, fontsize=7.55, fontweight="bold", va="center")
 
     headers = ["ID", "Part Name", "Qty", "Stock", "Finished Size (mm / in)", "Material & Finish", "MR-1 CNC Setup, Tools & Key Tolerances"]
     widths = [0.42, 1.62, 0.30, 0.42, 1.70, 1.44, 4.30]
     aligns = ["center", "left", "center", "center", "left", "left", "left"]
 
     cnc_rows = [
-        ["M1",  "Shutter_RearRail",          "1", "S1", "169.1 x 25.4 x 6.35 mm\n(6.66\" x 1.00\" x 0.250\")", "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (1/4\" mill ONLY — ZERO tenons/dogbones!): simple rectangle +\n4x #30 (Ø3.26 mm) rivet holes, 100° csk Ø5.75 x 1.07 mm on inner face."],
-        ["M2",  "Shutter_FrontRail",         "1", "S1", "169.1 x 63.5 x 6.35 mm\n(6.66\" x 2.50\" x 0.250\")", "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (1/4\" mill ONLY!): step-pocket 2x 16.0 mm front ears to 3/32\",\n2x 5.16x9.0 mm Ch1/Ch2 baffle slots, 4x #30 100° csk rivet holes."],
-        ["M3",  "Shutter_LeftSidePlate",     "1", "S1", "98.0 x 25.4 x 6.35 mm\n(3.86\" x 1.00\" x 0.250\")",  "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (Ch1 innermost wall): simple rectangle, 2x 3/8\" H7 reamed\nbushing bores (B2a @ Z=32 & 72), 4x #30 100° csk rivet holes."],
-        ["M4",  "Shutter_RightSidePlate",    "1", "S1", "104.5 x 57.9 x 6.35 mm\n(4.11\" x 2.28\" x 0.250\")", "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (Ch3 actuator plate): 1/4\" profile w/ 2 upper stop/Adel ears +\n1 lower spring ear, 2x 3/8\" H7 bores, 4x #9 AN3 holes, 4x #30 csk holes."],
-        ["M5",  "Crank_Arm_Bellcrank",       "1", "S1", "46.8 x 14.8 x 6.35 mm\n(1.84\" x 0.58\" x 0.250\")",  "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (Shaft 1 @ Z=32): 1/8\" D-bore (+0.12 rad/+0.10 flat, Ø3.40\ndogbones) + 2x #9 (Ø4.98) AN3 pivot holes (tie-bar B5a & spring B9b)."],
-        ["M6",  "Crank_Arm_Upper",           "1", "S1", "30.8 x 14.8 x 6.35 mm\n(1.21\" x 0.58\" x 0.250\")",  "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (Shaft 2 @ Z=72): 1/8\" D-bore (+0.12 rad/+0.10 flat, Ø3.40\ndogbones) + 1x #9 (Ø4.98 mm) AN3 tie-bar pivot hole (B5a)."],
-        ["M7",  "Linkage_TieBar",            "1", "S1", "50.8 x 10.8 x 3.18 mm\n(2.00\" x 0.43\" x 0.125\")",  "6061-T6 Al (1/8\")\nAlodine 1200S",  "1 flat XY op (step-faced from S1 1/4\" plate): straight capsule + 3x #9\nAN3 holes (swivel B6 @ 62% toward Shaft 2 -> 0 collar clash!)."],
-        ["M8",  "Split Drop-In Vanes (a/b)", "4", "S2", "Ch1: 74.7x38.1 (2x)\nCh2: 62.0x38.1 (2x)",          "6061-T6 Al (1/16\")\nAlodine 1200S", "Cut 2x 2.94\" (Ch1) + 2x 2.44\" (Ch2) from ONE 24\" S2 bar (13.2\" spare!);\ndrill 2x #18 holes/blade @ 15.5 mm off-center drop-in pivot line (B3)."],
-        ["M9",  "Pivot_Shaft (Identical!)",  "2", "S3", "Ø6.35 x 218.7 mm\n(Ø0.250\" x 8.61\" long)",         "303 Free-Mach. SS\nPassivated",     "Soft-jaw op from S3 24\" rod (6.8\" spare!): 1 continuous 0.057\"±0.002\"\nskim flat + 4x #18 (Ø0.170\") thru-holes per shaft (2 Ch1 + 2 Ch2)."],
-        ["M10", "Corner_Angle_Bracket",      "4", "S4", "19.05 x 19.05 x 25.4 mm\n(3/4\" x 3/4\" x 1.00\" L)", "6061-T6 Al (1/8\")\nAlodine 1200S",  "Cut 4x 1.00\" from S4 extruded angle (8\" spare!): drill 4x #30 (Ø3.26 mm)\nrivet holes/angle (2/leg @ 12.60 mm from heel, 6.4 & 19.0 mm from front)."],
+        ["M1",  "Shutter_RearRail",          "1", "S1", "169.1 x 22.2 x 6.35 mm\n(6.66\" x 0.875\" x 0.250\")", "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (1/4\" mill ONLY — ZERO tenons/dogbones!): simple rectangle +\n4x #30 (Ø3.26 mm) rivet holes, 100° csk Ø5.75 x 1.07 mm on inner face."],
+        ["M2",  "Shutter_FrontRail",         "1", "S1", "169.1 x 60.3 x 6.35 mm\n(6.66\" x 2.375\" x 0.250\")", "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (1/4\" mill ONLY!): step-pocket 2x 16.0 mm front ears to 3/32\",\n2x 5.16x9.0 mm Ch1/Ch2 baffle slots, 4x #30 100° csk rivet holes."],
+        ["M3",  "Shutter_LeftSidePlate",     "1", "S1", "99.0 x 22.2 x 6.35 mm\n(3.90\" x 0.875\" x 0.250\")",  "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (Ch1 innermost wall): simple rectangle, 2x 3/8\" H7 reamed\nbushing bores (B2a @ Z=26 & 66), 4x #30 100° csk rivet holes."],
+        ["M4",  "Shutter_RightSidePlate",    "1", "S1", "99.0 x 66.8 x 6.35 mm\n(3.90\" x 2.63\" x 0.250\")",   "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (ZERO upper ears!): flat top edge + 2 downward Ch3 tabs\n(stops/spring/Adel), 2x 3/8\" H7 bores, 4x #9 AN3 holes, 4x #30 csk holes."],
+        ["M5",  "Crank_Arm_D-Bore (2X!)",    "2", "S1", "30.8 x 14.8 x 6.35 mm\n(1.21\" x 0.58\" x 0.250\")",   "6061-T6 Al (1/4\")\nAlodine 1200S",  "2X 100% IDENTICAL! 1 flat XY op: 1/8\" D-bore (+0.12 rad/+0.10 flat,\nØ3.40 dogbones, clocked 45°) + 1x #9 (Ø4.98 mm) AN3 tie-bar hole (B5a)."],
+        ["M7",  "Linkage_TieBar (Drop-Leg)", "1", "S1", "50.8 x 54.8 x 3.18 mm\n(2.00\" x 2.16\" x 0.125\")",   "6061-T6 Al (1/8\")\nAlodine 1200S",  "1 flat XY op (step-faced from S1 1/4\" plate): triangulated drop-leg w/\n4x #9 AN3 holes (2x crank pivots, spring B9b & low cable swivel B6)."],
+        ["M8",  "Split Drop-In Vanes (a/b)", "4", "S2", "Ch1: 74.7x38.1 (2x)\nCh2: 62.0x38.1 (2x)",           "6061-T6 Al (1/16\")\nAlodine 1200S", "Cut 2x 2.94\" (Ch1) + 2x 2.44\" (Ch2) from ONE 24\" S2 bar (13.2\" spare!);\ndrill 2x #18 holes/blade @ 12.50 mm off-center drop-in pivot line (B3)."],
+        ["M9",  "Pivot_Shaft (Identical!)",  "2", "S3", "Ø6.35 x 218.7 mm\n(Ø0.250\" x 8.61\" long)",          "303 Free-Mach. SS\nPassivated",     "Soft-jaw op from S3 24\" rod (6.8\" spare!): 1 continuous 0.057\"±0.002\"\nskim flat + 4x #18 (Ø0.170\") thru-holes per shaft (2 Ch1 + 2 Ch2)."],
+        ["M10", "Corner_Angle_Bracket",      "4", "S4", "19.05 x 19.05 x 22.2 mm\n(3/4\" x 3/4\" x 0.875\" L)", "6061-T6 Al (1/8\")\nAlodine 1200S",  "Cut 4x 7/8\" from S4 extruded angle (8.5\" spare!): drill 4x #30 (Ø3.26 mm)\nrivet holes/angle (2/leg @ 12.60 mm from heel, 6.35 & 15.88 mm from top)."],
     ]
 
-    cy = draw_styled_table(ax, 0.40, 7.12, widths, headers, cnc_rows, row_h=0.335, header_h=0.24,
-                           font_size=5.52, col_aligns=aligns, badge_col=0)
+    cy = draw_styled_table(ax, 0.40, 7.12, widths, headers, cnc_rows, row_h=0.365, header_h=0.24,
+                           font_size=5.55, col_aligns=aligns, badge_col=0)
 
     card_y = 0.68
     card_h = cy - card_y - 0.10
@@ -381,11 +377,11 @@ def build_page_3_mr1_cnc(pdf):
 
     stock_blocks = [
         ("S1 — 1/4\"x12\"x12\" 6061-T6511 Plate (McMaster 9246K13, $44.97):",
-         "Cuts ALL 7 flat CNC parts (M1–M7) in ONE flat sheet setup on your MR-1 with generous spare area! Frame parts M1–M4 need ZERO 1/8\" endmill mortises/T-slots/dogbones."),
+         "Cuts ALL 7 flat CNC parts (M1–M4, 2x identical M5 cranks, and drop-leg M7) in ONE flat sheet setup on your MR-1! Frame plates M1–M4 need ZERO 1/8\" endmill mortises/dogbones."),
         ("S2 — 1/16\"x1-1/2\"x24\" 6061-T6 Bar (8975K381, $6.19) & S3 — 1/4\"x24\" 303 SS Rod (8984K974, $4.42):",
          "S2 cuts ALL 4 split drop-in blades (2x 2.94\" Ch1 + 2x 2.44\" Ch2 = 10.8\" used, 13.2\" spare!). S3 cuts BOTH identical 8.61\" (218.7 mm) 303 SS shafts (6.8\" spare!)."),
         ("S4 — 3/4\"x3/4\"x1/8\" 6061-T6 Extruded Angle, 1 ft (Aircraft Spruce 03-47900-1, ~$6):",
-         "Cuts ALL 4 identical 1.00\" (25.4 mm) riveted corner brackets (M10) with 8\" spare for practice riveting!"),
+         "Cuts ALL 4 identical 7/8\" (22.23 mm) riveted corner brackets (M10) with 8.5\" spare for practice riveting!"),
     ]
     draw_wrapped_blocks(
         ax, 0.50, card_y + card_h - 0.26, max_chars=86, blocks=stock_blocks,
@@ -399,11 +395,11 @@ def build_page_3_mr1_cnc(pdf):
 
     tips_blocks = [
         ("1. Flat Plate Nest (M1–M7) & Soft-Jaw Shafts (M9):",
-         "Cut M1–M4 with 1/4\" endmill + #30/#9 drills + 3/8\" H7 reamer (0.3750\" +0.0005/-0.0000\"). Cut M5/M6 D-bores with 1/8\" endmill (Ø3.40 dogbones). Mill 0.057\"±0.002\" flat & 4x #18 holes on both 8.61\" shafts in one soft jaw."),
+         "Cut M1–M4 & M7 with 1/4\" endmill + #30/#9 drills + 3/8\" H7 reamer (0.3750\" +0.0005/-0.0000\"). Cut both identical M5 D-bores with 1/8\" endmill (Ø3.40 dogbones). Mill 0.057\"±0.002\" flat & 4x #18 holes on both 8.61\" shafts."),
         ("2. Cleco, Match-Drill #30, 100° Countersink & Alodine Before Riveting:",
-         "Clamp M1–M4 square with 1.00\" M10 angles, Cleco w/ 1/8\" silver Clecos, final-size #30 (Ø0.1285\"), countersink INNER faces of M1–M4 100° to Ø0.226\" (0.042\" deep), deburr & Alodine 1200S all 6061 parts."),
+         "Clamp M1–M4 square with 7/8\" M10 angles, Cleco w/ 1/8\" silver Clecos, final-size #30 (Ø0.1285\"), countersink INNER faces of M1–M4 100° to Ø0.226\" (0.042\" deep), deburr & Alodine 1200S all 6061 parts."),
         ("3. Squeeze 16x AN426AD4-9 Rivets, Fit Drop-In Blades & Safety-Wire:",
-         "Squeeze all 16 rivets (flush head inside, 1.5D x 0.5D shop head outside). Bolt split Ch1/Ch2 blades (15.5 mm edge UP!) with 8x wire-locking #8-32 SHCS (B3); wire all castle nuts (B5/B6/B7/B9/B10) & collars (B4a)."),
+         "Squeeze all 16 rivets (flush head inside, 1.5D x 0.5D shop head outside). Bolt split Ch1/Ch2 blades (12.50 mm short edge UP!) with 8x wire-locking #8-32 SHCS (B3); wire all castle nuts on open +X side (B11)."),
     ]
     draw_wrapped_blocks(
         ax, 5.64, card_y + card_h - 0.26, max_chars=88, blocks=tips_blocks,
@@ -415,27 +411,25 @@ def build_page_3_mr1_cnc(pdf):
 
 
 def build_page_4_bom(pdf):
-    """Page 4: 100%-Verified Rev V8 BOM (S1-S4 & B1-B11) + MAC's Hardware Fargo, ND."""
+    """Page 4: 100%-Verified Rev V9 BOM (S1-S4 & B1-B11) + MAC's Hardware Fargo, ND."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
         fig, 4, 8,
-        "REV V8 VERIFIED BILL OF MATERIALS — RAW STOCK (S1–S4) & PURCHASED HARDWARE (B1–B11) + MAC'S FARGO, ND"
+        "REV V9 VERIFIED BILL OF MATERIALS — RAW STOCK (S1–S4) & PURCHASED HARDWARE (B1–B11) + MAC'S FARGO, ND"
     )
 
     txt(ax, 0.40, 7.26, "VERIFIED MCMASTER-CARR & AIRCRAFT SPRUCE P/Ns (B1–B11 MATCHES SHEET 1 BALLOONS)  |  MAC'S FARGO: 4200 MAIN AVE, (701) 282-9900",
         color=NAVY, fontsize=7.0, fontweight="bold", va="center")
 
-    headers = ["BOM", "Component / Verified Rev V8 Spec", "Qty", "Verified Flight-Spec Source (McMaster / Aircraft Spruce)", "MAC's Hardware Fargo, ND Cross-Ref (Fit-Up / Bench)", "Est."]
+    headers = ["BOM", "Component / Verified Rev V9 Spec", "Qty", "Verified Flight-Spec Source (McMaster / Aircraft Spruce)", "MAC's Hardware Fargo, ND Cross-Ref (Fit-Up / Bench)", "Est."]
     widths = [0.42, 2.42, 0.30, 3.30, 3.24, 0.52]
     aligns = ["center", "left", "center", "left", "left", "right"]
 
     bom_rows = [
-        # --- Raw Stock for Sheet 3 / Sheets 5-8 Machined Parts M1-M10 ---
         ["S1",  "6061-T6511 Al Plate (1/4\"x12\"x12\") -> M1–M7",     "1",  "McMaster 9246K13 ($44.97) or OnlineMetals (~$35)",      "Not stocked in 1/4\" 6061 plate — order McMaster/Online", "$45"],
         ["S2",  "6061-T6 Al Flat Bar (1/16\"x1.5\"x24\") -> M8a/b",  "1",  "McMaster 8975K381 ($6.19 / 2 ft, ASTM B221)",           "Hillman/SteelWorks #11323 (1/16x1.5x4ft 6063 fit-up)",   "$6"],
         ["S3",  "303 SS Cold-Worked Rod (1/4\"x24\") -> M9",         "1",  "McMaster 8984K974 ($4.42 / 2 ft, ±0.001\", AMS5640)",   "SteelWorks #11270 (1/4\"x3ft Al rod — fit-up only!)",    "$4"],
-        ["S4",  "6061-T6 Extruded Angle (3/4\"x3/4\"x1/8\"x1ft)->M10","1", "Aircraft Spruce 03-47900-1 (1 ft cuts 4x 1.00\" M10)",  "Hillman/SteelWorks 3/4\"x1/8\" Al angle (6063 fit-up)",  "$6"],
-        # --- Purchased Hardware B1-B11 (Exact Sheet 1 Ascending Order!) ---
+        ["S4",  "6061-T6 Extruded Angle (3/4\"x3/4\"x1/8\"x1ft)->M10","1", "Aircraft Spruce 03-47900-1 (1 ft cuts 4x 7/8\" M10)",   "Hillman/SteelWorks 3/4\"x1/8\" Al angle (6063 fit-up)",  "$6"],
         ["B1",  "Solid Flush 100° Rivets (1/8\" x 9/16\" 2117-T4)",  "16", "Aircraft Spruce MS20426AD4-9 / AN426AD4-9 (1/8 lb pk)", "MAC's 1/8\" blind pop rivets or #4 screws (fit-up ONLY!)", "$7"],
         ["B2a", "SAE 841 Flanged Bronze Bushing (1/4x3/8x1/4)",      "4",  "McMaster 6338K411 ($1.48 ea, exact 1/4\" L, 1/2\" flg)","Hillman #58100 / #882991 (15/32\" L — trim to 1/4\")",    "$6"],
         ["B2b", "SAE 841 Bronze Crank Spacer (1/4x3/8x1/2\" L)",     "2",  "McMaster 6391K132 (exact 1/2\" L straight bronze)",     "Hillman #58406 (1/2\" Al spacer) / SS washer stack",     "$3"],
@@ -447,10 +441,10 @@ def build_page_4_bom(pdf):
         ["B6",  "Piper Cable Wire Swivel + #10-32 Shear Castle",     "1",  "Spruce 05-15090 (MC70371-00) + AN320-3 (or 91853A510)", "Aviation-only — order Aircraft Spruce / McFarlane",      "$12"],
         ["B7a", "High-Temp Adel Clamp (1/4\" CRES/Fluorosilicone)",  "1",  "Aircraft Spruce / McFarlane MS21919WCJ4 (450°F)",       "Hillman #881292 (1/4\" rubber clamp — fit-up ONLY!)",    "$4"],
         ["B7b", "Adel 1-9/16\" Standoff + AN3-23 + Castle Nut",      "1",  "McMaster 92510A650 (1-1/4\")+92510A643 (5/16\")+AN3-23*","Hillman #58408 (3/4\")+3/4\" Al + SS #10-32x2-1/2\"",   "$8"],
-        ["B8",  "1/4\" PTFE-Lined Cockpit Push-Pull Cable (+Z Ch3)", "1",  "McFarlane Vernier-Assist (PTFE) / Spruce A-790/A-1840", "Aviation-only — order McFarlane / Aircraft Spruce",      "$95"],
-        ["B9a", "302 SS Loop-End Spring (0.30\"x1.25\", 2.5 lb/in)", "1",  "McMaster 7749N198 ($22.78/5; 2.56\" max L -> 0.22\" mgn)","MAC's Century C-23 spring drawer (bench fit-up only)",  "$23"],
-        ["B9b", "Spring 5/16\" & 1.06\" Spacers + AN3-11/17 + Nuts", "1",  "McMaster 92510A643 & 2x 92510A645 + AN3-11/17+AN310*",  "Hillman #58397 + 2x #58406 (1/2\") Al + SS #10-32",      "$11"],
-        ["B10", "0°/90° Hard Stops: 3/4\" Al Sleeve + AN3-14 + Nut", "2",  "McMaster 92510A647 ($1.74 ea) + AN3-14 + AN310-3*",     "Hillman #58408 (3/4\" Al) + SS #10-32x1-1/2\" (fit-up)", "$8"],
+        ["B8",  "1/4\" PTFE Push-Pull Cable (~2\" Below Div2 Ch3)",  "1",  "McFarlane Vernier-Assist (PTFE) / Spruce A-790/A-1840", "Aviation-only — order McFarlane / Aircraft Spruce",      "$95"],
+        ["B9a", "302 SS Loop-End Spring (0.30\"x1.25\", 2.5 lb/in)", "1",  "McMaster 7749N198 ($22.78/5; 2.56\" max L -> 0.19\" mgn)","MAC's Century C-23 spring drawer (bench fit-up only)",  "$23"],
+        ["B9b", "Spring 1/4\" & 1.00\" Spacers + AN3-11/17 + Nuts",  "1",  "McMaster 92510A642 & 2x 92510A645 + AN3-11/17+AN310*",  "Hillman #58396 + 2x #58406 (1/2\") Al + SS #10-32",      "$11"],
+        ["B10", "Lower 0°/90° Stops: 3/4\" Al Sleeve + AN3-14 + Nut","2",  "McMaster 92510A647 ($1.74 ea) + AN3-14 + AN310-3*",     "Hillman #58408 (3/4\" Al) + SS #10-32x1-1/2\" (fit-up)", "$8"],
         ["B11", "MS20995C32 (.032\") SS Safety Wire + Cotters",      "1",  "Aircraft Spruce 05-02685 (1 lb can) + MS24665-132",     "MAC's Hillman 0.032\" SS lock wire / cotter drawer",     "$16"],
     ]
 
@@ -467,7 +461,7 @@ def build_page_4_bom(pdf):
 
     vendor_blocks = [
         ("• McMaster-Carr (mcmaster.com — ALL P/Ns Verified Live!):",
-         "Raw stock S1–S3 (9246K13, 8975K381, 8984K974), flanged bushings (6338K411) & 1/2\" crank spacers (6391K132), 1-pc 303 SS clamp collars (6435K32), wire-locking #8-32 SHCS (90152A218, 2 pks for 8x split-blade screws), #10 Al spacers (92510A643/645/646/647/650), 302 SS spring (7749N198), AND 18-8 SS #10-32 Castle Nuts (91853A510, $12.23/5)!"),
+         "Raw stock S1–S3 (9246K13, 8975K381, 8984K974), flanged bushings (6338K411) & 1/2\" crank spacers (6391K132), 1-pc 303 SS clamp collars (6435K32), wire-locking #8-32 SHCS (90152A218, 2 pks for 8x split-blade screws), #10 Al spacers (92510A642/643/645/646/647/650), 302 SS spring (7749N198), AND 18-8 SS #10-32 Castle Nuts (91853A510, $12.23/5)!"),
         ("• Aircraft Spruce (aircraftspruce.com) & McFarlane Aviation (mcfarlaneaviation.com):",
          "3/4\"x3/4\"x1/8\" 6061-T6 angle (03-47900-1), MS20426AD4-9 / AN426AD4-9 flush solid rivets, drilled-shank AN3 bolts (AN3-11/13/14/17/23), AN310-3/AN320-3 castle nuts, AN960C416L/C10L washers, MS21042-08 locknuts, MS21919WCJ4 Adel, swivel 05-15090 (MC70371-00), wire 05-02685 & PTFE cable."),
         ("• MAC's Hardware — 4200 Main Ave, Fargo, ND 58103 | (701) 282-9900 (macshardware.com):",
@@ -554,21 +548,20 @@ def _draw_part_card(ax_page, x, y, w, h, code, title, spec_right):
 
 
 def _draw_riveted_rail_plan(ax, include_ears=False):
-    """Draw true-scale XY plan of Rev V8 M1 (RearRail) or M2 (FrontRail): 169.10 x 25.40 mm (1.00" slim!)."""
-    L_r, D_f = 169.10, 25.40
+    """Draw true-scale XY plan of Rev V9 M1 (RearRail) or M2 (FrontRail): 169.10 x 22.23 mm (7/8" slim!)."""
+    L_r, D_f = 169.10, 22.23
     ax.add_patch(Rectangle((0.0, 0.0), L_r, D_f, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.1))
-    # 4x #30 (Ø3.26 mm) 100-deg csk (Ø5.75 mm) rivet holes: X = 3.10 & 166.00; Y = 6.40 & 19.00 from front!
+    # 4x #30 (Ø3.26 mm) 100-deg csk rivet holes: X = 3.10 & 166.00; Y = 6.35 & 15.88 from top!
     for rx in (3.10, L_r - 3.10):
-        for ry in (6.40, 19.00):
+        for ry in (6.35, 15.88):
             ax.add_patch(Circle((rx, ry), 2.88, facecolor="#F8FAFC", edgecolor=OBJ_COL, lw=0.6, ls="--"))
             ax.add_patch(Circle((rx, ry), 1.63, facecolor="white", edgecolor=OBJ_COL, lw=0.9))
-            _crosshair(ax, rx, ry, 2.5, lw=0.38)
+            _crosshair(ax, rx, ry, 2.3, lw=0.38)
 
     if include_ears:
-        # 2x Front Cylinder-Side Mounting Ears (Ch1 & Ch2): relative to rail left edge X_in = -1.60!
-        ear_xs = [13.54, 140.08]
-        slot_xs = [13.04, 142.08]
-        ear_w, y_ear_end, y_slot = 16.00, 63.50, 53.50
+        ear_xs = [13.54, 135.08]
+        slot_xs = [13.04, 137.08]
+        ear_w, y_ear_end, y_slot = 16.00, 60.33, 50.33
         for ex, sx in zip(ear_xs, slot_xs):
             ax.add_patch(Rectangle((ex - ear_w / 2.0, D_f), ear_w, y_ear_end - D_f,
                                    facecolor="#DCE7F5", edgecolor=OBJ_COL, lw=1.0))
@@ -582,33 +575,31 @@ def _draw_riveted_rail_plan(ax, include_ears=False):
 
 
 def build_page_5_rails_angle_dwg(pdf):
-    """Page 5: Shop Engineering Drawings for M1 (RearRail), M2 (FrontRail w/ 2 Ears) & M10 (Corner Angle, Qty 4)."""
+    """Page 5: Shop Engineering Drawings for M1 (RearRail), M2 (FrontRail w/ 2 Ears) & M10 (7/8" Corner Angle, Qty 4)."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
         fig, 5, 8,
-        "MACHINED PART DRAWINGS — M1 (REARRAIL), M2 (FRONTRAIL — 2 EARS) & M10 (1.00\" CORNER ANGLE, QTY 4)"
+        "MACHINED PART DRAWINGS — M1 (REARRAIL), M2 (FRONTRAIL — 2 EARS) & M10 (7/8\" CORNER ANGLE, QTY 4)"
     )
 
-    # --- TOP-LEFT CARD: M1 Shutter_RearRail ---
-    _draw_part_card(ax, 0.38, 4.30, 6.72, 3.02, "M1", "SHUTTER_REARRAIL (SLIM 1.00\" FLAT PLATE — ZERO TENONS!)",
+    _draw_part_card(ax, 0.38, 4.30, 6.72, 3.02, "M1", "SHUTTER_REARRAIL (ULTRA-SLIM 7/8\" FLAT PLATE — ZERO TENONS!)",
                     "QTY: 1  |  S1: 1/4\" 6061-T6  |  ALODINE")
 
     ax1 = fig.add_axes([0.045, 0.525, 0.59, 0.295])
     ax1.set_aspect("equal")
     ax1.axis("off")
     _draw_riveted_rail_plan(ax1, include_ears=False)
-    _dim_h(ax1, 0.0, 169.10, 38.0, 25.4, 25.4, "169.10 [6.657\"] ±0.08 mm", fs=5.4)
-    _dim_h(ax1, 3.10, 166.00, 31.5, 19.0, 19.0, "162.90 [6.413\"] RIVET PITCH (3.10 FROM ENDS)", fs=4.95)
-    _dim_v(ax1, 0.0, 25.40, -12.0, 0.0, 0.0, "25.40 [1.000\"]", fs=5.2)
-    _dim_v(ax1, 0.0, 6.40, 178.0, 169.1, 166.0, "6.40", fs=4.8, rot=0, text_dx=7.0)
-    _dim_v(ax1, 6.40, 19.00, 178.0, 166.0, 166.0, "12.60", fs=4.9, rot=0, text_dx=7.5)
-    _leader(ax1, (166.00, 6.40), (105.0, -10.5), "4X #30 DRILL (Ø3.26 / 0.1285\") THRU\n100° CSK Ø5.75 x 1.07 mm ON INNER FACE (B1)", fs=4.8, ha="center")
+    _dim_h(ax1, 0.0, 169.10, 35.0, 22.23, 22.23, "169.10 [6.657\"] ±0.08 mm", fs=5.4)
+    _dim_h(ax1, 3.10, 166.00, 28.5, 15.88, 15.88, "162.90 [6.413\"] RIVET PITCH (3.10 FROM ENDS)", fs=4.95)
+    _dim_v(ax1, 0.0, 22.23, -12.0, 0.0, 0.0, "22.23 [0.875\"]", fs=5.2)
+    _dim_v(ax1, 0.0, 6.35, 178.0, 169.1, 166.0, "6.35", fs=4.8, rot=0, text_dx=7.0)
+    _dim_v(ax1, 6.35, 15.88, 178.0, 166.0, 166.0, "9.53", fs=4.9, rot=0, text_dx=7.5)
+    _leader(ax1, (166.00, 6.35), (105.0, -10.5), "4X #30 DRILL (Ø3.26 / 0.1285\") THRU\n100° CSK Ø5.75 x 1.07 mm ON INNER FACE (B1)", fs=4.8, ha="center")
     txt(ax1, 84.5, -18.5, "INNER FACE SHOWN  |  THICKNESS = 6.35 mm [0.250\"]  |  CUT 100% WITH 1/4\" ENDMILL!", color=SLATE,
         fontsize=4.9, fontweight="bold", ha="center")
     ax1.set_xlim(-22, 196)
-    ax1.set_ylim(-22, 44)
+    ax1.set_ylim(-22, 41)
 
-    # --- TOP-RIGHT CARD: M10 Corner_Angle_Bracket (Qty 4, Stock S4) ---
     _draw_part_card(ax, 7.22, 4.30, 3.40, 3.02, "M10", "CORNER_ANGLE (QTY 4)",
                     "S4: 3/4\"x1/8\" 6061")
 
@@ -627,19 +618,18 @@ def build_page_5_rails_angle_dwg(pdf):
     _dim_h(ax10, 0, 12.60, 23.5, 19.05, 3.2, "12.60", fs=4.6)
 
     x0_s = 28.0
-    ax10.add_patch(Rectangle((x0_s, 0.0), 25.40, 19.05, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.1))
-    ax10.plot([x0_s, x0_s + 25.40], [3.175, 3.175], color=OBJ_COL, lw=0.7)
-    for ry in (6.40, 19.00):
+    ax10.add_patch(Rectangle((x0_s, 0.0), 22.23, 19.05, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.1))
+    ax10.plot([x0_s, x0_s + 22.23], [3.175, 3.175], color=OBJ_COL, lw=0.7)
+    for ry in (6.35, 15.88):
         ax10.add_patch(Circle((x0_s + ry, 12.60), 1.63, facecolor="white", edgecolor=OBJ_COL, lw=0.9))
-        _crosshair(ax10, x0_s + ry, 12.60, 2.4, lw=0.38)
-    _dim_h(ax10, x0_s, x0_s + 25.40, 25.5, 19.05, 19.05, "25.40 [1.000\"]", fs=4.9)
-    _dim_h(ax10, x0_s, x0_s + 6.40, -5.5, 0, 12.6, "6.40", fs=4.5)
-    _dim_h(ax10, x0_s + 6.40, x0_s + 19.00, -5.5, 12.6, 12.6, "12.60", fs=4.6)
-    _leader(ax10, (x0_s + 19.00, 12.60), (x0_s + 12.5, -12.5), "4X #30 (Ø3.26) THRU (2/LEG)\nWALL = 3.18 [1/8\"] | >=2.02D EDGE", fs=4.5, ha="center")
-    ax10.set_xlim(-11, 58)
+        _crosshair(ax10, x0_s + ry, 12.60, 2.3, lw=0.38)
+    _dim_h(ax10, x0_s, x0_s + 22.23, 25.5, 19.05, 19.05, "22.23 [0.875\"]", fs=4.9)
+    _dim_h(ax10, x0_s, x0_s + 6.35, -5.5, 0, 12.6, "6.35", fs=4.5)
+    _dim_h(ax10, x0_s + 6.35, x0_s + 15.88, -5.5, 12.6, 12.6, "9.53", fs=4.6)
+    _leader(ax10, (x0_s + 15.88, 12.60), (x0_s + 11.0, -12.5), "4X #30 (Ø3.26) THRU (2/LEG)\nWALL = 3.18 [1/8\"] | 2.0D EDGE / 3.0D PITCH", fs=4.4, ha="center")
+    ax10.set_xlim(-11, 56)
     ax10.set_ylim(-16, 30)
 
-    # --- BOTTOM CARD: M2 Shutter_FrontRail ---
     _draw_part_card(ax, 0.38, 0.68, 10.24, 3.48, "M2", "SHUTTER_FRONTRAIL (2X STEPPED CH1/CH2 BAFFLE EARS + 4X FLUSH RIVET HOLES)",
                     "QTY: 1  |  S1: 1/4\" 6061-T6  |  EAR STEP: 2.38 mm [3/32\"]  |  ALODINE")
 
@@ -647,75 +637,72 @@ def build_page_5_rails_angle_dwg(pdf):
     ax2.set_aspect("equal")
     ax2.axis("off")
     _draw_riveted_rail_plan(ax2, include_ears=True)
-    _dim_h(ax2, 0.0, 13.04, 71.5, 25.4, 53.5, "13.04", fs=4.8)
-    _dim_h(ax2, 0.0, 142.08, 79.5, 25.4, 53.5, "142.08 [5.594\"] (CH1 & CH2 SLOT CENTERS FROM M2 LEFT EDGE)", fs=5.0)
-    _dim_v(ax2, 0.0, 63.50, -13.0, 0.0, 5.54, "63.50 [2.500\"]", fs=5.2)
-    _dim_v(ax2, 0.0, 53.50, 180.0, 169.1, 148.0, "53.50 [2.106\"]", fs=5.0)
-    _dim_h(ax2, 132.08, 148.08, 71.0, 63.5, 63.5, "2X 16.00 EAR", fs=4.8)
-    _leader(ax2, (146.0, 53.5), (92.0, 52.0), "2X SLOT: 5.16 x 9.00 mm\n(FRONT CH1 & CH2 BAFFLE SCREWS)", fs=4.8, ha="center")
-    _leader(ax2, (13.5, 40.0), (58.0, 38.0), "EAR CENTERS X:\n13.54 (Ch1), 140.08 (Ch2)", fs=4.7)
+    _dim_h(ax2, 0.0, 13.04, 68.5, 22.23, 50.33, "13.04", fs=4.8)
+    _dim_h(ax2, 0.0, 137.08, 76.5, 22.23, 50.33, "137.08 [5.397\"] (CH1 & CH2 SLOT CENTERS FROM M2 LEFT EDGE)", fs=5.0)
+    _dim_v(ax2, 0.0, 60.33, -13.0, 0.0, 5.54, "60.33 [2.375\"]", fs=5.2)
+    _dim_v(ax2, 0.0, 50.33, 180.0, 169.1, 143.0, "50.33 [1.981\"]", fs=5.0)
+    _dim_h(ax2, 127.08, 143.08, 68.0, 60.33, 60.33, "2X 16.00 EAR", fs=4.8)
+    _leader(ax2, (141.0, 50.33), (88.0, 49.0), "2X SLOT: 5.16 x 9.00 mm\n(FRONT CH1 & CH2 BAFFLE SCREWS)", fs=4.8, ha="center")
+    _leader(ax2, (13.5, 38.0), (56.0, 35.0), "EAR CENTERS X:\n13.54 (Ch1), 135.08 (Ch2)", fs=4.7)
     txt(ax2, 84.5, -10.5, "INNER FACE SHOWN  |  4X #30 100° CSK RIVET HOLES IDENTICAL TO M1 (169.10 OVERALL)",
         color=SLATE, fontsize=5.0, fontweight="bold", ha="center")
     ax2.set_xlim(-25, 198)
-    ax2.set_ylim(-15, 88)
+    ax2.set_ylim(-15, 85)
 
-    # Right side: SIDE SECTION — STEPPED EAR
     ax2s = fig.add_axes([0.725, 0.115, 0.23, 0.32])
     ax2s.set_aspect("equal")
     ax2s.axis("off")
     zsc = 2.6
-    ax2s.add_patch(Rectangle((0.0, 0.0), 25.4, 6.35 * zsc, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.15))
-    ax2s.add_patch(Rectangle((25.4, 1.75 * zsc), 38.1, 2.38 * zsc, facecolor="#DCE7F5", edgecolor=OBJ_COL, lw=1.15))
-    ax2s.plot([25.4, 25.4], [1.75 * zsc + 0.3, 4.13 * zsc - 0.3], color="#DCE7F5", lw=1.8)
-    ax2s.plot([50.92, 50.92], [1.75 * zsc, 4.13 * zsc], color=OBJ_COL, lw=0.75, ls="--")
-    ax2s.plot([56.08, 56.08], [1.75 * zsc, 4.13 * zsc], color=OBJ_COL, lw=0.75, ls="--")
-    ax2s.plot([53.5, 53.5], [1.75 * zsc - 3.0, 4.13 * zsc + 3.0], color=CL_COL, lw=0.45, ls=(0, (5, 2, 1.5, 2)))
+    ax2s.add_patch(Rectangle((0.0, 0.0), 22.23, 6.35 * zsc, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.15))
+    ax2s.add_patch(Rectangle((22.23, 1.75 * zsc), 38.1, 2.38 * zsc, facecolor="#DCE7F5", edgecolor=OBJ_COL, lw=1.15))
+    ax2s.plot([22.23, 22.23], [1.75 * zsc + 0.3, 4.13 * zsc - 0.3], color="#DCE7F5", lw=1.8)
+    ax2s.plot([47.75, 47.75], [1.75 * zsc, 4.13 * zsc], color=OBJ_COL, lw=0.75, ls="--")
+    ax2s.plot([52.91, 52.91], [1.75 * zsc, 4.13 * zsc], color=OBJ_COL, lw=0.75, ls="--")
+    ax2s.plot([50.33, 50.33], [1.75 * zsc - 3.0, 4.13 * zsc + 3.0], color=CL_COL, lw=0.45, ls=(0, (5, 2, 1.5, 2)))
     _dim_v(ax2s, 0.0, 6.35 * zsc, -7.5, 0.0, 0.0, "6.35\n[0.250\"]", fs=4.9, rot=0, text_dx=-6.5)
-    _dim_v(ax2s, 1.75 * zsc, 4.13 * zsc, 70.5, 63.5, 63.5, "2.38\n[3/32\"]", fs=4.9, rot=0, text_dx=7.0)
-    _dim_v(ax2s, 0.0, 1.75 * zsc, 38.0, 25.4, 25.4, "1.75 STEP", fs=4.6, rot=0, text_dx=10.5)
-    _dim_h(ax2s, 0.0, 25.4, -7.5, 0.0, 0.0, "25.4 RAIL", fs=4.8)
-    _dim_h(ax2s, 25.4, 63.5, -7.5, 1.75 * zsc, 1.75 * zsc, "38.1 EAR", fs=4.8)
-    txt(ax2s, 32.0, 6.35 * zsc + 13.0, "SIDE SECTION — STEPPED EAR", color=NAVY, fontsize=5.3, fontweight="bold", ha="center")
-    txt(ax2s, 32.0, 6.35 * zsc + 8.0, "(Z-SCALE ENLARGED FOR CLARITY)", color=MUTED, fontsize=4.6, ha="center")
-    txt(ax2s, 32.0, -17.5, "CLEARANCE ABOVE 1.60 mm\nBAFFLE FLANGE = 0.15 mm", color=SLATE, fontsize=4.6, ha="center")
-    ax2s.set_xlim(-20, 86)
+    _dim_v(ax2s, 1.75 * zsc, 4.13 * zsc, 67.5, 60.33, 60.33, "2.38\n[3/32\"]", fs=4.9, rot=0, text_dx=7.0)
+    _dim_v(ax2s, 0.0, 1.75 * zsc, 35.0, 22.23, 22.23, "1.75 STEP", fs=4.6, rot=0, text_dx=10.5)
+    _dim_h(ax2s, 0.0, 22.23, -7.5, 0.0, 0.0, "22.2 RAIL", fs=4.8)
+    _dim_h(ax2s, 22.23, 60.33, -7.5, 1.75 * zsc, 1.75 * zsc, "38.1 EAR", fs=4.8)
+    txt(ax2s, 30.0, 6.35 * zsc + 13.0, "SIDE SECTION — STEPPED EAR", color=NAVY, fontsize=5.3, fontweight="bold", ha="center")
+    txt(ax2s, 30.0, 6.35 * zsc + 8.0, "(Z-SCALE ENLARGED FOR CLARITY)", color=MUTED, fontsize=4.6, ha="center")
+    txt(ax2s, 30.0, -17.5, "CLEARANCE ABOVE 1.60 mm\nBAFFLE FLANGE = 0.15 mm", color=SLATE, fontsize=4.6, ha="center")
+    ax2s.set_xlim(-20, 84)
     ax2s.set_ylim(-23, 34)
 
     pdf.savefig(fig)
     plt.close(fig)
 
 
-def _draw_v8_m4_view(ax):
-    """Draw true-scale YZ flat view of Rev V8 M4 (RightSidePlate over Ch3 w/ 2 upper ears + 1 lower spring ear)."""
-    # Local Y_loc = y - (-35.50): main body Y_loc in [0, 25.40], Z in [0, 98.00]
-    # stop0 ear: Y_loc in [-12.50, 0], Z in [6.0, 20.0]
-    # adel/stop90 ear: Y_loc in [-18.00, 0], Z in [84.0, 104.5]
-    # lower spring ear: Y_loc in [25.40, 39.90], Z in [72.5, 84.0]
+def _draw_v9_m4_view(ax):
+    """Draw true-scale YZ flat view of Rev V9 M4 (ZERO upper ears! 2 clean downward Ch3 tabs)."""
+    # Local Y_loc = y - (-32.33): 0.00 = FLAT TOP EDGE, 22.23 = frame bottom
+    # Front tab: Y_loc = 22.23..56.83, Z = 2.0..18.5
+    # Rear tab:  Y_loc = 22.23..66.83, Z = 77.5..99.0
     pts = [
-        (0.0, 0.0), (25.40, 0.0), (25.40, 72.50), (39.90, 72.50), (39.90, 84.00),
-        (25.40, 84.00), (25.40, 98.00), (0.0, 98.00), (0.0, 104.50), (-18.00, 104.50),
-        (-18.00, 84.00), (0.0, 84.00), (0.0, 20.00), (-12.50, 20.00), (-12.50, 6.00), (0.0, 6.00)
+        (0.0, 0.0), (22.23, 0.0), (22.23, 2.00), (56.83, 2.00), (56.83, 18.50),
+        (22.23, 18.50), (22.23, 77.50), (66.83, 77.50), (66.83, 99.00), (0.0, 99.00)
     ]
     ax.add_patch(Polygon(pts, closed=True, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.1))
 
     # 4x #30 (Ø3.26) 100-deg csk rivet holes on inner face
-    for rz in (9.40, 88.60):
-        for ry in (6.40, 19.00):
+    for rz in (9.40, 89.60):
+        for ry in (6.35, 15.88):
             ax.add_patch(Circle((ry, rz), 2.88, facecolor="#F8FAFC", edgecolor=OBJ_COL, lw=0.6, ls="--"))
             ax.add_patch(Circle((ry, rz), 1.63, facecolor="white", edgecolor=OBJ_COL, lw=0.9))
-            _crosshair(ax, ry, rz, 2.5, lw=0.38)
+            _crosshair(ax, ry, rz, 2.3, lw=0.38)
 
-    # 2x Reamed 3/8" H7 Bushing Bores @ Y_loc = 15.50, Z = 32.00 & 72.00
-    for zv in (32.00, 72.00):
-        ax.add_patch(Circle((15.50, zv), 9.525 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=1.0))
-        _crosshair(ax, 15.50, zv, 5.2, lw=0.45)
+    # 2x Reamed 3/8" H7 Bushing Bores @ Y_loc = 13.00, Z = 26.00 & 66.00
+    for zv in (26.00, 66.00):
+        ax.add_patch(Circle((13.00, zv), 9.525 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=1.0))
+        _crosshair(ax, 13.00, zv, 5.0, lw=0.45)
 
-    # 4x #9 (Ø4.98 mm) AN3 holes
+    # 4x #9 (Ø4.98 mm) AN3 holes (ALL below Y_loc = 22.23!)
     holes = [
-        ("H1", -6.00,  13.00, (-16.5, 13.0)),
-        ("H2", -6.00,  91.00, (-22.5, 91.0)),
-        ("H3", -11.00, 98.50, (-22.5, 100.5)),
-        ("H4", 34.00,  78.50, (44.0,  78.5)),
+        ("H1", 34.93,  7.30, (34.93, -3.0)),
+        ("H2", 34.93, 84.70, (34.93, 71.5)),
+        ("H3", 49.73, 10.50, (62.5,  10.5)),
+        ("H4", 59.83, 93.00, (72.5,  93.0)),
     ]
     for lbl, hy, hz, (lx, ly) in holes:
         ax.add_patch(Circle((hy, hz), 4.98 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=0.9))
@@ -724,80 +711,78 @@ def _draw_v8_m4_view(ax):
             bbox=dict(facecolor="white", edgecolor="none", pad=0.3))
 
 
-def _draw_v8_m3_view(ax):
-    """Draw true-scale YZ flat view of Rev V8 M3 (LeftSidePlate — simple 98.00 x 25.40 mm rectangle!)."""
-    ax.add_patch(Rectangle((0, 0), 25.40, 98.00, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.1))
-    for rz in (9.40, 88.60):
-        for ry in (6.40, 19.00):
+def _draw_v9_m3_view(ax):
+    """Draw true-scale YZ flat view of Rev V9 M3 (LeftSidePlate — simple 99.00 x 22.23 mm rectangle!)."""
+    ax.add_patch(Rectangle((0, 0), 22.23, 99.00, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.1))
+    for rz in (9.40, 89.60):
+        for ry in (6.35, 15.88):
             ax.add_patch(Circle((ry, rz), 2.88, facecolor="#F8FAFC", edgecolor=OBJ_COL, lw=0.6, ls="--"))
             ax.add_patch(Circle((ry, rz), 1.63, facecolor="white", edgecolor=OBJ_COL, lw=0.9))
-            _crosshair(ax, ry, rz, 2.5, lw=0.38)
-    for zv in (32.00, 72.00):
-        ax.add_patch(Circle((15.50, zv), 9.525 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=1.0))
-        _crosshair(ax, 15.50, zv, 5.2, lw=0.45)
+            _crosshair(ax, ry, rz, 2.3, lw=0.38)
+    for zv in (26.00, 66.00):
+        ax.add_patch(Circle((13.00, zv), 9.525 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=1.0))
+        _crosshair(ax, 13.00, zv, 5.0, lw=0.45)
 
 
 def build_page_6_sideplates_dwg(pdf):
-    """Page 6: Shop Engineering Drawings for M4 (Ch3 Actuator Plate), M3 (Ch1 Flat Side Plate) & DETAIL R."""
+    """Page 6: Shop Engineering Drawings for M4 (Zero-Protrusion Ch3 Plate), M3 (Ch1 Flat) & DETAIL R."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
         fig, 6, 8,
-        "MACHINED PART DRAWINGS — M4 (CH3 ACTUATOR PLATE), M3 (CH1 FLAT PLATE) & RIVET JOINT DETAIL R"
+        "MACHINED PART DRAWINGS — M4 (ZERO-PROTRUSION CH3 PLATE), M3 (CH1 FLAT) & RIVET JOINT DETAIL R"
     )
 
-    # --- LEFT CARD: M4 Shutter_RightSidePlate (Ch3 Actuator Plate w/ Hole Table!) ---
-    _draw_part_card(ax, 0.38, 0.68, 5.72, 6.64, "M4", "SHUTTER_RIGHTSIDEPLATE (CH3 ACTUATOR PLATE)",
+    _draw_part_card(ax, 0.38, 0.68, 5.72, 6.64, "M4", "SHUTTER_RIGHTSIDEPLATE (FLAT TOP — ZERO UPPER EARS!)",
                     "QTY: 1  |  1/4\" 6061-T6  |  ALODINE 1200S")
 
     ax4 = fig.add_axes([0.045, 0.285, 0.50, 0.53])
     ax4.set_aspect("equal")
     ax4.axis("off")
-    _draw_v8_m4_view(ax4)
+    _draw_v9_m4_view(ax4)
 
-    _dim_v(ax4, 0.0, 98.00, 52.0, 25.4, 25.4, "98.00 [3.858\"]", fs=5.1)
-    _dim_v(ax4, 0.0, 32.00, 44.5, 25.4, 15.5, "32.00", fs=4.7)
-    _dim_v(ax4, 32.00, 72.00, 44.5, 15.5, 15.5, "40.00", fs=4.7)
-    _dim_h(ax4, -18.00, 39.90, 113.0, 104.5, 84.0, "57.90 [2.280\"] OVERALL", fs=5.1)
-    _dim_h(ax4, 0.0, 25.40, -8.5, 0.0, 0.0, "25.40 [1.000\"]", fs=5.0)
-    _dim_h(ax4, 0.0, 15.50, -15.5, 0.0, 32.0, "15.50 [0.610\"] PIVOT", fs=4.8)
-    _dim_v(ax4, 0.0, 104.50, -32.5, 0.0, -18.0, "104.50 [4.114\"]", fs=5.0)
-    _leader(ax4, (19.5, 32.0), (59.0, 24.0), "2X Ø9.525 mm [Ø0.3750\" H7]\nREAMED BORES (B2a)", fs=4.6)
-    _leader(ax4, (19.0, 9.40), (59.0, 5.0), "4X #30 (Ø3.26) 100° CSK\nINNER FACE (B1)", fs=4.6)
+    _dim_v(ax4, 0.0, 99.00, -15.5, 0.0, 0.0, "99.00 [3.898\"]", fs=5.1)
+    _dim_v(ax4, 0.0, 26.00, -7.5, 0.0, 13.0, "26.00", fs=4.7)
+    _dim_v(ax4, 26.00, 66.00, -7.5, 13.0, 13.0, "40.00", fs=4.7)
+    _dim_h(ax4, 0.0, 66.83, 108.5, 99.0, 99.0, "66.83 [2.631\"] OVERALL", fs=5.1)
+    _dim_h(ax4, 0.0, 22.23, -10.0, 0.0, 0.0, "22.23 [0.875\"]", fs=4.9)
+    _dim_h(ax4, 0.0, 56.83, -17.5, 0.0, 2.0, "56.83 FRONT TAB", fs=4.8)
+    _dim_v(ax4, 77.50, 99.00, 77.5, 66.83, 66.83, "21.50", fs=4.7, rot=0, text_dx=6.5)
+    _dim_v(ax4, 2.00, 18.50, 77.5, 56.83, 56.83, "16.50", fs=4.7, rot=0, text_dx=6.5)
+    _leader(ax4, (17.5, 66.0), (42.0, 52.0), "2X Ø9.525 mm [Ø0.3750\" H7]\nREAMED BORES (Y=13.00)", fs=4.6)
+    _leader(ax4, (15.88, 9.40), (42.0, 38.0), "4X #30 (Ø3.26) 100° CSK\nINNER FACE (B1)", fs=4.6)
+    txt(ax4, 0.0, 114.5, "<- FLAT TOP EDGE (ZERO UPPER BOLTS!)", color=RED, fontsize=4.8, fontweight="bold", ha="left")
+    ax4.set_xlim(-25, 102)
+    ax4.set_ylim(-22, 118)
 
-    ax4.set_xlim(-40, 100)
-    ax4.set_ylim(-21, 119)
-
-    m4_hdrs = ["Hole", "Function (All 4X: #9 Drill Ø4.98 mm / Ø0.196\" Thru)", "Y from Frame Top (mm)", "Z from Front (mm)"]
+    m4_hdrs = ["Hole", "Function (All 4X: #9 Drill Ø4.98 mm / Ø0.196\" Thru)", "Y Down From Top (mm)", "Z From Front (mm)"]
     m4_w = [0.46, 2.74, 1.15, 1.15]
     m4_rows = [
-        ["H1", "0° Open Hard-Stop Pin (B10: AN3-14 + 3/4\" Sleeve)",  "-6.00  [-0.236\"]",  "13.00  [0.512\"]"],
-        ["H2", "90° Closed Hard-Stop Pin (B10: AN3-14 + 3/4\" Slv)", "-6.00  [-0.236\"]",  "91.00  [3.583\"]"],
-        ["H3", "MS21919WCJ4 Adel Standoff (B7b: AN3-23, +Z Cable)",  "-11.00 [-0.433\"]",  "98.50  [3.878\"]"],
-        ["H4", "Rear Fail-Safe Spring Anchor (B9b: AN3-17)",         "+34.00 [+1.339\"]",  "78.50  [3.091\"]"],
+        ["H1", "0° Open Hard-Stop Pin (B10: AN3-14 + 3/4\" Sleeve)",  "34.93  [1.375\"]", " 7.30  [0.287\"]"],
+        ["H2", "90° Closed Hard-Stop Pin (B10: AN3-14 + 3/4\" Slv)", "34.93  [1.375\"]", "84.70  [3.335\"]"],
+        ["H3", "Front Fail-Safe Spring Anchor (B9b: AN3-17)",        "49.73  [1.958\"]", "10.50  [0.413\"]"],
+        ["H4", "Low Ch3 Adel Standoff (B7b: AN3-23, ~2\" Below Div2)","59.83  [2.356\"]", "93.00  [3.661\"]"],
     ]
     draw_styled_table(ax, 0.49, 2.15, m4_w, m4_hdrs, m4_rows, row_h=0.255, header_h=0.24,
-                      font_size=5.35, col_aligns=["center", "left", "center", "center"])
+                      font_size=5.32, col_aligns=["center", "left", "center", "center"])
 
-    # --- RIGHT CARD: M3 Shutter_LeftSidePlate (Simple Flat Ch1 Plate!) + DETAIL R ---
     _draw_part_card(ax, 6.24, 0.68, 4.38, 6.64, "M3", "SHUTTER_LEFTSIDEPLATE (CH1 FLAT)",
                     "QTY: 1  |  1/4\" 6061-T6  |  ALODINE 1200S")
 
     ax3 = fig.add_axes([0.585, 0.355, 0.365, 0.465])
     ax3.set_aspect("equal")
     ax3.axis("off")
-    _draw_v8_m3_view(ax3)
-    _dim_v(ax3, 0.0, 98.00, -14.5, 0.0, 0.0, "98.00 [3.858\"]", fs=5.2)
-    _dim_v(ax3, 0.0, 32.00, -7.0, 0.0, 15.5, "32.00", fs=4.8)
-    _dim_v(ax3, 32.00, 72.00, -7.0, 15.5, 15.5, "40.00", fs=4.8)
-    _dim_h(ax3, 0.0, 25.40, 105.0, 98.0, 98.0, "25.40 [1.000\"]", fs=5.1)
-    _dim_h(ax3, 6.40, 19.00, -7.5, 9.4, 9.4, "12.60", fs=4.8)
-    _dim_v(ax3, 0.0, 9.40, 33.0, 25.4, 19.0, "9.40", fs=4.7, rot=0, text_dx=7.0)
-    _dim_v(ax3, 88.60, 98.00, 33.0, 19.0, 25.4, "9.40", fs=4.7, rot=0, text_dx=7.0)
-    _leader(ax3, (19.5, 72.0), (34.0, 56.0), "2X Ø0.3750\" H7\nREAMED BORES\n(Y = 15.50 FROM TOP\nTHK = 6.35 [1/4\"])", fs=4.6)
-    ax3.set_xlim(-22, 74)
-    ax3.set_ylim(-14, 113)
+    _draw_v9_m3_view(ax3)
+    _dim_v(ax3, 0.0, 99.00, -14.5, 0.0, 0.0, "99.00 [3.898\"]", fs=5.2)
+    _dim_v(ax3, 0.0, 26.00, -7.0, 0.0, 13.0, "26.00", fs=4.8)
+    _dim_v(ax3, 26.00, 66.00, -7.0, 13.0, 13.0, "40.00", fs=4.8)
+    _dim_h(ax3, 0.0, 22.23, 106.0, 99.0, 99.0, "22.23 [0.875\"]", fs=5.1)
+    _dim_h(ax3, 6.35, 15.88, -7.5, 9.4, 9.4, "9.53", fs=4.8)
+    _dim_v(ax3, 0.0, 9.40, 30.0, 22.23, 15.88, "9.40", fs=4.7, rot=0, text_dx=7.0)
+    _dim_v(ax3, 89.60, 99.00, 30.0, 15.88, 22.23, "9.40", fs=4.7, rot=0, text_dx=7.0)
+    _leader(ax3, (17.5, 66.0), (31.0, 50.0), "2X Ø0.3750\" H7\nREAMED BORES\n(Y = 13.00 FROM TOP\nTHK = 6.35 [1/4\"])", fs=4.6)
+    ax3.set_xlim(-22, 72)
+    ax3.set_ylim(-14, 114)
 
-    # DETAIL R (3X) — Riveted Corner-Angle Cross-Section (M10 + B1 AN426AD4-9)
     ax4d = fig.add_axes([0.585, 0.092, 0.37, 0.23])
     ax4d.set_aspect("equal")
     ax4d.axis("off")
@@ -860,84 +845,39 @@ def _draw_dbore_2d(ax, cx, cy, rot_deg=45.0, scale=1.0):
 
 
 def build_page_7_cranks_tiebar_dwg(pdf):
-    """Page 7: Shop Engineering Drawings for M5, M6, M7 + 5X Enlarged 1/4" D-Bore Detail."""
+    """Page 7: Shop Drawings for M5 (2x Identical D-Bore Cranks), M7 (Drop-Leg Tie-Bar) & DETAIL D."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
         fig, 7, 8,
-        "MACHINED PART DRAWINGS — M5 (BELLCRANK), M6 (UPPER CRANK), M7 (TIE-BAR) & DETAIL D (1/4\" D-BORE)"
+        "MACHINED PART DRAWINGS — M5 (2X IDENTICAL D-BORE CRANKS), M7 (DROP-LEG TIE-BAR) & DETAIL D"
     )
 
-    _draw_part_card(ax, 0.38, 4.10, 5.04, 3.22, "M5", "CRANK_ARM_BELLCRANK (SHAFT 1 @ Z=32)",
-                    "QTY: 1  |  S1: 1/4\" [6.35] 6061-T6  |  ALODINE")
+    # Top-Left: M5 (2x Identical Simple D-Bore Crank Arms!)
+    _draw_part_card(ax, 0.38, 4.10, 5.04, 3.22, "M5", "CRANK_ARM_D-BORE (2X IDENTICAL)",
+                    "QTY: 2  |  S1: 1/4\" [6.35] 6061-T6  |  ALODINE")
     ax5 = fig.add_axes([0.045, 0.50, 0.44, 0.315])
     ax5.set_aspect("equal")
     ax5.axis("off")
     _draw_capsule(ax5, 0.0, 0.0, -18.0, 0.0, 7.4, 5.4)
-    _draw_capsule(ax5, 0.0, 0.0, +18.0, 0.0, 7.4, 5.4)
-    ax5.add_patch(Circle((0.0, 0.0), 7.2, facecolor=PART_FILL, edgecolor="none"))
-    ax5.plot([-26, 26], [0, 0], color=CL_COL, lw=0.45, ls=(0, (6, 2, 1.5, 2)))
-    _draw_dbore_2d(ax5, 0.0, 0.0, rot_deg=-45.0, scale=1.0)
-    for hx in (-18.0, 18.0):
-        ax5.add_patch(Circle((hx, 0.0), 4.98 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=0.95))
-        _crosshair(ax5, hx, 0.0, 3.4, lw=0.42)
+    ax5.plot([-26, 12], [0, 0], color=CL_COL, lw=0.45, ls=(0, (6, 2, 1.5, 2)))
+    _draw_dbore_2d(ax5, 0.0, 0.0, rot_deg=+45.0, scale=1.0)
+    ax5.add_patch(Circle((-18.0, 0.0), 4.98 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=0.95))
+    _crosshair(ax5, -18.0, 0.0, 3.4, lw=0.42)
     _crosshair(ax5, 0.0, 0.0, 4.8, lw=0.42)
-    _dim_h(ax5, -18.0, 0.0, 11.5, 0.0, 0.0, "18.00", fs=5.1)
-    _dim_h(ax5, 0.0, 18.0, 11.5, 0.0, 0.0, "18.00", fs=5.1)
-    _dim_h(ax5, -23.4, 23.4, 17.5, 0.0, 0.0, "46.80 [1.843\"] OVERALL", fs=5.2)
-    _dim_v(ax5, -7.4, 7.4, -30.5, 0.0, 0.0, "Ø14.80\n(R7.40)", fs=4.9, rot=0, text_dx=-4.0)
-    _leader(ax5, (-18.0, -2.6), (-22.0, -12.5), "2X #9 DRILL (Ø4.98 / 0.196\")\nTHRU (AN3 PIVOTS B5a & B9b)", fs=4.8, ha="left")
-    _leader(ax5, (23.4, 2.0), (24.5, 11.0), "2X R5.40", fs=4.8)
-    _leader(ax5, (2.2, -2.5), (8.5, -11.5), "1/4\" D-BORE CLOCKED 45°\nSEE DETAIL D (5X)", fs=4.8)
-    txt(ax5, 0.0, -17.5, "THICKNESS = 6.35 mm [0.250\"] FLAT 2.5D — ZERO EDGE-DRILLING!", color=SLATE,
-        fontsize=4.9, fontweight="bold", ha="center")
-    ax5.set_xlim(-39, 39)
+    _dim_h(ax5, -18.0, 0.0, 11.5, 0.0, 0.0, "18.00 [0.709\"]", fs=5.1)
+    _dim_h(ax5, -23.4, 7.4, 17.5, 0.0, 0.0, "30.80 [1.213\"] OVERALL", fs=5.2)
+    _dim_v(ax5, -7.4, 7.4, 15.0, 0.0, 0.0, "R7.40\n(Ø14.80)", fs=4.9, rot=0, text_dx=6.5)
+    _leader(ax5, (-18.0, -2.6), (-22.0, -12.0), "1X #9 DRILL (Ø4.98 / 0.196\")\nTHRU (AN3 TIE-BAR PIVOT B5a)", fs=4.8)
+    _leader(ax5, (2.2, -2.5), (8.0, -11.5), "1/4\" D-BORE CLOCKED 45°\nSEE DETAIL D (5X)", fs=4.8)
+    txt(ax5, -5.0, -17.5, "BOTH SHAFTS USE IDENTICAL CRANKS — HANG DOWNWARD INTO CH3!", color=SLATE,
+        fontsize=4.85, fontweight="bold", ha="center")
+    ax5.set_xlim(-34, 34)
     ax5.set_ylim(-20, 22)
 
-    _draw_part_card(ax, 0.38, 0.68, 5.04, 3.28, "M6", "CRANK_ARM_UPPER (SHAFT 2 @ Z=72)",
-                    "QTY: 1  |  S1: 1/4\" [6.35] 6061-T6  |  ALODINE")
-    ax6 = fig.add_axes([0.045, 0.095, 0.44, 0.32])
-    ax6.set_aspect("equal")
-    ax6.axis("off")
-    _draw_capsule(ax6, 0.0, 0.0, -18.0, 0.0, 7.4, 5.4)
-    ax6.plot([-26, 12], [0, 0], color=CL_COL, lw=0.45, ls=(0, (6, 2, 1.5, 2)))
-    _draw_dbore_2d(ax6, 0.0, 0.0, rot_deg=-45.0, scale=1.0)
-    ax6.add_patch(Circle((-18.0, 0.0), 4.98 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=0.95))
-    _crosshair(ax6, -18.0, 0.0, 3.4, lw=0.42)
-    _crosshair(ax6, 0.0, 0.0, 4.8, lw=0.42)
-    _dim_h(ax6, -18.0, 0.0, 11.5, 0.0, 0.0, "18.00 [0.709\"]", fs=5.1)
-    _dim_h(ax6, -23.4, 7.4, 17.5, 0.0, 0.0, "30.80 [1.213\"] OVERALL", fs=5.2)
-    _dim_v(ax6, -7.4, 7.4, 15.0, 0.0, 0.0, "R7.40\n(Ø14.80)", fs=4.9, rot=0, text_dx=6.5)
-    _leader(ax6, (-18.0, -2.6), (-22.0, -12.0), "1X #9 DRILL (Ø4.98 / 0.196\")\nTHRU (AN3 TIE-BAR PIVOT B5a)", fs=4.8)
-    _leader(ax6, (2.2, -2.5), (8.0, -11.5), "1/4\" D-BORE CLOCKED 45°\nSEE DETAIL D (5X)", fs=4.8)
-    txt(ax6, -5.0, -17.5, "THICKNESS = 6.35 mm [0.250\"] FLAT 2.5D — ZERO EDGE-DRILLING!", color=SLATE,
-        fontsize=4.9, fontweight="bold", ha="center")
-    ax6.set_xlim(-34, 34)
-    ax6.set_ylim(-20, 22)
-
-    _draw_part_card(ax, 5.58, 4.10, 5.04, 3.22, "M7", "LINKAGE_TIEBAR (SWIVEL @ 62% -> 0 CLASH)",
-                    "QTY: 1  |  S1 STEP: 1/8\" [3.18] 6061-T6")
-    ax7 = fig.add_axes([0.515, 0.50, 0.44, 0.315])
-    ax7.set_aspect("equal")
-    ax7.axis("off")
-    _draw_capsule(ax7, 0.0, 0.0, 40.0, 0.0, 5.4, 5.4)
-    ax7.plot([-8, 48], [0, 0], color=CL_COL, lw=0.45, ls=(0, (6, 2, 1.5, 2)))
-    for hx in (0.0, 24.80, 40.0):
-        ax7.add_patch(Circle((hx, 0.0), 4.98 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=0.95))
-        _crosshair(ax7, hx, 0.0, 3.4, lw=0.42)
-    _dim_h(ax7, 0.0, 24.80, 10.5, 0.0, 0.0, "24.80 [0.976\"] (62%)", fs=5.0)
-    _dim_h(ax7, 24.80, 40.0, 10.5, 0.0, 0.0, "15.20", fs=5.0)
-    _dim_h(ax7, 0.0, 40.0, 16.5, 0.0, 0.0, "40.00 [1.575\"] PITCH", fs=5.1)
-    _dim_h(ax7, -5.4, 45.4, -10.5, 0.0, 0.0, "50.80 [2.000\"] OVERALL", fs=5.1)
-    _dim_v(ax7, -5.4, 5.4, -11.5, 0.0, 0.0, "10.80\n(2X R5.4)", fs=4.8, rot=0, text_dx=-4.8)
-    _leader(ax7, (24.80, -2.6), (25.0, -17.0), "3X #9 DRILL (Ø4.98 / 0.196\") THRU\nCENTER HOLE = B6 CABLE SWIVEL (62% TOWARD SHAFT 2)", fs=4.7, ha="center")
-    txt(ax7, 20.0, 21.5, "THICKNESS = 3.18 mm [0.125\"] (STEP-FACE FROM S1 1/4\" PLATE)", color=SLATE,
-        fontsize=4.8, fontweight="bold", ha="center")
-    ax7.set_xlim(-22, 54)
-    ax7.set_ylim(-21, 24)
-
-    _draw_part_card(ax, 5.58, 0.68, 5.04, 3.28, "D", "DETAIL D (5X) — 1/4\" D-BORE (M5 & M6)",
+    # Bottom-Left: DETAIL D (5X) — 1/4" D-Bore
+    _draw_part_card(ax, 0.38, 0.68, 5.04, 3.28, "D", "DETAIL D (5X) — 1/4\" D-BORE (M5, QTY 2)",
                     "Ø3.40 DOGBONES  |  +0.12 mm SLIP")
-    axd = fig.add_axes([0.525, 0.095, 0.425, 0.315])
+    axd = fig.add_axes([0.055, 0.095, 0.425, 0.315])
     axd.set_aspect("equal")
     axd.axis("off")
     axd.add_patch(Circle((0, 0), 7.4, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.0))
@@ -955,6 +895,40 @@ def build_page_7_cranks_tiebar_dwg(pdf):
         fontsize=4.7, fontweight="bold", ha="center")
     axd.set_xlim(-22, 23)
     axd.set_ylim(-14.5, 10.5)
+
+    # Right Half (Full Height!): M7 Triangulated Drop-Leg Tie-Bar!
+    _draw_part_card(ax, 5.58, 0.68, 5.04, 6.64, "M7", "LINKAGE_TIEBAR (TRIANGULATED DROP-LEG)",
+                    "QTY: 1  |  S1 STEP: 1/8\" [3.18] 6061-T6")
+    ax7 = fig.add_axes([0.525, 0.145, 0.43, 0.675])
+    ax7.set_aspect("equal")
+    ax7.axis("off")
+
+    # Local coords: top bar along X from (0, 0) to (40, 0); drop leg goes down (-Y) to spring (32, -24) & swivel (26, -44)!
+    _draw_capsule(ax7, 0.0, 0.0, 40.0, 0.0, 5.4, 5.4)
+    _draw_capsule(ax7, 40.0, 0.0, 32.0, -24.0, 5.4, 5.4)
+    _draw_capsule(ax7, 32.0, -24.0, 26.0, -44.0, 5.4, 5.4)
+    _draw_capsule(ax7, 0.0, 0.0, 26.0, -44.0, 5.4, 5.4)
+    # Clean interior fill cover over joint overlaps
+    for cx, cy in [(0, 0), (40, 0), (32, -24), (26, -44)]:
+        ax7.add_patch(Circle((cx, cy), 4.9, facecolor=PART_FILL, edgecolor="none"))
+    for (hx, hy) in [(0.0, 0.0), (40.0, 0.0), (32.0, -24.0), (26.0, -44.0)]:
+        ax7.add_patch(Circle((hx, hy), 4.98 / 2.0, facecolor="white", edgecolor=OBJ_COL, lw=0.95))
+        _crosshair(ax7, hx, hy, 3.4, lw=0.42)
+
+    _dim_h(ax7, 0.0, 40.0, 12.5, 0.0, 0.0, "40.00 [1.575\"] CRANK PITCH", fs=5.1)
+    _dim_h(ax7, -5.4, 45.4, 19.5, 0.0, 0.0, "50.80 [2.000\"] OVERALL WIDTH", fs=5.1)
+    _dim_h(ax7, 0.0, 26.0, -54.5, 0.0, -44.0, "26.00 [1.024\"] SWIVEL", fs=5.0)
+    _dim_h(ax7, 0.0, 32.0, -61.5, 0.0, -24.0, "32.00 [1.260\"] SPRING", fs=5.0)
+    _dim_v(ax7, -24.0, 0.0, 52.0, 32.0, 40.0, "24.00", fs=4.9)
+    _dim_v(ax7, -44.0, 0.0, 60.0, 26.0, 40.0, "44.00 [1.732\"] DROP", fs=5.0)
+    _dim_v(ax7, -49.4, 5.4, -15.5, 0.0, 0.0, "54.80 [2.157\"]", fs=5.0)
+
+    _leader(ax7, (32.0, -24.0), (48.0, -34.0), "SPRING PIN (B9b)\n#9 DRILL (Ø4.98)", fs=4.7)
+    _leader(ax7, (26.0, -44.0), (45.0, -52.0), "CABLE SWIVEL (B6)\n~2\" BELOW DIV2 RIM!", fs=4.7)
+    txt(ax7, 22.0, -70.0, "ALL 4 HOLES: #9 DRILL (Ø4.98 / 0.196\") THRU  |  ALL STRUTS 10.8 mm W (R5.4)\nTHICKNESS = 3.18 mm [0.125\"] STEP-FACED FROM S1 1/4\" PLATE",
+        color=SLATE, fontsize=4.7, fontweight="bold", ha="center")
+    ax7.set_xlim(-22, 74)
+    ax7.set_ylim(-76, 25)
 
     pdf.savefig(fig)
     plt.close(fig)
@@ -975,9 +949,8 @@ def build_page_8_vanes_shafts_dwg(pdf):
     ax8.axis("off")
 
     W_v = 38.10
-    y_piv_line = 22.60  # 22.60 mm from lower drop-in edge, 15.50 mm from upper flush edge!
+    y_piv_line = 25.60  # 25.60 mm from lower drop-in edge, 12.50 mm from upper flush edge!
 
-    # Left: M8a (Ch1 Blade, Qty 2: 74.71 x 38.10 mm)
     L1 = 74.71
     ax8.add_patch(Rectangle((0, 0), L1, W_v, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.15))
     ax8.plot([-4, L1 + 4], [y_piv_line, y_piv_line], color=CL_COL, lw=0.45, ls=(0, (8, 2, 2, 2)))
@@ -990,7 +963,6 @@ def build_page_8_vanes_shafts_dwg(pdf):
     _dim_h(ax8, L1 - 18.00, L1, 44.0, y_piv_line, W_v, "18.00", fs=4.7)
     _dim_v(ax8, 0.0, W_v, -12.0, 0.0, 0.0, "38.10\n[1.500\"]", fs=5.1, rot=0, text_dx=-8.5)
 
-    # Right: M8b (Ch2 Blade, Qty 2: 62.00 x 38.10 mm)
     x2_0, L2 = 112.0, 62.00
     ax8.add_patch(Rectangle((x2_0, 0), L2, W_v, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.15))
     ax8.plot([x2_0 - 4, x2_0 + L2 + 4], [y_piv_line, y_piv_line], color=CL_COL, lw=0.45, ls=(0, (8, 2, 2, 2)))
@@ -1001,21 +973,20 @@ def build_page_8_vanes_shafts_dwg(pdf):
     _dim_h(ax8, x2_0, x2_0 + 17.00, 44.0, W_v, y_piv_line, "17.00", fs=4.7)
     _dim_h(ax8, x2_0 + 17.00, x2_0 + L2 - 17.00, 44.0, y_piv_line, y_piv_line, "28.00", fs=4.8)
     _dim_h(ax8, x2_0 + L2 - 17.00, x2_0 + L2, 44.0, y_piv_line, W_v, "17.00", fs=4.7)
-    _dim_v(ax8, y_piv_line, W_v, x2_0 + L2 + 9.0, x2_0 + L2, x2_0 + L2, "15.50 [0.610\"] UP", fs=4.8, rot=0, text_dx=14.5)
-    _dim_v(ax8, 0.0, y_piv_line, x2_0 + L2 + 9.0, x2_0 + L2, x2_0 + L2, "22.60 [0.890\"] DROP", fs=4.8, rot=0, text_dx=15.5)
+    _dim_v(ax8, y_piv_line, W_v, x2_0 + L2 + 9.0, x2_0 + L2, x2_0 + L2, "12.50 [0.492\"] UP", fs=4.8, rot=0, text_dx=14.5)
+    _dim_v(ax8, 0.0, y_piv_line, x2_0 + L2 + 9.0, x2_0 + L2, x2_0 + L2, "25.60 [1.008\"] DROP", fs=4.8, rot=0, text_dx=15.5)
 
-    _leader(ax8, (x2_0 + 17.0, y_piv_line - 2.3), (105.0, -9.5), "ALL 4 BLADES: 2X #18 DRILL (Ø4.32 / Ø0.170\") THRU (B3 #8-32 WIRE-LOCK SHCS)\nTHK = 1.60 mm [0.063\"]  |  MOUNT 15.50 mm SHORT EDGE UP (FLUSH W/ FRAME TOP)!", fs=4.85, ha="center")
+    _leader(ax8, (x2_0 + 17.0, y_piv_line - 2.3), (105.0, -9.5), "ALL 4 BLADES: 2X #18 DRILL (Ø4.32 / Ø0.170\") THRU (B3 #8-32 WIRE-LOCK SHCS)\nTHK = 1.60 mm [0.063\"]  |  MOUNT 12.50 mm SHORT EDGE UP (NEVER EXCEEDS FRAME TOP!)", fs=4.85, ha="center")
     ax8.set_xlim(-28, 212)
     ax8.set_ylim(-18, 58)
 
-    # --- BOTTOM CARD: M9 Pivot_Shaft (2x Identical, 218.73 mm / 8.611" L, 4x #18 Holes!) ---
     _draw_part_card(ax, 0.38, 0.68, 10.24, 3.46, "M9", "PIVOT_SHAFT (BOTH SHAFTS 100% IDENTICAL — CONTINUOUS D-FLAT + 4X #18 HOLES)",
                     "QTY: 2  |  STOCK: S3 (1/4\" 303 SS ROD)  |  PASSIVATED")
     ax9 = fig.add_axes([0.045, 0.095, 0.72, 0.34])
     ax9.set_aspect("equal")
     ax9.axis("off")
     L_s = 218.73
-    holes_s = [36.08, 74.79, 116.79, 144.79]  # exact from left (Ch1) end sh_x0 = -17.29 mm!
+    holes_s = [36.08, 74.79, 116.79, 144.79]
     y_top0, y_fr0, d_vis = 22.0, -8.0, 8.0
     ax9.add_patch(Rectangle((0, y_top0), L_s, d_vis, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.1))
     ax9.plot([0, L_s], [y_top0 + 1.2, y_top0 + 1.2], color=SLATE, lw=0.6)
@@ -1074,7 +1045,7 @@ def build_page_8_vanes_shafts_dwg(pdf):
 def main():
     with PdfPages(OUT_PDF) as pdf:
         d = pdf.infodict()
-        d["Title"] = "1977 Piper Turbo Arrow III (TSIO-360) Oil Cooler Restrictor — Rev V8 2-Chamber Drop-In & Verified BOM"
+        d["Title"] = "1977 Piper Turbo Arrow III (TSIO-360) Oil Cooler Restrictor — Rev V9 Zero-Protrusion & Verified BOM"
         d["Author"] = "Antigravity CAD Engineering"
         build_page_1_exploded(pdf)
         build_page_2_details(pdf)
@@ -1084,7 +1055,7 @@ def main():
         build_page_6_sideplates_dwg(pdf)
         build_page_7_cranks_tiebar_dwg(pdf)
         build_page_8_vanes_shafts_dwg(pdf)
-    print(f"Generated Rev V8 8-page PDF: {OUT_PDF} ({os.path.getsize(OUT_PDF):,} bytes)")
+    print(f"Generated Rev V9 8-page PDF: {OUT_PDF} ({os.path.getsize(OUT_PDF):,} bytes)")
 
 
 if __name__ == "__main__":
