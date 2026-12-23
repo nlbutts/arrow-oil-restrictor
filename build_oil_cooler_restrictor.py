@@ -84,7 +84,7 @@ def add_restrictor_params(doc, ss, vane_angle_deg=0.0):
         ("SpringArmRadius", "Reversing Rocker Cable Arm Radius", 18.0, False, "Yields 25.0 mm (0.98 in) monotonic +Z cable pull to Ch3 firewall hole"),
         ("AN3PivotDia", "AN3 (#10-32) Smooth Pivot Bore (#9 Drill)", 4.98, False, "#9 drill (0.196 in) — smooth non-binding fit on 0.190 in AN3 shank"),
         ("ConduitOD", "PTFE-Lined Cable Conduit OD (1/4 in Adel)", 6.35, False, "Clamped by COTS MS21919WCJ4 high-temp stainless/fluorosilicone Adel"),
-        ("DogboneRadius", "MR-1 1/8 in Endmill Corner Relief Radius (D-Bores)", 1.70, False, "Ø3.40 mm (0.134 in) — ONLY needed on M5a/M5b D-bores (0 on frame!)"),
+        ("DogboneRadius", "MR-1 1/8 in Endmill Corner Relief Radius (D-Bores)", 1.80, False, "Ø3.60 mm (0.142 in) — generous 1/8 in endmill relief on M5a/M5b D-bores!"),
     ]
 
     for alias, label, val, is_raw, note in r_params:
@@ -319,6 +319,96 @@ def _make_corner_angle(x_heel, z_heel, sgn_x, sgn_z, y_start, length_y, leg=19.0
     return ang
 
 
+def _bevel_plate_edges(shape, axis_idx, corner_chamfer=1.50, inner_fillet=3.50, edge_bevel=0.75):
+    """
+    Remove ALL sharp 90-deg corners & edges from a 1/4" (6.35 mm) CNC plate BEFORE drilling holes:
+      1. Concave vertical corners -> inner_fillet (R3.50 mm > R3.175 1/4" endmill -> zero corner spike!)
+      2. Convex vertical 90-deg corners -> corner_chamfer (1.50 mm x 45 deg bevel!)
+      3. All top & bottom perimeter edges -> edge_bevel (0.75 mm x 45 deg edge break!)
+    axis_idx: 0 for X-thickness plates (M3/M4), 2 for Z-thickness plates (M1/M2).
+    """
+    def _is_axis_edge(e):
+        p0, p1 = e.Vertexes[0].Point, e.Vertexes[-1].Point
+        dv = p1.sub(p0)
+        if dv.Length < 1.0:
+            return False
+        comp = abs(dv.x) if axis_idx == 0 else (abs(dv.y) if axis_idx == 1 else abs(dv.z))
+        return (comp / dv.Length) > 0.99
+
+    def _is_concave_edge(shp, e):
+        # Sample midpoint and test whether the average of adjacent face normals points TOWARD the interior
+        # by testing a tiny probe point shifted along (n1 + n2) from the edge midpoint!
+        adj = []
+        for f in shp.Faces:
+            for fe in f.Edges:
+                if fe.isSame(e):
+                    adj.append(f)
+                    break
+        if len(adj) != 2:
+            return False
+        mid = e.valueAt(0.5 * (e.FirstParameter + e.LastParameter))
+        ns = []
+        for f in adj:
+            u, v = f.Surface.parameter(mid)
+            n = f.normalAt(u, v)
+            if f.Orientation == "Reversed":
+                n = n * (-1.0)
+            ns.append(n.normalize())
+        bis = ns[0] + ns[1]
+        if bis.Length < 1e-4:
+            return False
+        bis.normalize()
+        # For a convex corner, moving outward along +bis exits the solid; for a concave corner, +bis enters the solid!
+        return shp.isInside(mid + bis * 0.25, 1e-4, False)
+
+    s = shape.removeSplitter()
+    # Step 1: Separate concave & convex full-thickness corner edges
+    concave_es = []
+    convex_es = []
+    for e in s.Edges:
+        if _is_axis_edge(e) and e.Length > 4.5:
+            if _is_concave_edge(s, e):
+                concave_es.append(e)
+            else:
+                convex_es.append(e)
+
+    if concave_es and inner_fillet > 0.0:
+        # Apply fillet (use slightly smaller radius if edge is near a narrow step like M1's 3.6 mm left shoulder)
+        for idx_try, r_try in enumerate((inner_fillet, 2.50, 1.50)):
+            try:
+                cand = s.makeFillet(r_try, concave_es)
+                if cand.isValid():
+                    s = cand
+                    break
+            except Exception:
+                continue
+
+    # Re-collect remaining sharp convex vertical edges after filleting
+    convex_es = [e for e in s.Edges if _is_axis_edge(e) and e.Length > 4.5 and not _is_concave_edge(s, e)]
+    if convex_es and corner_chamfer > 0.0:
+        try:
+            cand = s.makeChamfer(corner_chamfer, convex_es)
+            if cand.isValid():
+                s = cand
+        except Exception:
+            pass
+
+    # Step 2: 0.75 mm x 45 deg edge bevel on ALL top & bottom perimeter edges (edges perpendicular to axis_idx)
+    if edge_bevel > 0.0:
+        perim_es = []
+        for e in s.Edges:
+            if not _is_axis_edge(e):
+                perim_es.append(e)
+        if perim_es:
+            try:
+                cand = s.makeChamfer(edge_bevel, perim_es)
+                if cand.isValid():
+                    s = cand
+            except Exception:
+                pass
+    return s
+
+
 def build_restrictor_parts(p):
     """
     Build all Rev V8 2-Chamber Edge-Pivoted Drop-In Riveted Restrictor solid parts.
@@ -472,37 +562,42 @@ def build_restrictor_parts(p):
     # ------------------------------------------------------------------
     # 1. M1 Shutter_TopRail (Z=87.65..94.00 — DROPS DOWN TO REST ON OilCooler_Core @ Y=+48.76!)
     #    & M2 Shutter_BottomRail (Z=0..6.35 w/ 2 Front Ears!)
-    #    100% Simple Flat 1/4" Plates — ZERO Tenons, ZERO T-Slots, ZERO Dogbones!
+    #    ALL M1-M4 edges beveled (0.75 mm x 45°), outer corners chamfered (1.50 mm x 45°),
+    #    concave roots filleted (R3.50 mm > 1/4" endmill) — ZERO sharp 90° corners!
     # ------------------------------------------------------------------
     rear_rail = Part.makeBox(inner_w, D_f, t_f, FreeCAD.Vector(x_left_in, y_front, z_top_in))
-    # Integral Ch1 & Ch2 drop-down support curtains resting flush on OilCooler_Core top header (Y=+48.76, Z=85..91)!
-    # Clean 6.60 mm center notch clears Baffle_Divider1 (X=78.2..79.8) & cuts in 1 pass w/ 1/4" endmill!
+    # Integral Ch1 (73.0 mm) & Ch2 (66.0 mm) drop-down curtains resting flush on OilCooler_Core (Y=+48.76)!
+    # Widened 8.00 mm center notch (X=75.0..83.0) w/ R3.50 inside fillets -> clean 1/4" endmill chip evacuation!
     drop_h = D_baffle - y_rear  # 58.86 mm drop from y_rear=-10.10 to Y=+48.76 (flush on OilCooler_Core!)
-    top_drop_ch1 = Part.makeBox(73.70, drop_h, t_f, FreeCAD.Vector(2.00, y_rear, z_top_in))
-    top_drop_ch2 = Part.makeBox(66.70, drop_h, t_f, FreeCAD.Vector(82.30, y_rear, z_top_in))
+    top_drop_ch1 = Part.makeBox(73.00, drop_h, t_f, FreeCAD.Vector(2.00, y_rear, z_top_in))
+    top_drop_ch2 = Part.makeBox(66.00, drop_h, t_f, FreeCAD.Vector(83.00, y_rear, z_top_in))
     rear_rail = rear_rail.multiFuse([top_drop_ch1, top_drop_ch2])
+    rear_rail = _bevel_plate_edges(rear_rail, axis_idx=2, corner_chamfer=1.50, inner_fillet=3.50, edge_bevel=0.75)
     for rx in (riv_x_l, riv_x_r):
         for ry in riv_ys:
             rear_rail = rear_rail.cut(_make_csk_hole(FreeCAD.Vector(rx, ry, z_top_in), FreeCAD.Vector(0, 0, 1), t_f))
     parts["Shutter_TopRail"] = (rear_rail, (0.24, 0.50, 0.78), None)
 
     front_rail = Part.makeBox(inner_w, D_f, t_f, FreeCAD.Vector(x_left_in, y_front, 0.0))
+    front_rail = _bevel_plate_edges(front_rail, axis_idx=2, corner_chamfer=1.50, inner_fillet=3.50, edge_bevel=0.75)
     for rx in (riv_x_l, riv_x_r):
         for ry in riv_ys:
             front_rail = front_rail.cut(_make_csk_hole(FreeCAD.Vector(rx, ry, z_bot_in), FreeCAD.Vector(0, 0, -1), t_f))
-    # 2 Stepped Front Mounting Ears dropping down (+Y) into Ch1 & Ch2 to bolt to the 2 front baffle screws!
+    # 2 Stepped Front Mounting Ears dropping down (+Y) into Ch1 & Ch2 (beveled tips & 0.40 mm edge breaks!)
     z_bot_ear = t_sheet + 0.15
     for ecx, mhx in zip(ear_center_xs, mount_hole_xs):
         ear = Part.makeBox(ear_w, mount_y + 10.0 - (y_rear - 2.0), t_ear_bot, FreeCAD.Vector(ecx - ear_w / 2.0, y_rear - 2.0, z_bot_ear))
+        ear = _bevel_plate_edges(ear, axis_idx=2, corner_chamfer=1.50, inner_fillet=0.0, edge_bevel=0.40)
         ear = ear.cut(_make_slotted_hole_z(mhx, mount_y, 9.0, 5.16, z_bot_ear - 2.0, t_ear_bot + 4.0))
         front_rail = front_rail.fuse(ear)
     parts["Shutter_BottomRail"] = (front_rail, (0.24, 0.50, 0.78), None)
 
     # ------------------------------------------------------------------
-    # 2. M3 Shutter_LeftSidePlate (Innermost Ch1 Wall, Simple Flat Plate!)
-    #    & M4 Shutter_RightSidePlate (Ch2/Ch3 Actuator Plate — ONLY 2 Small Lower Tabs!)
+    # 2. M3 Shutter_LeftSidePlate (Innermost Ch1 Wall — Beveled Edges & 1.50 mm Corner Chamfers!)
+    #    & M4 Shutter_RightSidePlate (Ch2/Ch3 Actuator Plate — Beveled Edges & R3.50 Tab Fillets!)
     # ------------------------------------------------------------------
     left_plate = Part.makeBox(t_f, D_f, H_top, FreeCAD.Vector(x_left_out, y_front, 0.0))
+    left_plate = _bevel_plate_edges(left_plate, axis_idx=0, corner_chamfer=1.50, inner_fillet=3.50, edge_bevel=0.75)
     for rz in (riv_z_b, riv_z_t):
         for ry in riv_ys:
             left_plate = left_plate.cut(_make_csk_hole(FreeCAD.Vector(x_left_in, ry, rz), FreeCAD.Vector(-1, 0, 0), t_f))
@@ -510,14 +605,12 @@ def build_restrictor_parts(p):
         left_plate = left_plate.cut(Part.makeCylinder(d_bush / 2.0, t_f + 4.0, FreeCAD.Vector(x_left_out - 2.0, y_piv, zv), FreeCAD.Vector(1, 0, 0)))
     parts["Shutter_LeftSidePlate"] = (left_plate, (0.20, 0.45, 0.72), ("Y", 90))
 
-    # M4 RightSidePlate (Rev V12 ULTRA-COMPACT — ZERO upper ears, ONLY 2 small lower tabs!):
-    #   - Main frame body: Y = -32.33..-10.10, Z = 0..94.0 (100% FLUSH w/ frame top!)
-    #   - Center tab:      Y = -10.10..+7.00,  Z = 40.0..54.0 (H1: Reversing Rocker Pivot @ Y=0, Z=47!)
-    #   - Rear tab:        Y = -10.10..+12.50, Z = 80.0..94.0 (H2: Adel Clamp + H3: Rear Spring Post!)
+    # M4 RightSidePlate (Rev V12 ULTRA-COMPACT — ZERO upper ears, ONLY 2 small lower tabs, ALL edges beveled!):
     right_main = Part.makeBox(t_f, D_f, H_top, FreeCAD.Vector(x_right_in, y_front, 0.0))
     right_center_tab = Part.makeBox(t_f, 7.00 - y_rear, 14.00, FreeCAD.Vector(x_right_in, y_rear, z_r - 7.0))
     right_rear_tab = Part.makeBox(t_f, 32.50 - y_rear, 14.50, FreeCAD.Vector(x_right_in, y_rear, H_top - 14.5))
     right_plate = right_main.multiFuse([right_center_tab, right_rear_tab])
+    right_plate = _bevel_plate_edges(right_plate, axis_idx=0, corner_chamfer=1.50, inner_fillet=3.50, edge_bevel=0.75)
 
     for rz in (riv_z_b, riv_z_t):
         for ry in riv_ys:

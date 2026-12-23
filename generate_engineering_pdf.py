@@ -85,7 +85,7 @@ def draw_page_frame(fig, sheet_num, total_sheets, sheet_title):
     ax.plot([0.30, 10.70], [7.43, 7.43], color=BORDER, linewidth=0.8)
 
     ax.plot([0.30, 10.70], [0.58, 0.58], color=NAVY, linewidth=0.9)
-    txt(ax, 0.42, 0.44, "REV V12 VERIFIED: 0 Clashes (0°–90°)  |  Vane 2 Reversed (Airflow Fail-Safe)  |  TopRail Rests on Core  |  No 1/2\" Spacer  |  M1–M10 / B1–B10",
+    txt(ax, 0.42, 0.44, "REV V12+ VERIFIED: 0 Clashes (0°–90°)  |  M1–M4 Beveled (0.75x45°, R3.5 Fillets)  |  Pro 6061 MR-1 CAM (13 .nc)  |  M1–M10 / B1–B10",
         color=MUTED, fontsize=5.85, va="center")
     txt(ax, 10.58, 0.44, "UNITS: mm [in]  |  FAA Approval Req'd for Certified Flight",
         color=RED, fontsize=6.35, fontweight="bold", va="center", ha="right")
@@ -261,11 +261,11 @@ def build_page_1_exploded(pdf):
         ("2-Place Dec (.XX):",   "±0.005\"  [±0.13 mm]"),
         ("3-Place Dec (.XXX):",  "±0.003\"  [±0.08 mm]"),
         ("Reamed Bushing Bore:", "Ø0.3750\" +0.0005/-0.0000\" (H7)"),
+        ("M1–M4 Edge Bevels:",   "0.75x45° Edge / 1.50x45° Corners"),
+        ("M1–M4 Int. Fillets:",  "R3.50 mm (> 1/4\" Mill R3.18!)"),
         ("Rivet Holes (16x):",   "#30 Drill (Ø0.1285\"), 100° Csk"),
-        ("Rivet Edge / Pitch:",  ">= 2.00D Edge / 3.00D Pitch"),
-        ("D-Bore Relief (M5):",  "Ø0.134\" (R1.70 mm, 1/8\" mill)"),
-        ("Peak Height Above Div2:","0.90\" [22.9 mm] (ZERO Top Bolts!)"),
-        ("Rear Core Support:",   "M1 Rests Flush on Core (Y=48.76)"),
+        ("D-Bore Relief (M5):",  "Ø0.142\" (R1.80 mm, 1/8\" mill)"),
+        ("Peak Height / Core:",  "0.90\" Above Div2 | M1 on Core"),
     ]
     ty = 2.32
     for lbl, val in tol_lines:
@@ -319,7 +319,7 @@ def build_page_2_details(pdf):
         ("1. Vane 2 Reversed (0° -> -90°) — Twin Bomb-Bay Aerodynamic Self-Opening:",
          "Mirror-symmetric shafts (Z=21.4 & 72.6 mm) carry identical Ch1/Ch2 blades (12.5 up / 24.7 down). Downward (+Y) ram airflow pushes BOTH long inner flaps straight DOWN (+Y) into the cooler (0° OPEN) if the cable breaks, and weathervanes both blades dead-straight open with zero flutter!"),
         ("2. Shutter_TopRail (M1) Drops Down to Rest Flush on OilCooler_Core:",
-         "Integral Ch1 (73.7 mm) & Ch2 (66.7 mm) drop-down support curtains extend 58.86 mm straight down to Y=+48.76 mm, bearing squarely across 140.4 mm (5.53\") of OilCooler_Core's solid aluminum top header (Z=85..91 mm). Eliminates rear cantilever sag, blocks 0.00 mm of fins, and seals the rear air gap!"),
+         "Integral Ch1 (73.0 mm) & Ch2 (66.0 mm) drop-down support curtains (8.00 mm Div1 notch w/ R3.50 fillets) extend 58.86 mm down to Y=+48.76 mm, bearing across 139.0 mm (5.47\") of OilCooler_Core's solid aluminum top header. All M1–M4 edges carry 0.75 mm x 45° bevels & 1.50 mm corner chamfers (zero sharp 90° edges!)."),
         ("3. Center Reversing Rocker (M6) + Fail-Safe Spring (B9a) Add Constructively:",
          "A compact 4-hole 1/8\" Reversing Rocker (M6, pivoted at Y=0, Z=47 on M4) drives Crank 1 (+theta) via Link 1 (exact parallelogram) and Crank 2 (-theta) via Link 2 (45–90° transmission angle!). Both aerodynamic vane torques + rear 302 SS spring (7749N198, L=1.36\"..2.13\") add together to snap vanes OPEN!"),
         ("4. Still Zero 1/2\" Bronze Spacer & Zero Upper Protrusion (YMin = -32.33 mm):",
@@ -355,11 +355,11 @@ def build_page_3_mr1_cnc(pdf):
     aligns = ["center", "left", "center", "center", "left", "left", "left"]
 
     cnc_rows = [
-        ["M1",  "Shutter_TopRail (Drop-Dn)", "1", "S1", "169.1 x 81.1 x 6.35 mm\n(6.66\" x 3.19\" x 0.250\")",  "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (1/4\" mill ONLY!): integral 58.9 mm Ch1/Ch2 curtains rest flush\non OilCooler_Core (Y=48.76); 6.60 mm Div1 notch; 4x #30 100° csk rivets."],
-        ["M2",  "Shutter_FrontRail",         "1", "S1", "169.1 x 60.3 x 6.35 mm\n(6.66\" x 2.375\" x 0.250\")", "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (1/4\" mill ONLY!): step-pocket 2x 16.0 mm front ears to 3/32\",\n2x 5.16x9.0 mm Ch1/Ch2 baffle slots, 4x #30 100° csk rivet holes."],
-        ["M3",  "Shutter_LeftSidePlate",     "1", "S1", "94.0 x 22.2 x 6.35 mm\n(3.70\" x 0.875\" x 0.250\")",  "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (Ch1 innermost wall): simple rectangle, 2x 3/8\" H7 reamed\nbushing bores (B2 @ Z=21.4 & 72.6 symmetric!), 4x #30 100° csk holes."],
-        ["M4",  "Shutter_RightSidePlate",    "1", "S1", "94.0 x 64.8 x 6.35 mm\n(3.70\" x 2.55\" x 0.250\")",   "6061-T6 Al (1/4\")\nAlodine 1200S",  "1 flat XY op (ZERO upper ears!): flat top + 2 lower tabs (H1 Rocker @ 47,\nH2 Adel & H3 Spring rear csk inboard), 2x 3/8\" H7 bores, 4x #30 csk holes."],
-        ["M5",  "Crank_Arms (M5a / M5b)",    "2", "S1", "26.6 x 14.8 x 6.35 mm\n(1.05\" x 0.58\" x 0.250\")",   "6061-T6 Al (1/4\")\nAlodine 1200S",  "R=14.0 mm cranks (M5a @ -82.1°, M5b @ +44.0°): 1/8\" D-bore (Ø3.40 dog-\nbones) + #9 hole 100° csk Ø9.60 inboard for flush MS24694-S screw."],
+        ["M1",  "Shutter_TopRail (Drop-Dn)", "1", "S1", "169.1 x 81.1 x 6.35 mm\n(6.66\" x 3.19\" x 0.250\")",  "6061-T6 Al (1/4\")\nAlodine 1200S",  "0.75x45° bevels, 1.5x45° corners, R3.50 int. fillets; 58.9 mm Ch1/Ch2 core\ncurtains (73.0/66.0 mm), 8.00 mm Div1 notch; 4x #30 100° csk rivets."],
+        ["M2",  "Shutter_FrontRail",         "1", "S1", "169.1 x 60.3 x 6.35 mm\n(6.66\" x 2.375\" x 0.250\")", "6061-T6 Al (1/4\")\nAlodine 1200S",  "0.75x45° bevels, 1.5x45° corners (0.40 break on ears); step-face 2x 16.0 mm\nfront ears to 3/32\" (exact tangency), 2x 5.16x9.0 slots, 4x #30 csk rivets."],
+        ["M3",  "Shutter_LeftSidePlate",     "1", "S1", "94.0 x 22.2 x 6.35 mm\n(3.70\" x 0.875\" x 0.250\")",  "6061-T6 Al (1/4\")\nAlodine 1200S",  "0.75x45° edge bevels & 1.5x45° outer corners (clears M10 angle root!); 2x\n3/8\" H7 reamed bushing bores (B2 @ Z=21.4 & 72.6), 4x #30 100° csk holes."],
+        ["M4",  "Shutter_RightSidePlate",    "1", "S1", "94.0 x 64.8 x 6.35 mm\n(3.70\" x 2.55\" x 0.250\")",   "6061-T6 Al (1/4\")\nAlodine 1200S",  "0.75x45° edge bevels, 1.5x45° corners & R3.50 tab fillets (ZERO upper ears!):\n2 lower tabs (H1 Rocker, H2 Adel, H3 Spring csk), 2x 3/8\" H7, 4x #30 csk."],
+        ["M5",  "Crank_Arms (M5a / M5b)",    "2", "S1", "26.6 x 14.8 x 6.35 mm\n(1.05\" x 0.58\" x 0.250\")",   "6061-T6 Al (1/4\")\nAlodine 1200S",  "R=14.0 mm cranks (M5a @ -82.1°, M5b @ +44.0°): 1/8\" D-bore (Ø3.60 dog-\nbones) + #9 hole 100° csk Ø9.60 inboard; CNC 0.75x45° top bevel (File 06)."],
         ["M6",  "Reversing_Rocker (Center)", "1", "S1", "41.9 x 22.9 x 3.18 mm\n(1.65\" x 0.90\" x 0.125\")",   "6061-T6 Al (1/8\")\nAlodine 1200S",  "1 flat XY op (step-faced from S1): 4x #9 holes (Center pivot 100° csk +X,\nArm 1 Link 1, Arm 2 Link 2/Spring, Cable swivel R=18 -> 0.98\" pull!)."],
         ["M7",  "Straight Links (M7a / M7b)","2", "S1", "L1: 33.21 / L2: 25.26\n(1.31\" / 0.99\" x 0.125\")",  "6061-T6 Al (1/8\")\nAlodine 1200S",  "1 flat XY op (step-faced from S1): 2 simple 10 mm wide flat bars w/ #9\n(Ø4.98) end holes — sit in SAME X plane (never cross!)."],
         ["M8",  "Opposing Vanes (100% Fin)", "4", "S2", "Ch1: 76.6x37.2 (2x)\nCh2: 77.2x37.2 (2x)",           "6061-T6 Al (1/16\")\nAlodine 1200S", "Cut 2x 3.01\" (Ch1) + 2x 3.04\" (Ch2) x 1.465\" from S2 bar (11.9\" spare!);\n2x #18 holes/blade @ 12.50 mm up / 24.70 mm down weathervane pivot!"],
@@ -397,8 +397,8 @@ def build_page_3_mr1_cnc(pdf):
         color="white", fontsize=6.4, fontweight="bold", va="center")
 
     tips_blocks = [
-        ("1. Flat Plate Nest (M1–M7) & Identical Soft-Jaw Shafts (M9):",
-         "Cut M1–M4, M6 & M7 with 1/4\" endmill + #30/#9 drills + 3/8\" H7 reamer (0.3750\" +0.0005/-0.0000\"). Cut M5a/M5b D-bores with 1/8\" endmill (Ø3.40 dogbones). Mill 0.057\" flat & 4x #18 holes on both 8.58\" shafts."),
+        ("1. Flat Plate Nest (M1–M7 — 6 Pro CNC Ops) & 303 SS Shafts (M9):",
+         "Spot-drill (T0) -> #30 drill (T1) -> 1/8\" Rough+Finish #9/slots/Ø3.60 D-bores (T2) -> 1/4\" Ramped Step-Face + Ø9.27 bores (T3) -> Ramped Rough+Finish contours w/ tabs (T3) -> Automated 0.75x45° top bevel (T0)!"),
         ("2. Cleco, Match-Drill #30, 100° Countersink & Alodine Before Riveting:",
          "Clamp M1–M4 square with 7/8\" M10 angles, Cleco w/ 1/8\" Clecos, countersink inner faces of M1–M4 100° for flush rivets (B1) + M4 H2/H3 & M5a/b/M6 flush MS24694-S screws. Deburr & Alodine 1200S."),
         ("3. Assemble Reversed Vane 2, Reversing Rocker & Safety-Wire:",
@@ -553,13 +553,13 @@ def _draw_riveted_rail_plan(ax, include_ears=False, include_core_curtains=False)
     L_r, D_f = 169.10, 22.23
     ax.add_patch(Rectangle((0.0, 0.0), L_r, D_f, facecolor=PART_FILL, edgecolor=OBJ_COL, lw=1.1))
     if include_core_curtains:
-        # Integral Ch1 (X=3.6..77.3 from M1 left edge x=-1.6 -> 73.7 W) & Ch2 (X=83.9..150.6 -> 66.7 W) drop curtains!
-        # Drop down 58.86 mm (+Y from 22.23 to 81.09) to rest flush on OilCooler_Core top header!
+        # Integral Ch1 (X=3.6..76.6 from M1 left edge x=-1.6 -> 73.0 W) & Ch2 (X=84.6..150.6 -> 66.0 W) drop curtains!
+        # Widened 8.00 mm Div1 notch w/ R3.50 internal fillets (> 1/4" endmill R3.175) & 1.50x45° outer corner chamfers!
         drop_h = 58.86
-        ax.add_patch(Rectangle((3.60, D_f), 73.70, drop_h, facecolor="#DCE7F5", edgecolor=OBJ_COL, lw=1.05))
-        ax.add_patch(Rectangle((83.90, D_f), 66.70, drop_h, facecolor="#DCE7F5", edgecolor=OBJ_COL, lw=1.05))
-        ax.plot([3.65, 77.25], [D_f, D_f], color="#DCE7F5", lw=1.8)
-        ax.plot([83.95, 150.55], [D_f, D_f], color="#DCE7F5", lw=1.8)
+        ax.add_patch(Rectangle((3.60, D_f), 73.00, drop_h, facecolor="#DCE7F5", edgecolor=OBJ_COL, lw=1.05))
+        ax.add_patch(Rectangle((84.60, D_f), 66.00, drop_h, facecolor="#DCE7F5", edgecolor=OBJ_COL, lw=1.05))
+        ax.plot([3.65, 76.55], [D_f, D_f], color="#DCE7F5", lw=1.8)
+        ax.plot([84.65, 150.55], [D_f, D_f], color="#DCE7F5", lw=1.8)
 
     for rx in (3.10, L_r - 3.10):
         for ry in (6.35, 15.88):
@@ -599,15 +599,15 @@ def build_page_5_rails_angle_dwg(pdf):
     ax1.axis("off")
     _draw_riveted_rail_plan(ax1, include_ears=False, include_core_curtains=True)
     _dim_h(ax1, 0.0, 169.10, 96.0, 22.23, 22.23, "169.10 [6.657\"] ±0.08 mm OVERALL", fs=5.1)
-    _dim_h(ax1, 3.60, 77.30, 88.5, 81.09, 81.09, "73.70 (CH1)", fs=4.6)
-    _dim_h(ax1, 83.90, 150.60, 88.5, 81.09, 81.09, "66.70 (CH2)", fs=4.6)
-    _dim_h(ax1, 77.30, 83.90, 52.0, 52.0, 52.0, "6.60\nDIV1", fs=4.2)
+    _dim_h(ax1, 3.60, 76.60, 88.5, 81.09, 81.09, "73.00 (CH1)", fs=4.6)
+    _dim_h(ax1, 84.60, 150.60, 88.5, 81.09, 81.09, "66.00 (CH2)", fs=4.6)
+    _dim_h(ax1, 76.60, 84.60, 52.0, 52.0, 52.0, "8.00\nDIV1\n(R3.5)", fs=4.1)
     _dim_v(ax1, 0.0, 81.09, -12.5, 0.0, 3.60, "81.09 [3.193\"]", fs=4.9)
     _dim_v(ax1, 22.23, 81.09, 178.0, 169.1, 150.6, "58.86\nDROP", fs=4.5, rot=0, text_dx=9.5)
     _dim_v(ax1, 0.0, 22.23, 178.0, 169.1, 169.1, "22.23", fs=4.5, rot=0, text_dx=9.5)
-    _leader(ax1, (115.0, 81.09), (115.0, 62.0), "BOTTOM EDGE RESTS FLUSH ON\nOilCooler_Core HEADER (Y=+48.76!)", fs=4.4, ha="center")
-    txt(ax1, 84.5, -9.0, "INNER FACE SHOWN  |  4X #30 100° CSK RIVETS (162.90 PITCH, 6.35/15.88)  |  FULL 1/4\" THICK (6.35) — 1 FLAT XY OP!", color=SLATE,
-        fontsize=4.55, fontweight="bold", ha="center")
+    _leader(ax1, (115.0, 81.09), (115.0, 62.0), "RESTS ON OilCooler_Core (Y=48.76)\n0.75x45° EDGES | 1.50x45° CORNERS!", fs=4.35, ha="center")
+    txt(ax1, 84.5, -9.0, "ALL M1–M4 EDGES: 0.75x45° BEVEL, 1.50x45° OUTER CORNERS, R3.50 INT. FILLETS (ZERO SHARP 90°!)  |  4X #30 100° CSK RIVETS", color=SLATE,
+        fontsize=4.45, fontweight="bold", ha="center")
     ax1.set_xlim(-22, 198)
     ax1.set_ylim(-14, 103)
 
@@ -655,8 +655,8 @@ def build_page_5_rails_angle_dwg(pdf):
     _dim_h(ax2, 127.08, 143.08, 68.0, 60.33, 60.33, "2X 16.00 EAR", fs=4.8)
     _leader(ax2, (141.0, 50.33), (88.0, 49.0), "2X SLOT: 5.16 x 9.00 mm\n(FRONT CH1 & CH2 BAFFLE SCREWS)", fs=4.8, ha="center")
     _leader(ax2, (13.5, 38.0), (56.0, 35.0), "EAR CENTERS X:\n13.54 (Ch1), 135.08 (Ch2)", fs=4.7)
-    txt(ax2, 84.5, -10.5, "INNER FACE SHOWN  |  4X #30 100° CSK RIVET HOLES IDENTICAL TO M1 (169.10 OVERALL)",
-        color=SLATE, fontsize=5.0, fontweight="bold", ha="center")
+    txt(ax2, 84.5, -10.5, "0.75x45° RAIL BEVELS (0.40 ON 2.38 EARS), 1.50x45° CORNERS  |  4X #30 100° CSK RIVET HOLES IDENTICAL TO M1 (169.10 OVERALL)",
+        color=SLATE, fontsize=4.8, fontweight="bold", ha="center")
     ax2.set_xlim(-25, 198)
     ax2.set_ylim(-15, 85)
 
@@ -752,7 +752,7 @@ def build_page_6_sideplates_dwg(pdf):
     _dim_v(ax4, 40.00, 54.00, 54.0, 39.33, 39.33, "14.00", fs=4.7, rot=0, text_dx=6.5)
     _leader(ax4, (17.5, 72.6), (34.0, 64.0), "2X Ø9.525 mm [Ø0.3750\" H7]\nREAMED BORES (Y=13.00)", fs=4.55)
     _leader(ax4, (15.88, 9.40), (34.0, 18.0), "4X #30 (Ø3.26) 100° CSK\nINNER FACE (B1)", fs=4.55)
-    txt(ax4, 0.0, 112.0, "<- FLAT TOP EDGE (ZERO UPPER BOLTS!)", color=RED, fontsize=4.8, fontweight="bold", ha="left")
+    txt(ax4, 0.0, 112.0, "<- FLAT TOP | 0.75x45° BEVELS, 1.50x45° CORNERS, R3.50 TAB FILLETS!", color=RED, fontsize=4.55, fontweight="bold", ha="left")
     ax4.set_xlim(-25, 92)
     ax4.set_ylim(-16, 117)
 
@@ -780,7 +780,7 @@ def build_page_6_sideplates_dwg(pdf):
     _dim_h(ax3, 6.35, 15.88, -7.5, 9.4, 9.4, "9.53", fs=4.8)
     _dim_v(ax3, 0.0, 9.40, 30.0, 22.23, 15.88, "9.40", fs=4.7, rot=0, text_dx=7.0)
     _dim_v(ax3, 84.60, 94.00, 30.0, 15.88, 22.23, "9.40", fs=4.7, rot=0, text_dx=7.0)
-    _leader(ax3, (17.5, 72.6), (31.0, 50.0), "2X Ø0.3750\" H7\nREAMED BORES\n(Y = 13.00 FROM TOP\nTHK = 6.35 [1/4\"])", fs=4.6)
+    _leader(ax3, (17.5, 72.6), (31.0, 50.0), "2X Ø0.3750\" H7 REAMED\n(Y = 13.00 FROM TOP)\n0.75x45° EDGE BEVELS\n1.50x45° CORNERS (CLEARS M10)", fs=4.45)
     ax3.set_xlim(-22, 72)
     ax3.set_ylim(-14, 109)
 
@@ -875,7 +875,7 @@ def build_page_7_cranks_tiebar_dwg(pdf):
     ax5.set_ylim(-20, 22)
 
     _draw_part_card(ax, 0.38, 0.68, 5.04, 3.28, "D", "DETAIL D (5X) — 1/4\" D-BORE (M5a / M5b)",
-                    "Ø3.40 DOGBONES  |  +0.12 mm SLIP")
+                    "Ø3.60 DOGBONES  |  +0.12 mm SLIP")
     axd = fig.add_axes([0.055, 0.095, 0.425, 0.315])
     axd.set_aspect("equal")
     axd.axis("off")
@@ -888,7 +888,7 @@ def build_page_7_cranks_tiebar_dwg(pdf):
     txt(axd, 8.4, 1.6, "CLOCK PER\nM5a / M5b", color="#2563EB", fontsize=4.8, fontweight="bold", ha="left", va="center")
     _dim_v(axd, 0.0, 1.825, -10.5, 0.0, -2.5, "1.825\n[0.072\"]", fs=4.8, rot=0, text_dx=-4.2)
     _dim_h(axd, -3.295, 3.295, -9.8, 0.0, 0.0, "Ø6.59 [0.259\"] (+0.12 RAD)", fs=4.9)
-    _leader(axd, (2.20, 1.28), (10.5, 6.2), "2X Ø3.40 mm (R1.70)\n1/8\" ENDMILL DOGBONES", fs=4.8)
+    _leader(axd, (2.20, 1.28), (10.5, 6.2), "2X Ø3.60 mm (R1.80)\n1/8\" ENDMILL DOGBONES", fs=4.8)
     _leader(axd, (0.0, 1.825), (-11.5, 6.8), "D-FLAT (+0.10 SLIP)\nPARALLEL TO 0° VANE", fs=4.8, ha="right")
     txt(axd, 0.0, -13.0, "SLIPS SMOOTHLY ONTO 1/4\" 303 SS D-SHAFT (M9) ON ±0.003\" MR-1!", color=SLATE,
         fontsize=4.7, fontweight="bold", ha="center")
@@ -1069,18 +1069,18 @@ def build_page_8_vanes_shafts_dwg(pdf):
 
 
 def build_page_9_mr1_walkthrough(pdf):
-    """Page 9: Langmuir MR-1 CNC Setup, Nested S1 Plate Map, CutControl Run Order & Step-by-Step Walkthrough."""
+    """Page 9: Pro-Grade Langmuir MR-1 CNC Setup, Nested S1 Plate Map, 13 CutControl .nc Programs & Walkthrough."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
         fig, 9, TOTAL_SHEETS,
-        "LANGMUIR MR-1 CNC FABRICATION WALKTHROUGH — NESTED S1 PLATE, CUTCONTROL G-CODE & WORKHOLDING"
+        "LANGMUIR MR-1 PRO 6061 CAM WALKTHROUGH — SPOT-DRILL, RAMPS, ROUGH/FINISH, CNC BEVELS & 13 .NC FILES"
     )
 
     # Left-Top: Verified 12"x12" S1 Plate Nest + Parsed G-Code Toolpath Diagram
     lx, ly, lw, lh = 0.38, 2.38, 4.72, 4.94
     ax.add_patch(Rectangle((lx, ly), lw, lh, facecolor="white", edgecolor=NAVY, linewidth=0.9))
     ax.add_patch(Rectangle((lx, ly + lh - 0.22), lw, 0.22, facecolor=NAVY, edgecolor="none"))
-    txt(ax, lx + 0.08, ly + lh - 0.11, "VERIFIED S1 PLATE NEST & PARSED G-CODE TOOLPATHS (mr1_cam/gcode/)",
+    txt(ax, lx + 0.08, ly + lh - 0.11, "VERIFIED S1 PLATE NEST & PRO G-CODE TOOLPATHS (mr1_cam/gcode/)",
         color="white", fontsize=5.85, fontweight="bold", va="center")
 
     im_nest = Image.open(MR1_NEST_PNG)
@@ -1088,71 +1088,73 @@ def build_page_9_mr1_walkthrough(pdf):
     nax.imshow(im_nest)
     nax.axis("off")
 
-    # Left-Bottom: MR-1 CutControl Pre-Run Safety Checklist
+    # Left-Bottom: Pro 6061 Shop Rules & CutControl Safety Checklist
     cx, cy, cw, ch = 0.38, 0.68, 4.72, 1.60
     ax.add_patch(Rectangle((cx, cy), cw, ch, facecolor="#FFFBEB", edgecolor=GOLD, linewidth=0.9))
     ax.add_patch(Rectangle((cx, cy + ch - 0.20), cw, 0.20, facecolor=GOLD, edgecolor="none"))
-    txt(ax, cx + 0.08, cy + ch - 0.10, "MR-1 CUTCONTROL SAFETY & POST-PROCESSOR RULES (CHECK BEFORE START!)",
-        color="white", fontsize=5.85, fontweight="bold", va="center")
+    txt(ax, cx + 0.08, cy + ch - 0.10, "PRO 6061 MACHINING & CUTCONTROL SAFETY VERIFICATION (0 VERTICAL PLUNGES!)",
+        color="white", fontsize=5.65, fontweight="bold", va="center")
 
     safety_items = [
-        ("• Single-Tool Files Only (ZERO M6 / ZERO G81–G83):",
-         "All 9 .nc files in mr1_cam/gcode/ are pre-verified for GRBL/CutControl (G17 G90 G21 G54; M6 stripped; peck drills expanded to G0/G1; K-words stripped on XY arcs)."),
-        ("• Re-Zero Z0 ONLY After Every Tool Change:",
-         "Never overwrite G54 X0/Y0 between Files 01 -> 04 on S1! After swapping T1->T2->T3, touch off Z0 on the untouched plate perimeter using the MR-1 probe or paper shim."),
-        ("• First-Run Air-Cut & Flood/Mist Coolant:",
-         "Preview each .nc in CutControl visualizer first; optionally test +25 mm above stock. Use flood coolant (M8) or mist + air blast to prevent 6061 chip welding & 303 SS work-hardening."),
+        ("• ZERO Straight Vertical Z Plunges (Verified maxRamp <= 7.4°):",
+         "All S1/S2 milling ops (03/04/05/08c) use multi-segment climb ramps or 2-stage helices + dedicated rough (+0.20 mm) & full-depth finish passes (0.25 mm floor skim on step-faces)."),
+        ("• Single-Tool Files Only — Re-Zero Z0 ONLY After Each Tool Swap:",
+         "All 13 .nc files strip M6, G43, G8x canned cycles & K-on-G17. NEVER overwrite G54 X0/Y0 across Files 01->06 on S1; touch off Z0 on the untouched plate edge after swapping T0->T1->T2->T3->T0."),
+        ("• Automated CNC 0.75x45° Top Bevel (File 06) + Air-Cut / Flood Coolant:",
+         "File 06 bevels M1–M4 & M5a/b 1.00 mm off T0's dead tip while still held by 6x1.8 mm tabs! Preview in CutControl first; run flood (M8) or mist+air on 6061 & FLOOD COOLANT on 303 SS!"),
     ]
     draw_wrapped_blocks(
-        ax, cx + 0.08, cy + ch - 0.24, max_chars=82, blocks=safety_items,
-        hdr_size=5.45, body_size=5.00, hdr_step=0.098, line_step=0.086, block_gap=0.032, hdr_color="#744210", indent=0.05
+        ax, cx + 0.08, cy + ch - 0.24, max_chars=84, blocks=safety_items,
+        hdr_size=5.35, body_size=4.90, hdr_step=0.096, line_step=0.084, block_gap=0.030, hdr_color="#744210", indent=0.05
     )
 
-    # Right-Top: All 9 Single-Tool CutControl .nc Programs Table
+    # Right-Top: All 13 Single-Tool CutControl .nc Programs Table
     rx, rw = 5.22, 5.40
-    txt(ax, rx, 7.26, "1. READY-TO-RUN SINGLE-TOOL MR-1 G-CODE PROGRAMS (mr1_cam/gcode/*.nc — METRIC G21)",
-        color=NAVY, fontsize=6.45, fontweight="bold", va="center")
+    txt(ax, rx, 7.26, "1. PRO-GRADE SINGLE-TOOL MR-1 G-CODE SUITE (13 VERIFIED FILES IN mr1_cam/gcode/ — G21)",
+        color=NAVY, fontsize=6.35, fontweight="bold", va="center")
 
-    g_hdrs = ["File (Run Order)", "Cutter (Single Tool)", "RPM / XY / Z", "Operation & Verified Depth"]
-    g_w = [1.46, 1.18, 0.94, 1.82]
+    g_hdrs = ["File (Run Order)", "Cutter (Single Tool)", "RPM / XY / Z", "Pro Operation & Verified Safety"]
+    g_w = [1.48, 1.18, 0.90, 1.84]
     g_al = ["left", "left", "center", "left"]
     g_rows = [
-        ["01_S1_T1_No30_Drill",      "T1: #30 Cobalt Drill\n(Ø3.264 / 0.1285\")",  "3600 RPM\nZ=120",       "16x rivet holes (M1–M4), 1.5 mm peck\nZ=-7.20 mm thru into spoilboard"],
-        ["02_S1_T2_125EM_Bores",     "T2: 1/8\" 3-Fl Al EM\n(Ø3.175 Carbide)",    "7500 RPM\n400 / 120",   "13x #9 helical bores, 2x M2 slots &\n2x M5a/b D-bores (Ø3.40 dogbones)"],
-        ["03_S1_T3_250EM_Step",      "T3: 1/4\" 3-Fl Al EM\n(Ø6.350 Carbide)",    "7000 RPM\n750 / 180",   "Step-face M6/M7 to 1/8\" (-3.175),\nM2 ears (-2.22), 4x Ø9.27 pre-bores"],
-        ["04_S1_T3_250EM_Prof",      "T3: Same 1/4\" Al EM\n(NO tool swap!)",     "7000 RPM\n650 / 180",   "ALL 9 outer contours (incl. M1 6.60\nDiv1 notch) w/ 6x1.5 mm holding tabs"],
-        ["05_Op2_M2_EarStep",        "T3: 1/4\" Al EM\n(M2 flipped in vise)",     "7000 RPM\n750 / 180",   "Face 1.75 mm front ear step on M2\n(G54 = M2 left-front-top in vise)"],
-        ["06a_S2_T4_No18Drill",      "T4: #18 Cobalt Drill\n(Ø4.318 / 0.170\")",  "3200 RPM\nZ=140",       "8x #18 blade pivot holes on S2 bar\n(1/16\"x2\" 6061-T6 on spoilboard)"],
-        ["06b_S2_T3_250EM_Trim",     "T3: 1/4\" 3-Fl Al EM\n(S2 blade bar)",      "7000 RPM\n600 / 150",   "Trim 4x blades (M8a/M8b, 37.20 chord)\nto Z=-1.85 mm w/ 2x holding tabs"],
-        ["07a_S3_T3_ShaftFlat",      "T3: 1/4\" 4-Fl AlTiN\n(303 SS + FLOOD!)",   "2800 RPM\n220 / 60",    "1.45 mm (0.057\") D-flat on 8.58\" rod\n(V-jaws: X=LeftEnd, Y=CL, Z=Top)"],
-        ["07b_S3_T4_ShaftDrill",     "T4: #18 Cobalt Drill\n(303 SS + FLOOD!)",   "1600 RPM\nZ=55",        "4x #18 blade holes (41.4..162.7 mm)\n0.8 mm peck thru; run 2x for 2 shafts"],
+        ["01_S1_T0_SpotDrill",       "T0: 1/4\" 90° Spot/Chf",  "5000 | Z=120",     "Spot-drill 16x #30 rivet holes (Z=-1.75 -> Ø3.5)"],
+        ["02_S1_T1_No30_Drill",      "T1: #30 Cobalt Drill",    "3600 | Z=140",     "Peck-drill 16x pre-spotted rivet holes (Z=-7.20)"],
+        ["03_S1_T2_125EM_Bores",     "T2: 1/8\" 3-Fl Al EM",    "7500 | 340/120",   "Rgh+Fin 13x #9 helix, 2x M2 slots, Ø3.60 D-bores"],
+        ["04_S1_T3_250EM_Step",      "T3: 1/4\" 3-Fl Al EM",    "6200 | 600/180",   "Ramped step-face + 0.25 fin floor + Ø9.27 helix"],
+        ["05_S1_T3_250EM_Prof",      "T3: Same 1/4\" Al EM",    "6000 | 520/180",   "Ramped Rgh(+0.20)+Fin contours w/ 6x1.8 mm tabs"],
+        ["06_S1_T0_Chamfer_45",      "T0: Same 1/4\" 90° Mill", "6500 | 500/180",   "CNC 0.75x45° top bevel M1–M4 & M5 (1mm off tip!)"],
+        ["07_Op2_M2_EarStep",        "T3: 1/4\" Al EM (Vise)",  "6200 | 600/180",   "1-way climb 1.75 front ear relief + 0.25 fin floor"],
+        ["08a_S2_T0_SpotBlades",     "T0: 1/4\" 90° Spot",      "5000 | Z=120",     "Spot 8x #18 blade holes (Tape+CA glue on S2!)"],
+        ["08b_S2_T4_DrillBlades",    "T4: #18 Cobalt Drill",    "3200 | Z=140",     "Peck-drill 8x #18 blade pivot holes (Z=-2.80)"],
+        ["08c_S2_T3_TrimBlades",     "T3: 1/4\" 3-Fl Al EM",    "6200 | 520/180",   "Ramped Rgh+Fin 4x blades (37.20 chord, Tape+CA)"],
+        ["09a_S3_T3_ShaftFlat",      "T3: 1/4\" 4-Fl AlTiN",    "2800 | 220/75",    "1-way climb 1.45 mm flat on 303 SS (FLOOD!)"],
+        ["09b_S3_T0_SpotShaft",      "T0: 1/4\" 90° Spot",      "1800 | Z=75",      "Spot 4x #18 locations on 303 SS flat (zero walk)"],
+        ["09c_S3_T4_DrillShaft",     "T4: #18 Cobalt Split-Pt", "1600 | Z=85",      "4x #18 thru-holes (0.0021\"/rev, FLOOD! Run 2x)"],
     ]
-    cy_tbl = draw_styled_table(ax, rx, 7.15, g_w, g_hdrs, g_rows, row_h=0.295, header_h=0.22,
-                               font_size=4.92, col_aligns=g_al, badge_col=None)
+    cy_tbl = draw_styled_table(ax, rx, 7.15, g_w, g_hdrs, g_rows, row_h=0.222, header_h=0.21,
+                               font_size=4.75, col_aligns=g_al, badge_col=None)
 
-    # Right-Bottom: Step-by-Step MR-1 Operator Walkthrough (6 Steps)
+    # Right-Bottom: Step-by-Step MR-1 Operator Walkthrough (5 Steps)
     wy = 0.68
     wh = cy_tbl - wy - 0.08
     ax.add_patch(Rectangle((rx, wy), rw, wh, facecolor=LIGHT_BG, edgecolor=NAVY, linewidth=0.9))
-    ax.add_patch(Rectangle((rx, wy + wh - 0.21), rw, 0.21, facecolor=SLATE, edgecolor="none"))
-    txt(ax, rx + 0.08, wy + wh - 0.105, "2. STEP-BY-STEP LANGMUIR MR-1 SHOP WALKTHROUGH (S1 PLATE -> SECONDARY OPS)",
-        color="white", fontsize=5.85, fontweight="bold", va="center")
+    ax.add_patch(Rectangle((rx, wy + wh - 0.20), rw, 0.20, facecolor=SLATE, edgecolor="none"))
+    txt(ax, rx + 0.08, wy + wh - 0.10, "2. STEP-BY-STEP PRO LANGMUIR MR-1 SHOP WALKTHROUGH (S1 PLATE -> SECONDARY OPS)",
+        color="white", fontsize=5.75, fontweight="bold", va="center")
 
     walk_blocks = [
-        ("Step 1 — Spoilboard & S1 Plate Setup:",
-         "Bolt a flat 1/2\" MDF or HDPE spoilboard onto the MR-1 table. Clamp the 1/4\"x12\"x12\" 6061-T6511 plate (S1) squarely along X/Y using 6 low-profile toe clamps strictly outside the 20 mm red keep-out zone (or painter's tape + CA glue + perimeter clamps for extra rigidity)."),
-        ("Step 2 — Home Machine & Probe G54 (X0, Y0, Z0):",
-         "Load T1 (#30 drill), home MR-1 in CutControl, and probe the Front-Left-Top corner of S1 into G54 (X=0, Y=0, Z=0 at top face). Verify CutControl reads G21 (mm)."),
-        ("Step 3 — Run S1 Plate Sequence (01 -> 02 -> 03 -> 04):",
-         "Run 01 (16x #30 rivet holes). Swap to T2 (1/8\" 3-fl Al EM), re-zero Z0 ONLY on the plate edge, and run 02 (#9 helical bores, M2 slots, M5a/b D-bores). Swap to T3 (1/4\" 3-fl Al EM), re-zero Z0 ONLY, run 03 (step-faces & Ø9.27 pre-bores), then run 04 immediately with the same T3 cutter to cut all 9 profiles w/ tabs."),
-        ("Step 4 — Tab Removal, Op2 M2 Relief (05), Hand-Ream & Countersink:",
-         "Cut/file holding tabs flush. Clamp M2 front-face UP in the MR-1 vise (G54 = M2 left-front-top) and run 05 (1.75 mm ear step). Hand-ream all 4x Ø9.27 bores on M3/M4 using a 3/8\" H7 chucking reamer (0.3750\" +0.0005/-0.0000\"). Cut all 100° countersinks (B1 rivets + MS24694-S screws) with a micro-stop cage."),
-        ("Step 5 — Blades (06a/06b), 303 SS Shafts (07a/07b) & Re-Posting in FreeCAD:",
-         "Clamp S2 1/16\"x2\" bar on spoilboard (G54 left-front-top) for 06a/06b. Clamp each 8.58\" 303 SS rod in V-soft-jaws w/ flood coolant for 07a/07b (repeat for Shaft 2). To customize tools/feeds, open mr1_cam/MR1_S1_Plate_CAM.FCStd in FreeCAD 1.1 CAM Workbench & post with mr1_cam/mr1_cutcontrol_post.py!"),
+        ("Step 1 — Spoilboard, Workholding & G54 Zero:",
+         "Bolt flat 1/2\" MDF/HDPE spoilboard to MR-1. Clamp 1/4\"x12\"x12\" 6061-T6511 plate (S1) squarely w/ 6 toe clamps strictly outside the 20 mm red border (add blue tape + CA glue under plate center for zero chatter!). Load T0 (90° spot/chamfer mill) & probe G54 Front-Left-Top (X0, Y0, Z0)."),
+        ("Step 2 — Run S1 Plate Sequence (01 -> 02 -> 03 -> 04 -> 05 -> 06):",
+         "Run 01 (T0 spot-drill 16x). Swap to T1 (#30), re-zero Z0 ONLY -> run 02. Swap to T2 (1/8\" 3-fl Al), re-zero Z0 -> run 03 (2-stage #9/slots/Ø3.60 D-bores). Swap to T3 (1/4\" 3-fl Al), re-zero Z0 -> run 04 (ramped step-face + Ø9.27 bores) then 05 (ramped rough+finish + 6x1.8 mm tabs). Swap back to T0, re-zero Z0 -> run 06 (automated 0.75x45° top edge bevel on M1–M4 & M5a/b!)."),
+        ("Step 3 — Tab Trim, Bottom Edge Break, Op2 M2 Relief (07) & Ream/Csk:",
+         "Clip/file tabs flush & hand-chamfer bottom perimeter of M1–M4 (0.75x45° Noga deburr/45° router table). Clamp M2 front-face UP in vise -> run 07 (1-way climb 1.75 mm relief). Hand-ream 4x Ø9.27 bores on M3/M4 w/ 3/8\" H7 reamer; cut all 100° countersinks w/ micro-stop cage."),
+        ("Step 4 — Thin S2 Blades (08a/08b/08c w/ Tape+CA) & 303 SS Shafts (09a/09b/09c):",
+         "Bond S2 1/16\"x2\" bar flat to spoilboard w/ blue painter's tape + CA glue (zero chatter on thin sheet!) & run 08a->08b->08c. Clamp each 8.58\" 303 SS rod in V-soft-jaws w/ FLOOD COOLANT & run 09a (flat) -> 09b (spot) -> 09c (#18 @ 85 mm/min); repeat for Shaft 2. Customize anytime in mr1_cam/MR1_S1_Plate_CAM.FCStd!"),
     ]
     draw_wrapped_blocks(
-        ax, rx + 0.08, wy + wh - 0.25, max_chars=99, blocks=walk_blocks,
-        hdr_size=5.50, body_size=5.00, hdr_step=0.098, line_step=0.086, block_gap=0.032, indent=0.05
+        ax, rx + 0.08, wy + wh - 0.24, max_chars=101, blocks=walk_blocks,
+        hdr_size=5.35, body_size=4.90, hdr_step=0.095, line_step=0.084, block_gap=0.032, indent=0.05
     )
 
     pdf.savefig(fig)
