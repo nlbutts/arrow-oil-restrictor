@@ -27,7 +27,9 @@ from matplotlib.patches import Rectangle, Circle, Polygon, Arc
 from PIL import Image
 
 VIEWS_DIR = "/home/nlbutts/.gemini/antigravity/brain/2b7347f9-d630-45b5-8a95-983f59688ee9/scratch/pdf_views_v12"
+MR1_NEST_PNG = "/home/nlbutts/projects/Arrow/oil-cooler/mr1_cam/mr1_s1_plate_nest.png"
 OUT_PDF = "/home/nlbutts/projects/Arrow/oil-cooler/Piper_Turbo_Arrow_III_Oil_Cooler_Restrictor_Package.pdf"
+TOTAL_SHEETS = 9
 
 NAVY = "#142234"
 SLATE = "#2E4057"
@@ -140,7 +142,7 @@ def build_page_1_exploded(pdf):
     """Page 1: Rev V12 20-Balloon Exploded View (M1-M10 Navy -> Sh 3/5-8; B1-B10 Gold/Red -> Sh 4)."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
-        fig, 1, 8,
+        fig, 1, TOTAL_SHEETS,
         "REV V12 EXPLODED ASSEMBLY — COUNTER-ROTATING SELF-OPENING VANES & DROP-DOWN TOPRAIL: M1–M10 & B1–B10"
     )
 
@@ -279,7 +281,7 @@ def build_page_2_details(pdf):
     """Page 2: Rev V12 Mounted Views + Counter-Rotating Self-Opening Engineering Summary."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
-        fig, 2, 8,
+        fig, 2, TOTAL_SHEETS,
         "REV V12 ENGINE-BAY INSTALLATION — COUNTER-ROTATING BOMB-BAY VANES & TOPRAIL SUPPORT ON CORE"
     )
 
@@ -341,7 +343,7 @@ def build_page_3_mr1_cnc(pdf):
     """Page 3: Custom Machined Parts M1-M10 (Exact Rev V12 Dimensions) + Raw Stock S1-S4."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
-        fig, 3, 8,
+        fig, 3, TOTAL_SHEETS,
         "CUSTOM MACHINED PARTS (M1–M10) — REV V12 MR-1 CNC SUMMARY (DETAILED DRAWINGS ON SHEETS 5–8)"
     )
 
@@ -415,7 +417,7 @@ def build_page_4_bom(pdf):
     """Page 4: 100%-Verified Rev V12 BOM (S1-S4 & B1-B10) + MAC's Hardware Fargo, ND."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
-        fig, 4, 8,
+        fig, 4, TOTAL_SHEETS,
         "REV V12 VERIFIED BILL OF MATERIALS — RAW STOCK (S1–S4) & PURCHASED HARDWARE (B1–B10) + MAC'S FARGO, ND"
     )
 
@@ -585,7 +587,7 @@ def build_page_5_rails_angle_dwg(pdf):
     """Page 5: Shop Engineering Drawings for M1 (Drop-Down TopRail on Core), M2 (FrontRail) & M10 (Corner Angle)."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
-        fig, 5, 8,
+        fig, 5, TOTAL_SHEETS,
         "MACHINED PART DRAWINGS — M1 (DROP-DOWN TOPRAIL ON CORE!), M2 (FRONTRAIL) & M10 (7/8\" CORNER ANGLE)"
     )
 
@@ -729,7 +731,7 @@ def build_page_6_sideplates_dwg(pdf):
     """Page 6: Shop Engineering Drawings for M4 (Rev V12 Ch3 Plate), M3 (Ch1 Flat) & DETAIL R."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
-        fig, 6, 8,
+        fig, 6, TOTAL_SHEETS,
         "MACHINED PART DRAWINGS — M4 (CH3 PLATE — CENTER & REAR TABS), M3 (CH1 FLAT) & DETAIL R"
     )
 
@@ -847,7 +849,7 @@ def build_page_7_cranks_tiebar_dwg(pdf):
     """Page 7: Shop Drawings for M5a/M5b Cranks (R=14), DETAIL D, M6 Center Reversing Rocker & M7a/M7b Links."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
-        fig, 7, 8,
+        fig, 7, TOTAL_SHEETS,
         "MACHINED PART DRAWINGS — M5a/M5b CRANKS, M6 CENTER REVERSING ROCKER, M7a/M7b LINKS & DETAIL D"
     )
 
@@ -962,7 +964,7 @@ def build_page_8_vanes_shafts_dwg(pdf):
     """Page 8: Shop Drawings for M8a/M8b (Opposing Drop-In Blades, Qty 4) & M9 (Pivot_Shaft, Qty 2, 8.58" L)."""
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(
-        fig, 8, 8,
+        fig, 8, TOTAL_SHEETS,
         "MACHINED PART DRAWINGS — M8a/M8b (OPPOSING BLADES, QTY 4) & M9 (PIVOT_SHAFT, QTY 2 — 8.58\" L)"
     )
 
@@ -1066,10 +1068,101 @@ def build_page_8_vanes_shafts_dwg(pdf):
     plt.close(fig)
 
 
+def build_page_9_mr1_walkthrough(pdf):
+    """Page 9: Langmuir MR-1 CNC Setup, Nested S1 Plate Map, CutControl Run Order & Step-by-Step Walkthrough."""
+    fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
+    ax = draw_page_frame(
+        fig, 9, TOTAL_SHEETS,
+        "LANGMUIR MR-1 CNC FABRICATION WALKTHROUGH — NESTED S1 PLATE, CUTCONTROL G-CODE & WORKHOLDING"
+    )
+
+    # Left-Top: Verified 12"x12" S1 Plate Nest + Parsed G-Code Toolpath Diagram
+    lx, ly, lw, lh = 0.38, 2.38, 4.72, 4.94
+    ax.add_patch(Rectangle((lx, ly), lw, lh, facecolor="white", edgecolor=NAVY, linewidth=0.9))
+    ax.add_patch(Rectangle((lx, ly + lh - 0.22), lw, 0.22, facecolor=NAVY, edgecolor="none"))
+    txt(ax, lx + 0.08, ly + lh - 0.11, "VERIFIED S1 PLATE NEST & PARSED G-CODE TOOLPATHS (mr1_cam/gcode/)",
+        color="white", fontsize=5.85, fontweight="bold", va="center")
+
+    im_nest = Image.open(MR1_NEST_PNG)
+    nax = fig.add_axes([0.038, 0.285, 0.422, 0.545])
+    nax.imshow(im_nest)
+    nax.axis("off")
+
+    # Left-Bottom: MR-1 CutControl Pre-Run Safety Checklist
+    cx, cy, cw, ch = 0.38, 0.68, 4.72, 1.60
+    ax.add_patch(Rectangle((cx, cy), cw, ch, facecolor="#FFFBEB", edgecolor=GOLD, linewidth=0.9))
+    ax.add_patch(Rectangle((cx, cy + ch - 0.20), cw, 0.20, facecolor=GOLD, edgecolor="none"))
+    txt(ax, cx + 0.08, cy + ch - 0.10, "MR-1 CUTCONTROL SAFETY & POST-PROCESSOR RULES (CHECK BEFORE START!)",
+        color="white", fontsize=5.85, fontweight="bold", va="center")
+
+    safety_items = [
+        ("• Single-Tool Files Only (ZERO M6 / ZERO G81–G83):",
+         "All 9 .nc files in mr1_cam/gcode/ are pre-verified for GRBL/CutControl (G17 G90 G21 G54; M6 stripped; peck drills expanded to G0/G1; K-words stripped on XY arcs)."),
+        ("• Re-Zero Z0 ONLY After Every Tool Change:",
+         "Never overwrite G54 X0/Y0 between Files 01 -> 04 on S1! After swapping T1->T2->T3, touch off Z0 on the untouched plate perimeter using the MR-1 probe or paper shim."),
+        ("• First-Run Air-Cut & Flood/Mist Coolant:",
+         "Preview each .nc in CutControl visualizer first; optionally test +25 mm above stock. Use flood coolant (M8) or mist + air blast to prevent 6061 chip welding & 303 SS work-hardening."),
+    ]
+    draw_wrapped_blocks(
+        ax, cx + 0.08, cy + ch - 0.24, max_chars=82, blocks=safety_items,
+        hdr_size=5.45, body_size=5.00, hdr_step=0.098, line_step=0.086, block_gap=0.032, hdr_color="#744210", indent=0.05
+    )
+
+    # Right-Top: All 9 Single-Tool CutControl .nc Programs Table
+    rx, rw = 5.22, 5.40
+    txt(ax, rx, 7.26, "1. READY-TO-RUN SINGLE-TOOL MR-1 G-CODE PROGRAMS (mr1_cam/gcode/*.nc — METRIC G21)",
+        color=NAVY, fontsize=6.45, fontweight="bold", va="center")
+
+    g_hdrs = ["File (Run Order)", "Cutter (Single Tool)", "RPM / XY / Z", "Operation & Verified Depth"]
+    g_w = [1.46, 1.18, 0.94, 1.82]
+    g_al = ["left", "left", "center", "left"]
+    g_rows = [
+        ["01_S1_T1_No30_Drill",      "T1: #30 Cobalt Drill\n(Ø3.264 / 0.1285\")",  "3600 RPM\nZ=120",       "16x rivet holes (M1–M4), 1.5 mm peck\nZ=-7.20 mm thru into spoilboard"],
+        ["02_S1_T2_125EM_Bores",     "T2: 1/8\" 3-Fl Al EM\n(Ø3.175 Carbide)",    "7500 RPM\n400 / 120",   "13x #9 helical bores, 2x M2 slots &\n2x M5a/b D-bores (Ø3.40 dogbones)"],
+        ["03_S1_T3_250EM_Step",      "T3: 1/4\" 3-Fl Al EM\n(Ø6.350 Carbide)",    "7000 RPM\n750 / 180",   "Step-face M6/M7 to 1/8\" (-3.175),\nM2 ears (-2.22), 4x Ø9.27 pre-bores"],
+        ["04_S1_T3_250EM_Prof",      "T3: Same 1/4\" Al EM\n(NO tool swap!)",     "7000 RPM\n650 / 180",   "ALL 9 outer contours (incl. M1 6.60\nDiv1 notch) w/ 6x1.5 mm holding tabs"],
+        ["05_Op2_M2_EarStep",        "T3: 1/4\" Al EM\n(M2 flipped in vise)",     "7000 RPM\n750 / 180",   "Face 1.75 mm front ear step on M2\n(G54 = M2 left-front-top in vise)"],
+        ["06a_S2_T4_No18Drill",      "T4: #18 Cobalt Drill\n(Ø4.318 / 0.170\")",  "3200 RPM\nZ=140",       "8x #18 blade pivot holes on S2 bar\n(1/16\"x2\" 6061-T6 on spoilboard)"],
+        ["06b_S2_T3_250EM_Trim",     "T3: 1/4\" 3-Fl Al EM\n(S2 blade bar)",      "7000 RPM\n600 / 150",   "Trim 4x blades (M8a/M8b, 37.20 chord)\nto Z=-1.85 mm w/ 2x holding tabs"],
+        ["07a_S3_T3_ShaftFlat",      "T3: 1/4\" 4-Fl AlTiN\n(303 SS + FLOOD!)",   "2800 RPM\n220 / 60",    "1.45 mm (0.057\") D-flat on 8.58\" rod\n(V-jaws: X=LeftEnd, Y=CL, Z=Top)"],
+        ["07b_S3_T4_ShaftDrill",     "T4: #18 Cobalt Drill\n(303 SS + FLOOD!)",   "1600 RPM\nZ=55",        "4x #18 blade holes (41.4..162.7 mm)\n0.8 mm peck thru; run 2x for 2 shafts"],
+    ]
+    cy_tbl = draw_styled_table(ax, rx, 7.15, g_w, g_hdrs, g_rows, row_h=0.295, header_h=0.22,
+                               font_size=4.92, col_aligns=g_al, badge_col=None)
+
+    # Right-Bottom: Step-by-Step MR-1 Operator Walkthrough (6 Steps)
+    wy = 0.68
+    wh = cy_tbl - wy - 0.08
+    ax.add_patch(Rectangle((rx, wy), rw, wh, facecolor=LIGHT_BG, edgecolor=NAVY, linewidth=0.9))
+    ax.add_patch(Rectangle((rx, wy + wh - 0.21), rw, 0.21, facecolor=SLATE, edgecolor="none"))
+    txt(ax, rx + 0.08, wy + wh - 0.105, "2. STEP-BY-STEP LANGMUIR MR-1 SHOP WALKTHROUGH (S1 PLATE -> SECONDARY OPS)",
+        color="white", fontsize=5.85, fontweight="bold", va="center")
+
+    walk_blocks = [
+        ("Step 1 — Spoilboard & S1 Plate Setup:",
+         "Bolt a flat 1/2\" MDF or HDPE spoilboard onto the MR-1 table. Clamp the 1/4\"x12\"x12\" 6061-T6511 plate (S1) squarely along X/Y using 6 low-profile toe clamps strictly outside the 20 mm red keep-out zone (or painter's tape + CA glue + perimeter clamps for extra rigidity)."),
+        ("Step 2 — Home Machine & Probe G54 (X0, Y0, Z0):",
+         "Load T1 (#30 drill), home MR-1 in CutControl, and probe the Front-Left-Top corner of S1 into G54 (X=0, Y=0, Z=0 at top face). Verify CutControl reads G21 (mm)."),
+        ("Step 3 — Run S1 Plate Sequence (01 -> 02 -> 03 -> 04):",
+         "Run 01 (16x #30 rivet holes). Swap to T2 (1/8\" 3-fl Al EM), re-zero Z0 ONLY on the plate edge, and run 02 (#9 helical bores, M2 slots, M5a/b D-bores). Swap to T3 (1/4\" 3-fl Al EM), re-zero Z0 ONLY, run 03 (step-faces & Ø9.27 pre-bores), then run 04 immediately with the same T3 cutter to cut all 9 profiles w/ tabs."),
+        ("Step 4 — Tab Removal, Op2 M2 Relief (05), Hand-Ream & Countersink:",
+         "Cut/file holding tabs flush. Clamp M2 front-face UP in the MR-1 vise (G54 = M2 left-front-top) and run 05 (1.75 mm ear step). Hand-ream all 4x Ø9.27 bores on M3/M4 using a 3/8\" H7 chucking reamer (0.3750\" +0.0005/-0.0000\"). Cut all 100° countersinks (B1 rivets + MS24694-S screws) with a micro-stop cage."),
+        ("Step 5 — Blades (06a/06b), 303 SS Shafts (07a/07b) & Re-Posting in FreeCAD:",
+         "Clamp S2 1/16\"x2\" bar on spoilboard (G54 left-front-top) for 06a/06b. Clamp each 8.58\" 303 SS rod in V-soft-jaws w/ flood coolant for 07a/07b (repeat for Shaft 2). To customize tools/feeds, open mr1_cam/MR1_S1_Plate_CAM.FCStd in FreeCAD 1.1 CAM Workbench & post with mr1_cam/mr1_cutcontrol_post.py!"),
+    ]
+    draw_wrapped_blocks(
+        ax, rx + 0.08, wy + wh - 0.25, max_chars=99, blocks=walk_blocks,
+        hdr_size=5.50, body_size=5.00, hdr_step=0.098, line_step=0.086, block_gap=0.032, indent=0.05
+    )
+
+    pdf.savefig(fig)
+    plt.close(fig)
+
+
 def main():
     with PdfPages(OUT_PDF) as pdf:
         d = pdf.infodict()
-        d["Title"] = "1977 Piper Turbo Arrow III (TSIO-360) Oil Cooler Restrictor — Rev V12 Counter-Rotating Self-Opening & Core Support"
+        d["Title"] = "1977 Piper Turbo Arrow III (TSIO-360) Oil Cooler Restrictor — Rev V12 Counter-Rotating Self-Opening, Core Support & MR-1 CAM"
         d["Author"] = "Antigravity CAD Engineering"
         build_page_1_exploded(pdf)
         build_page_2_details(pdf)
@@ -1079,7 +1172,8 @@ def main():
         build_page_6_sideplates_dwg(pdf)
         build_page_7_cranks_tiebar_dwg(pdf)
         build_page_8_vanes_shafts_dwg(pdf)
-    print(f"Generated Rev V12 8-page PDF: {OUT_PDF} ({os.path.getsize(OUT_PDF):,} bytes)")
+        build_page_9_mr1_walkthrough(pdf)
+    print(f"Generated Rev V12 9-page PDF (with MR-1 Walkthrough Sheet 9): {OUT_PDF} ({os.path.getsize(OUT_PDF):,} bytes)")
 
 
 if __name__ == "__main__":
