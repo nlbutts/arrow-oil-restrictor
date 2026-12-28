@@ -66,9 +66,9 @@ def _get_params(doc, ss, dz=0.0):
         "StrapWidth", "StrapThick", "StrapFrontOffsetY",
         "MountBaseLength", "MountBaseDepth", "MountBaseThick",
         "SlideStrokeMm", "MaxStrokeMm", "Div1HeightAboveFins", "Div2HeightAboveFins",
-        "SlidePlateThick", "SupportPlateThick", "AngleLeg", "AngleThick",
+        "SlidePlateThick", "TabRecessHeight", "MortiseSlotWidth",
         "PTFEGap", "PTFEBushOD", "GuideSpacerLen",
-        "MountBoltPitchX", "MountEarBotThick", "MountEarWidth", "AN3PivotDia", "ConduitOD",
+        "MountBoltPitchX", "MountEarWidth", "AN3PivotDia", "ConduitOD",
     ]
     p = {k: slide_mod._p(ss, k) for k in keys}
     p["SlideStrokeMm"] = dz
@@ -157,10 +157,9 @@ def render_all():
         "Fixed_Base_Plate":               (0, 0, 0),
         "Bellcrank_90deg":                (22, +16, 0),
         "Ch3_Cable_Pull_DropTab":         (36, +28, 0),
-        "Angle_Brackets_6061_5x":         (0, +24, 0),
-        "Solid_Rivets_AN426AD4_20x":      (0, +42, 0),
-        "Front_Mount_Plate":              (0, +38, -28),
-        "Rear_CoreSupport_Plate":         (0, +42, +32),
+        "Underside_TIG_Stitch_Welds_Ref": (0, +16, 0),
+        "Front_Mount_Plate":              (0, +34, -24),
+        "Rear_CoreSupport_Plate":         (0, +38, +26),
         "FailSafe_Return_Springs_2x":     (50, +24, -22),
         "Spring_AN3_CastleNuts_3x":       (50, +42, -26),
         "COTS_Adel_Clamp_MS21919WCJ4":    (48, +24, +24),
@@ -168,6 +167,10 @@ def render_all():
         "PTFE_Bowden_Cable_Ref":          (48, +24, +46),
     }
     for name, obj in robjs.items():
+        if name == "Underside_TIG_Stitch_Welds_Ref":
+            if obj.ViewObject:
+                obj.ViewObject.Visibility = False
+            continue
         s_ex = rparts0[name][0].copy()
         dx, dy, dz_e = explode_offsets.get(name, (0, 0, 0))
         s_ex.translate(FreeCAD.Vector(dx, dy, dz_e))
@@ -176,6 +179,8 @@ def render_all():
     _set_cam(view, pos=(390, -255, -180), target=(116, 4, 52), up=(0, -1, 0), height=300)
     FreeCADGui.updateGui()
     view.saveImage(os.path.join(SCRATCH_VIEWS, "fig_exploded.png"), 1800, 1100, "White")
+    if "Underside_TIG_Stitch_Welds_Ref" in robjs and robjs["Underside_TIG_Stitch_Welds_Ref"].ViewObject:
+        robjs["Underside_TIG_Stitch_Welds_Ref"].ViewObject.Visibility = True
 
     # 3. Render 44-Frame Dual-View Animation (OPEN -> CLOSED -> HOLD -> OPEN -> HOLD)
     for o in cooler_assy.Group:
@@ -229,9 +234,9 @@ def render_all():
         draw = ImageDraw.Draw(canvas)
         # Top navy banner
         draw.rectangle([0, 0, 1440, 52], fill=(20, 34, 52))
-        draw.text((18, 15), "1977 PIPER TURBO ARROW III (TSIO-360) — +X SLIDING RESTRICTOR (REV S4: SKEL CH3 + 2X SPRINGS)", fill=(255, 255, 255), font=f_title)
-        tot_open = 42.9 - (42.9 - 12.1) * frac
-        state_lbl = "FULL OPEN (42.9%)" if frac < 0.03 else ("MIN FLOW (12.1% >=10%!)" if frac > 0.97 else "MODULATING AIRFLOW")
+        draw.text((18, 15), "1977 PIPER TURBO ARROW III (TSIO-360) — +X SLIDING RESTRICTOR (REV S5: FLAT 1/8\" 6061 TAB-SLOT)", fill=(255, 255, 255), font=f_title)
+        tot_open = 41.8 - (41.8 - 11.8) * frac
+        state_lbl = "FULL OPEN (41.8%)" if frac < 0.03 else ("MIN FLOW (11.8% >=10%!)" if frac > 0.97 else "MODULATING AIRFLOW")
         st_col = (22, 163, 74) if frac < 0.03 else ((220, 38, 38) if frac > 0.97 else (217, 119, 6))
         draw.rectangle([1110, 8, 1428, 44], fill=st_col)
         draw.text((1124, 17), state_lbl, fill=(255, 255, 255), font=f_badge)
@@ -241,16 +246,16 @@ def render_all():
         draw.line([(720, 52), (720, 612)], fill=(203, 213, 225), width=2)
 
         # Panel captions (widened so zero text clipping!)
-        draw.rectangle([10, 60, 505, 86], fill=(20, 34, 52))
-        draw.text((18, 65), "3/4 MOUNTED ISO — SKEL CH3, 90° BELLCRANK & 2X SPRINGS", fill=(255, 255, 255), font=f_sub)
+        draw.rectangle([10, 60, 545, 86], fill=(20, 34, 52))
+        draw.text((18, 65), "3/4 MOUNTED ISO — ZERO-RIVET TAB-SLOT TIG + 2X SPRINGS", fill=(255, 255, 255), font=f_sub)
         draw.rectangle([730, 60, 1255, 86], fill=(20, 34, 52))
-        draw.text((738, 65), "TOP-DOWN VIEW — 4 SLOTS + SKEL CH3 (12.1% MIN FLOOR!)", fill=(255, 255, 255), font=f_sub)
+        draw.text((738, 65), "TOP-DOWN VIEW — 4 SLOTS + SKEL CH3 (11.8% MIN FLOOR!)", fill=(255, 255, 255), font=f_sub)
 
         # Bottom live telemetry bar
         draw.rectangle([0, 610, 1440, 640], fill=(30, 41, 59))
         hud = (f"+X STROKE: {dz_cur:5.1f} mm [{dz_cur/25.4:4.2f}\"] / 16.0 mm [0.63\"]   |   "
-               f"TOTAL COOLER OPEN: {tot_open:4.1f}%  (12.1%–42.9%)   |   "
-               f"2X 302 SS SPRINGS (N+1)   |   >85X ANTI-BIND")
+               f"TOTAL COOLER OPEN: {tot_open:4.1f}%  (11.8%–41.8%)   |   "
+               f"ALL 1/8\" 6061 (0 RIVETS!)   |   2X SPRINGS")
         draw.text((18, 617), hud, fill=(226, 232, 240), font=f_sub)
         canvas.save(os.path.join(SCRATCH_FRAMES, f"frame_{fi:03d}.png"))
 
