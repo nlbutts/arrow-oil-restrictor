@@ -43,3 +43,4 @@ Parametric FreeCAD CAD, STEP, 12 bed-oriented fit-up STLs, **Langmuir MR-1 FreeC
 | `build_tsio360_oil_cooler.py` | Parametric FreeCAD generator for the TSIO-360 oil cooler & 3-chamber shroud |
 | `generate_engineering_pdf.py` | Script used to generate the 9-page Rev V12+ engineering & MR-1 CAM walkthrough PDF package |
 | `oil_cooler_restrictor_animation.mp4` / `.gif` | Synchronized Rev V12 dual-view animation (Left: 3/4 Mounted ISO w/ Reversing Rocker, Right: Top-Down Into Restrictor showing bomb-bay counter-rotating vanes) |
+| [`sliding_plate_design/`](sliding_plate_design/) | **Alternative Ultra-Low-Part-Count 2-Plate Sliding-Gate Design (Rev S1): ONLY 5 flat `6061-T6` CNC plates (0 cranks/shafts/303 SS), `500°F` PTFE guides, identical Ch3 cable exit & colinear fail-safe spring, 10 verified MR-1 `.nc` files, 7-page PDF, & dual-view animation** |
