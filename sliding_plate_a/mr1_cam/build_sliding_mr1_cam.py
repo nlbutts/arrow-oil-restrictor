@@ -299,27 +299,32 @@ def build_sliding_mr1_cam():
     dx_m1, dy_m1 = m1_obj.Shape.BoundBox.XMin - (-1.60), m1_obj.Shape.BoundBox.YMin - 0.0
     dx_m2, dy_m2 = m2_obj.Shape.BoundBox.XMin - (-1.60), m2_obj.Shape.BoundBox.YMin - 5.50
 
-    # 8x Vertical Airflow Slots (4 on M1 + 4 on M2) + M1 Drive Pin Clearance Window
+    # 8x Vertical Airflow Slots (4 on M1 + 4 on M2: 18.5 x 62.0 mm, R4.5) + 3x Skeletonized Ch3 Pockets on M1!
     for lbl, dx_p, dy_p in (("M1", dx_m1, dy_m1), ("M2", dx_m2, dy_m2)):
-        for sx0, sx1 in ((20.0, 36.5), (56.0, 72.5), (92.0, 108.5), (128.0, 144.5)):
-            c04.append(base_cam._cmd(f"( {lbl} Vertical Air Slot 16.5 x 59.0 mm )"))
-            _pocket_rounded_rect_ramp(c04, sx0 + dx_p, 22.50 + dy_p, sx1 + dx_p, 81.50 + dy_p,
-                                      r_corner=5.0, tool_dia=6.35, z_start=0.0, z_final=-3.40, stepdown=0.85)
-    c04.append(base_cam._cmd("( M1 Scotch-Yoke Drive Pin Clearance Window )"))
-    _pocket_rounded_rect_ramp(c04, 165.0 + dx_m1, 37.5 + dy_m1, 199.0 + dx_m1, 53.0 + dy_m1,
-                              r_corner=4.5, tool_dia=6.35, z_start=0.0, z_final=-3.40, stepdown=0.85)
+        for sx0, sx1 in ((18.5, 37.0), (54.5, 73.0), (90.5, 109.0), (126.5, 145.0)):
+            c04.append(base_cam._cmd(f"( {lbl} Vertical Air Slot 18.5 x 62.0 mm )"))
+            _pocket_rounded_rect_ramp(c04, sx0 + dx_p, 22.50 + dy_p, sx1 + dx_p, 84.50 + dy_p,
+                                      r_corner=4.5, tool_dia=6.35, z_start=0.0, z_final=-3.40, stepdown=0.85)
+    for pi, (px0, pz0, px1, pz1, pr) in enumerate((
+        (162.0, 10.0, 205.5, 55.5, 4.5),
+        (159.0, 60.5, 171.5, 84.0, 4.5),
+        (193.0, 60.5, 211.0, 84.0, 4.5),
+    ), start=1):
+        c04.append(base_cam._cmd(f"( M1 Skeletonized Ch3 Airflow Pocket #{pi} )"))
+        _pocket_rounded_rect_ramp(c04, px0 + dx_m1, pz0 + dy_m1, px1 + dx_m1, pz1 + dy_m1,
+                                  r_corner=pr, tool_dia=6.35, z_start=0.0, z_final=-3.40, stepdown=0.85)
 
-    # 4x Horizontal X-Axis PTFE Guide Slots on M2 (9.72 mm front primary & 10.50 mm rear floating!)
+    # 4x Horizontal X-Axis PTFE Guide Slots on M2 (16.0 mm stroke; 9.72 mm front primary & 10.50 mm rear floating!)
     for idx_z, gz in enumerate((14.50, 95.50)):
         sw = 9.72 if idx_z == 0 else 10.50
         for gx in (26.50, 152.00):
             c04.append(base_cam._cmd(f"( M2 Horizontal X PTFE Guide Slot Z={gz:.1f} W={sw:.2f} )"))
-            base_cam._slot_ramp_rough_finish(c04, (gx - 18.0) + dx_m2, gx + dx_m2, gz + dy_m2,
+            base_cam._slot_ramp_rough_finish(c04, (gx - 16.0) + dx_m2, gx + dx_m2, gz + dy_m2,
                                              slot_w=sw, tool_dia=6.35, z_start=0.0, z_final=-3.40, stepdown=0.75, rough_stock=0.15, f_xy=460.0, f_fin=340.0)
 
-    # 1x Vertical Scotch-Yoke PTFE Roller Slot on M2 right tab (X_loc=173.20, Z=43.80..46.30, W=9.72 mm!)
+    # 1x Vertical Scotch-Yoke PTFE Roller Slot on M2 right tab (X_loc=174.20, Z=43.80..46.30, W=9.72 mm!)
     c04.append(base_cam._cmd("( M2 Vertical Scotch-Yoke PTFE Roller Slot )"))
-    _stadium_y_ramp_rough_finish(c04, 173.20 + dx_m2, 43.80 + dy_m2, 46.30 + dy_m2,
+    _stadium_y_ramp_rough_finish(c04, 174.20 + dx_m2, 43.80 + dy_m2, 46.30 + dy_m2,
                                  slot_w=9.72, tool_dia=6.35, z_start=0.0, z_final=-3.40, stepdown=0.45)
 
     # 1x M6 Bellcrank Pivot Bore (Ø9.625 mm for 3/8" PTFE Flanged Bushing!)

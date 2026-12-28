@@ -229,10 +229,9 @@ def render_all():
         draw = ImageDraw.Draw(canvas)
         # Top navy banner
         draw.rectangle([0, 0, 1440, 52], fill=(20, 34, 52))
-        draw.text((18, 15), "1977 PIPER TURBO ARROW III (TSIO-360) — +X SLIDING RESTRICTOR (REV S3: DUAL SPRINGS)", fill=(255, 255, 255), font=f_title)
-        ch12_open = 50.0 * (1.0 - frac)
-        tot_open = 28.0 + 0.72 * ch12_open
-        state_lbl = "FULL OPEN (FAIL-SAFE)" if frac < 0.03 else ("FULL CLOSED (CH1+CH2 SEALED)" if frac > 0.97 else "MODULATING AIRFLOW")
+        draw.text((18, 15), "1977 PIPER TURBO ARROW III (TSIO-360) — +X SLIDING RESTRICTOR (REV S4: SKEL CH3 + 2X SPRINGS)", fill=(255, 255, 255), font=f_title)
+        tot_open = 42.9 - (42.9 - 12.1) * frac
+        state_lbl = "FULL OPEN (42.9%)" if frac < 0.03 else ("MIN FLOW (12.1% >=10%!)" if frac > 0.97 else "MODULATING AIRFLOW")
         st_col = (22, 163, 74) if frac < 0.03 else ((220, 38, 38) if frac > 0.97 else (217, 119, 6))
         draw.rectangle([1110, 8, 1428, 44], fill=st_col)
         draw.text((1124, 17), state_lbl, fill=(255, 255, 255), font=f_badge)
@@ -243,14 +242,14 @@ def render_all():
 
         # Panel captions (widened so zero text clipping!)
         draw.rectangle([10, 60, 505, 86], fill=(20, 34, 52))
-        draw.text((18, 65), "3/4 MOUNTED ISO — +Z CABLE -> 90° BELLCRANK & 2X SPRINGS", fill=(255, 255, 255), font=f_sub)
-        draw.rectangle([730, 60, 1235, 86], fill=(20, 34, 52))
-        draw.text((738, 65), "TOP-DOWN VIEW — 4 FULL-HEIGHT SLOTS (125.5 mm X-GUIDES)", fill=(255, 255, 255), font=f_sub)
+        draw.text((18, 65), "3/4 MOUNTED ISO — SKEL CH3, 90° BELLCRANK & 2X SPRINGS", fill=(255, 255, 255), font=f_sub)
+        draw.rectangle([730, 60, 1255, 86], fill=(20, 34, 52))
+        draw.text((738, 65), "TOP-DOWN VIEW — 4 SLOTS + SKEL CH3 (12.1% MIN FLOOR!)", fill=(255, 255, 255), font=f_sub)
 
         # Bottom live telemetry bar
         draw.rectangle([0, 610, 1440, 640], fill=(30, 41, 59))
-        hud = (f"+X STROKE: {dz_cur:5.1f} mm [{dz_cur/25.4:4.2f}\"] / 18.0 mm [0.71\"]   |   "
-               f"CH1+CH2 OPEN: {ch12_open:4.1f}%  (ALL 8 FIN ROWS!)   |   "
+        hud = (f"+X STROKE: {dz_cur:5.1f} mm [{dz_cur/25.4:4.2f}\"] / 16.0 mm [0.63\"]   |   "
+               f"TOTAL COOLER OPEN: {tot_open:4.1f}%  (12.1%–42.9%)   |   "
                f"2X 302 SS SPRINGS (N+1)   |   >85X ANTI-BIND")
         draw.text((18, 617), hud, fill=(226, 232, 240), font=f_sub)
         canvas.save(os.path.join(SCRATCH_FRAMES, f"frame_{fi:03d}.png"))

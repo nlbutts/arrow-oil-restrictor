@@ -52,8 +52,8 @@ def add_sliding_params(doc, ss, slide_stroke_mm=0.0):
     row += 1
 
     s_params = [
-        ("SlideStrokeMm", "Sliding Gate +X Position (0.0=Full Open, 18.0=Full Closed)", float(slide_stroke_mm), False, "0.0 mm = Full Open (4 vertical slots expose all 8 fin rows!); 18.0 mm (0.71\") = Full Closed"),
-        ("MaxStrokeMm", "Total Linear +X Slide Stroke (OPEN -> CLOSED)", 18.00, False, "0.709 in linear +X travel w/ 1.50 mm seal overlap on all 4 vertical slots!"),
+        ("SlideStrokeMm", "Sliding Gate +X Position (0.0=Full Open, 16.0=Full Closed)", float(slide_stroke_mm), False, "0.0 mm = Full Open (4 vertical slots + skeletonized Ch3!); 16.0 mm (0.63\") = Full Restricted (>=12% airflow floor!)"),
+        ("MaxStrokeMm", "Total Linear +X Slide Stroke (OPEN -> CLOSED)", 16.00, False, "0.630 in linear +X travel (leaves 2.5 mm uniform bleed on all 4 slots + open skeletonized Ch3 -> >=12% min airflow!)"),
         ("Div1HeightAboveFins", "Measured Baffle Divider 1 Height Above Fins", 48.76, False, "Caliper verified (1.92 in)"),
         ("Div2HeightAboveFins", "Measured Baffle Divider 2 Height Above Fins", 58.23, False, "Caliper verified (2.29 in)"),
         ("SlidePlateThick", "M1 Base, M2 Sliding Gate & M6 Bellcrank Thickness (1/8 in)", 3.175, False, "Stress-free flat 1/8\" 6061-T6 sheet — all 3 cut on Plate A w/ zero step-facing!"),
@@ -408,16 +408,17 @@ def build_sliding_restrictor_parts(p):
     z_m4_0, z_m4_1 = 83.50, 83.50 + t_sup  # M4 Rear Core Support: Z = 83.50..89.85 (bears 4.85 mm on Core header 85..91!)
     z_m1_end = 103.50                      # 1.50 mm clear of Firewall Z=105.0!
 
-    # 4 Full-Height Vertical Airflow Slots (16.50 mm W x 59.0 mm H, 36.0 mm pitch, R5.0 corners!)
-    #   Exposes ALL 8 horizontal oil-cooler fin passages uniformly!
-    #   At dx=+18.00 CLOSED: >=1.50 mm seal overlap on EVERY vertical edge of all 4 slots!
+    # 4 Full-Height Vertical Airflow Slots (18.50 mm W x 62.0 mm H, 36.0 mm pitch, R4.5 corners!)
+    #   Exposes ALL 8 horizontal oil-cooler fin passages uniformly (~42% Ch1+Ch2 open at dx=0)!
+    #   At dx=+16.50 mm CLOSED: leaves a clean 2.00 mm uniform bleed slit on every slot (~4.3% Ch1+Ch2)
+    #   PLUS skeletonized Chamber 3 on M1 -> GUARANTEED >= 10% total cooler airflow even fully restricted!
     slot_x_ranges = [
-        (20.00, 36.50),                    # Ch1-Left
-        (56.00, 72.50),                    # Ch1-Right (5.7 mm clear of Div1 @ 78.2)
-        (92.00, 108.50),                   # Ch2-Left (12.2 mm clear of Div1 @ 79.8)
-        (128.00, 144.50),                  # Ch2-Right (6.7 mm clear of Div2 @ 151.2)
+        (18.50, 37.00),                    # Ch1-Left
+        (54.50, 73.00),                    # Ch1-Right (5.2 mm clear of Div1 @ 78.2)
+        (90.50, 109.00),                   # Ch2-Left (10.7 mm clear of Div1 @ 79.8)
+        (126.50, 145.00),                  # Ch2-Right (6.2 mm clear of Div2 @ 151.2)
     ]
-    slot_z0, slot_z1 = 22.50, 81.50        # 59.0 mm full fin height!
+    slot_z0, slot_z1 = 22.50, 84.50        # 62.0 mm full fin height (100% inside active fin Z=10..85!)
 
     # 4x Horizontal X-Axis PTFE Guide Posts (125.5 mm / 4.94" wheelbase! ZERO binding!)
     guide_xs = [26.50, 152.00]
@@ -463,12 +464,20 @@ def build_sliding_restrictor_parts(p):
     m1 = Part.makeBox(x_ch3_max - x_l, t_pl, z_m1_end, FreeCAD.Vector(x_l, y_m1_top, 0.0))
     m1 = _bevel_plate(m1, axis_idx=1, corner_chamfer=1.50, inner_fillet=3.50, edge_bevel=0.40)
 
-    # Cut 4 full-height vertical airflow slots (16.5 x 59.0 mm, R5.0 corners)
+    # Cut 4 full-height vertical airflow slots (18.5 x 62.0 mm, R4.5 corners)
     for (sx0, sx1) in slot_x_ranges:
-        m1 = m1.cut(_rounded_rect_prism_y(sx0, slot_z0, sx1, slot_z1, 5.0, y_m1_top - 1.5, t_pl + 3.0))
+        m1 = m1.cut(_rounded_rect_prism_y(sx0, slot_z0, sx1, slot_z1, 4.5, y_m1_top - 1.5, t_pl + 3.0))
 
-    # Cut Scotch-yoke drive-pin clearance window in M1 Ch3 zone (X=165..199, Z=37.5..53.0 -> wide-open clearance!)
-    m1 = m1.cut(_rounded_rect_prism_y(165.00, 37.50, 199.00, 53.00, 4.5, y_m1_top - 1.5, t_pl + 3.0))
+    # Skeletonize Chamber 3 on M1 (3 triangulated pockets keeping a rigid perimeter frame & pivot truss!):
+    #   1) Front Ch3 Main Pocket (43.5 x 45.5 mm down to Z=10.0 — also serves as Scotch-yoke drive-pin window!)
+    #   2) Rear-Left Ch3 Pocket (12.5 x 23.5 mm) & 3) Rear-Right Ch3 Pocket (18.0 x 23.5 mm)
+    ch3_pockets = [
+        (162.00, 10.00, 205.50, 55.50, 4.5),
+        (159.00, 60.50, 171.50, 84.00, 4.5),
+        (193.00, 60.50, 211.00, 84.00, 4.5),
+    ]
+    for (px0, pz0, px1, pz1, pr) in ch3_pockets:
+        m1 = m1.cut(_rounded_rect_prism_y(px0, pz0, px1, pz1, pr, y_m1_top - 1.5, t_pl + 3.0))
 
     # Cut 4x #9 + bottom 100° csk holes for fixed AN3 PTFE guide posts (125.5 mm X wheelbase!)
     for gx in guide_xs:
@@ -494,18 +503,21 @@ def build_sliding_restrictor_parts(p):
 
     # ------------------------------------------------------------------
     # 2. M2 Sliding_Gate_Plate (1/8" 6061-T6, XZ plane @ Y = -17.265..-14.090)
-    #    Slides +18.00 mm along +X (ZERO -X overhang past Baffle_LeftOuter!)
+    #    Slides +16.50 mm along +X (ZERO -X overhang past Baffle_LeftOuter!)
+    #    Trailing edge notched back to X=152 in middle so skeletonized Ch3 breathes freely!
     # ------------------------------------------------------------------
     m2_z0, m2_z1 = 5.50, 103.50            # 98.0 mm tall (clears front cylinder wall & firewall!)
-    m2_main = Part.makeBox(164.00 - x_l, t_pl, m2_z1 - m2_z0, FreeCAD.Vector(x_l, y_m2_top, m2_z0))
-    # Right-hand centerline Scotch-yoke drive lug (X_loc = 164..186, Z = 34..56 -> engages M6 PTFE roller!)
-    m2_yoke = Part.makeBox(186.00 - 164.00, t_pl, 22.00, FreeCAD.Vector(164.00, y_m2_top, 34.00))
-    m2 = m2_main.fuse(m2_yoke)
+    m2_core = Part.makeBox(152.00 - x_l, t_pl, m2_z1 - m2_z0, FreeCAD.Vector(x_l, y_m2_top, m2_z0))
+    m2_ear_fr = Part.makeBox(164.00 - 152.00, t_pl, 22.50 - m2_z0, FreeCAD.Vector(152.00, y_m2_top, m2_z0))
+    m2_ear_rr = Part.makeBox(164.00 - 152.00, t_pl, m2_z1 - 87.50, FreeCAD.Vector(152.00, y_m2_top, 87.50))
+    # Slim centerline Scotch-yoke drive lug (X_loc = 152..185, Z = 35..55 -> engages M6 PTFE roller!)
+    m2_yoke = Part.makeBox(185.00 - 152.00, t_pl, 20.00, FreeCAD.Vector(152.00, y_m2_top, 35.00))
+    m2 = m2_core.multiFuse([m2_ear_fr, m2_ear_rr, m2_yoke])
     m2 = _bevel_plate(m2, axis_idx=1, corner_chamfer=1.50, inner_fillet=3.50, edge_bevel=0.40)
 
-    # Cut 4 matching full-height vertical airflow slots (100% aligned w/ M1 at dx=0!)
+    # Cut 4 matching full-height vertical airflow slots (18.5 x 62.0 mm, R4.5 corners; 100% aligned at dx=0!)
     for (sx0, sx1) in slot_x_ranges:
-        m2 = m2.cut(_rounded_rect_prism_y(sx0, slot_z0, sx1, slot_z1, 5.0, y_m2_top - 1.5, t_pl + 3.0))
+        m2 = m2.cut(_rounded_rect_prism_y(sx0, slot_z0, sx1, slot_z1, 4.5, y_m2_top - 1.5, t_pl + 3.0))
 
     # Cut 4x HORIZONTAL X-axis PTFE guide slots (125.5 mm wheelbase -> ZERO drawer binding!):
     #   Front Primary Rail (Z=14.50): precision 9.72 mm (+0.10/side on Ø9.525 PTFE bushing!)
@@ -515,7 +527,7 @@ def build_sliding_restrictor_parts(p):
         for gx in guide_xs:
             m2 = m2.cut(_stadium_slot_x_in_xz(gx - max_dx, gx, gz, sw, y_m2_top - 1.5, t_pl + 3.0))
 
-    # Cut vertical Scotch-yoke PTFE roller slot in M2 drive lug (X_loc = 177.20, Z = 43.80..46.30, W = 9.72 mm!)
+    # Cut vertical Scotch-yoke PTFE roller slot in M2 drive lug (X_loc = 173.95, Z = 43.80..46.30, W = 9.72 mm!)
     m2 = m2.cut(_stadium_slot_z_in_xz(x_piv - 0.5 * max_dx, 43.80, 46.30, 9.72, y_m2_top - 1.5, t_pl + 3.0))
 
     parts["_Sliding_Gate_Zero_STL"] = (m2.copy(), (0.90, 0.42, 0.12), ("X", 90))
@@ -934,7 +946,42 @@ def check_all_pairs_stroke_sweep(p_base, cooler_assy):
 
     h_above_div2 = -9.47 - min_y_overall
     print(f"  ULTRA-SLIM Peak Height YMin = {min_y_overall:.2f} mm (ONLY {h_above_div2:.2f} mm / {h_above_div2/25.4:.2f}\" above Div2 rim!)")
-    assert all_ok and min_y_overall >= -26.0, f"Rev S2 audit FAILED!"
+    assert all_ok and min_y_overall >= -26.0, f"Rev S4 audit FAILED!"
+
+    # EXACT 3D Projected Open-Airflow Audit (Ch1+Ch2 & Total 3-Chamber Core) at OPEN (0.0) & CLOSED (16.5 mm)!
+    print("\n=== EXACT TOP-DOWN AIRFLOW AREA AUDIT (ACTIVE FIN CORE: Ch1+Ch2=10808, Ch3=3878, Total=14685 mm^2) ===")
+    ch1_box = Part.makeBox(72.7, 1.0, 75.0, FreeCAD.Vector(5.5, 0.0, 10.0))
+    ch2_box = Part.makeBox(71.4, 1.0, 75.0, FreeCAD.Vector(79.8, 0.0, 10.0))
+    ch3_box = Part.makeBox(51.7, 1.0, 75.0, FreeCAD.Vector(152.8, 0.0, 10.0))
+    ch12_ref = ch1_box.fuse(ch2_box)
+    tot_ref = ch12_ref.fuse(ch3_box)
+    for lbl, dx_val in (("FULL OPEN  ", 0.0), ("FULL CLOSED", p_base["MaxStrokeMm"])):
+        pt = dict(p_base); pt["SlideStrokeMm"] = dx_val
+        rp = build_sliding_restrictor_parts(pt)
+        # Slice M1, M2, M6, M5, Adel into a flat 1 mm thick XZ shadow union at Y=0..1!
+        shads = []
+        for nm in ("Fixed_Base_Plate", "Sliding_Gate_Plate", "Bellcrank_90deg"):
+            s_flat = rp[nm][0].copy()
+            bb = s_flat.BoundBox
+            # Project by extruding faces? Easier: flatten along Y onto Y=0..1 using thin mid-plane slice!
+            ymid = 0.5 * (bb.YMin + bb.YMax)
+            sec = s_flat.common(Part.makeBox(300.0, 0.4, 140.0, FreeCAD.Vector(-20.0, ymid - 0.2, -10.0)))
+            sec.translate(FreeCAD.Vector(0.0, -ymid + 0.5, 0.0))
+            # Scale Y from 0.4 -> 1.0 by fusing 3 overlapping copies
+            for dy_s in (-0.3, 0.0, 0.3):
+                c = sec.copy(); c.translate(FreeCAD.Vector(0.0, dy_s, 0.0))
+                shads.append(c)
+        occ = shads[0].multiFuse(shads[1:])
+        open_12 = ch12_ref.cut(occ).Volume
+        open_3 = ch3_box.cut(occ).Volume
+        open_tot = tot_ref.cut(occ).Volume
+        print(
+            f"  {lbl} (dx={dx_val:4.1f} mm) | Ch1+Ch2={open_12:6.0f} mm^2 ({open_12/ch12_ref.Volume*100:5.1f}% open) | "
+            f"Ch3={open_3:5.0f} mm^2 ({open_3/ch3_box.Volume*100:5.1f}% open) | "
+            f"TOTAL={open_tot:6.0f} mm^2 ({open_tot/tot_ref.Volume*100:5.1f}% open / {(1-open_tot/tot_ref.Volume)*100:5.1f}% restricted)"
+        )
+        if dx_val > 1.0:
+            assert (open_tot / tot_ref.Volume) >= 0.10, "Closed airflow fell below 10% minimum requirement!"
     return all_ok
 
 
@@ -972,7 +1019,7 @@ def build_complete_sliding_system(export_dir=THIS_DIR, slide_stroke_mm=0.0):
     cooler_assy = build_cooler_reference(doc, p)
 
     restr_assy = doc.addObject("App::Part", "Sliding_Plate_Restrictor_Assembly")
-    restr_assy.Label = "Sliding_Plate_Restrictor_RevS3_XSlide_DualSpring"
+    restr_assy.Label = "Sliding_Plate_Restrictor_RevS4_XSlide_DualSpring_SkelCh3"
     rparts = build_sliding_restrictor_parts(p)
     for name, (shape, color, _) in rparts.items():
         if name.startswith("_"):
