@@ -568,8 +568,8 @@ def _draw_riveted_rail_plan(ax, include_ears=False, include_core_curtains=False)
             _crosshair(ax, rx, ry, 2.3, lw=0.38)
 
     if include_ears:
-        ear_xs = [13.54, 135.08]
-        slot_xs = [13.04, 137.08]
+        ear_xs = [49.10, 125.30]
+        slot_xs = [49.10, 125.30]
         ear_w, y_ear_end, y_slot = 16.00, 60.33, 50.33
         for ex, sx in zip(ear_xs, slot_xs):
             ax.add_patch(Rectangle((ex - ear_w / 2.0, D_f), ear_w, y_ear_end - D_f,
@@ -648,13 +648,14 @@ def build_page_5_rails_angle_dwg(pdf):
     ax2.set_aspect("equal")
     ax2.axis("off")
     _draw_riveted_rail_plan(ax2, include_ears=True)
-    _dim_h(ax2, 0.0, 13.04, 68.5, 22.23, 50.33, "13.04", fs=4.8)
-    _dim_h(ax2, 0.0, 137.08, 76.5, 22.23, 50.33, "137.08 [5.397\"] (CH1 & CH2 SLOT CENTERS FROM M2 LEFT EDGE)", fs=5.0)
-    _dim_v(ax2, 0.0, 60.33, -13.0, 0.0, 5.54, "60.33 [2.375\"]", fs=5.2)
-    _dim_v(ax2, 0.0, 50.33, 180.0, 169.1, 143.0, "50.33 [1.981\"]", fs=5.0)
-    _dim_h(ax2, 127.08, 143.08, 68.0, 60.33, 60.33, "2X 16.00 EAR", fs=4.8)
-    _leader(ax2, (141.0, 50.33), (88.0, 49.0), "2X SLOT: 5.16 x 9.00 mm\n(FRONT CH1 & CH2 BAFFLE SCREWS)", fs=4.8, ha="center")
-    _leader(ax2, (13.5, 38.0), (56.0, 35.0), "EAR CENTERS X:\n13.54 (Ch1), 135.08 (Ch2)", fs=4.7)
+    _dim_h(ax2, 0.0, 49.10, 68.5, 22.23, 50.33, "49.10 [1.933\"]", fs=4.8)
+    _dim_h(ax2, 49.10, 125.30, 68.5, 50.33, 50.33, "76.20 [3.000\"] EXACT PITCH", fs=5.0)
+    _dim_h(ax2, 0.0, 125.30, 77.0, 22.23, 50.33, "125.30 [4.933\"] (CH2 SLOT FROM M2 LEFT EDGE)", fs=4.9)
+    _dim_v(ax2, 0.0, 60.33, -13.0, 0.0, 41.10, "60.33 [2.375\"]", fs=5.2)
+    _dim_v(ax2, 0.0, 50.33, 180.0, 169.1, 133.3, "50.33 [1.981\"]", fs=5.0)
+    _dim_h(ax2, 117.30, 133.30, 62.5, 60.33, 60.33, "2X 16.00 EAR", fs=4.6)
+    _leader(ax2, (129.8, 50.33), (156.0, 40.0), "2X SLOT: 5.16 x 9.00 mm\n(FRONT CH1 & CH2\nBAFFLE SCREWS)", fs=4.6, ha="center")
+    _leader(ax2, (49.1, 36.0), (87.2, 37.0), "EAR & SLOT CENTERS:\n49.10 (Ch1), 125.30 (Ch2)\n(3.000\" / 76.20 mm PITCH)", fs=4.65, ha="center")
     txt(ax2, 84.5, -10.5, "0.75x45° RAIL BEVELS (0.40 ON 2.38 EARS), 1.50x45° CORNERS  |  4X #30 100° CSK RIVET HOLES IDENTICAL TO M1 (169.10 OVERALL)",
         color=SLATE, fontsize=4.8, fontweight="bold", ha="center")
     ax2.set_xlim(-25, 198)

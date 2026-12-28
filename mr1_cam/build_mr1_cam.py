@@ -876,9 +876,11 @@ def build_mr1_cam_package():
     # SECONDARY MR-1 PROGRAMS (Vise / Tape+CA / Soft-Jaws — Single-Tool Per File!)
     # --------------------------------------------------------------------------
     # 07: Op2 — M2 Flipped Front-Face UP in vise (1-way climb facing + finish floor, exact rail tangency!)
+    # Compute exact ear X centers from M2's nested slot geometry (measured from M2's left edge: 49.10 & 125.30 mm = 3.000" pitch!)
+    m2_ear_xs_local = [0.5 * (xl + xr) - m2_bb.XMin for (xl, xr, _sy) in m2_slots]
     cmds_07 = [_cmd("( Op2: M2 Flipped Front-Face UP in Vise — 1-Way Climb 1.75 mm Front Ear Relief )")]
-    for ei, ex in enumerate((13.54, 135.08), start=1):
-        cmds_07.append(_cmd(f"( Ear #{ei} 1-way climb front relief to Z=-1.750 w/ 0.25 mm finish floor )"))
+    for ei, ex in enumerate(m2_ear_xs_local, start=1):
+        cmds_07.append(_cmd(f"( Ear #{ei} [X={ex:.2f} mm] 1-way climb front relief to Z=-1.750 w/ 0.25 mm finish floor )"))
         _climb_face_rect(cmds_07, ex - 9.0, 22.23 + 3.175, ex + 9.0, 61.0,
                          tool_dia=6.35, z_start=0.0, z_final=-1.750, stepdown=0.80, finish_floor=0.25,
                          lead_x_off=True, f_xy=600.0, f_fin=450.0, f_z=180.0)

@@ -495,8 +495,11 @@ def build_restrictor_parts(p):
     x_cab_axis = x_rocker + t_tie + 3.0       # +210.20 mm (dead-centered in Ch3 [165..225 mm]!)
     x_spr_axis = x_rocker + t_tie + 9.525     # +216.725 mm (3/8" spacer -> clears all link castle nuts by 1.75+ mm!)
 
-    mount_hole_xs = [tab_w * 0.52, x_d2_back - 3.0 - (tab_w + 4.0) * 0.52]  # [11.44, 135.48]
-    ear_center_xs = [mount_hole_xs[0] + 0.5, mount_hole_xs[1] - 2.0]        # [11.94, 133.48]
+    # Front cylinder-side mounting bolts on Baffle_FrontCylinderWall (caliper-verified ~75 mm -> exact 3.000" / 76.20 mm pitch!):
+    #   Ch1 bolt @ X = 47.50 mm (49.10 mm from M2 left edge), Ch2 bolt @ X = 123.70 mm (125.30 mm from M2 left edge)
+    #   Spacing = 123.70 - 47.50 = 76.20 mm (3.000" exact!); 9.00 mm horizontal slots give +/- 2.0 mm adjustment!
+    mount_hole_xs = [47.50, 123.70]
+    ear_center_xs = [47.50, 123.70]
     mount_y = 18.0  # 18 mm down along front cylinder-side baffle wall
 
     # Exact Rev V12 Counter-Rotating Reversing-Rocker Kinematics (phi = theta_deg in [0..90]):
@@ -1104,9 +1107,13 @@ def build_complete_system(export_dir="/home/nlbutts/projects/Arrow/oil-cooler", 
     # Cut the existing round firewall cable hole in Ch3 ~1" below Div2 rim (X=210.20, Y=+14.1, Z=105)!
     top_deck = top_deck.cut(Part.makeCylinder(6.5, t + 4.0, FreeCAD.Vector(210.20, 14.1, H_s - 2.0), FreeCAD.Vector(0, 0, 1)))
     bot_deck = Part.makeBox(deck_w, deck_d, t, FreeCAD.Vector(deck_x0, 0.0, -t))
-    deck_hole_xs = [tab_w * 0.52, x_d1 - tab_w * 0.52, 0.5 * (x_d2_front + x_d2_back) - (tab_w + 4.0) * 0.52]
-    for hx in deck_hole_xs:
+    # Baffle_FrontCylinderWall (bot_deck): 3x cylinder-side mounting bolts on exact 3.000" (76.20 mm) pitch
+    # (Ch1: 47.50 mm, Ch2: 123.70 mm, Ch3: 199.90 mm — verified against engine-bay caliper photos!)
+    bot_deck_hole_xs = [47.50, 123.70, 199.90]
+    top_deck_hole_xs = [tab_w * 0.52, x_d1 - tab_w * 0.52, 0.5 * (x_d2_front + x_d2_back) - (tab_w + 4.0) * 0.52]
+    for hx in top_deck_hole_xs:
         top_deck = top_deck.cut(Part.makeCylinder(h_dia / 2.0, t + 4.0, FreeCAD.Vector(hx, 18.0, H_s - 2.0), FreeCAD.Vector(0, 0, 1)))
+    for hx in bot_deck_hole_xs:
         bot_deck = bot_deck.cut(Part.makeCylinder(h_dia / 2.0, t + 4.0, FreeCAD.Vector(hx, 18.0, -t - 2.0), FreeCAD.Vector(0, 0, 1)))
     cooler_mod._add_part_feature(doc, cooler_assy, "Baffle_TopDeck", "Baffle_FirewallWall_Ch3Hole", top_deck, (0.58, 0.60, 0.63))
     cooler_mod._add_part_feature(doc, cooler_assy, "Baffle_BottomDeck", "Baffle_FrontCylinderWall", bot_deck, (0.58, 0.60, 0.63))

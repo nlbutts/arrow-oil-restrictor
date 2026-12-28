@@ -446,19 +446,21 @@ def build_tsio360_oil_cooler(export_dir=None):
     top_deck = Part.makeBox(deck_w, deck_d, t, FreeCAD.Vector(deck_x0, 0.0, H_s))
     bot_deck = Part.makeBox(deck_w, deck_d, t, FreeCAD.Vector(deck_x0, 0.0, -t))
 
-    # Matching screw holes through top & bottom decks at the 3 baffle flange tabs
+    # Matching screw holes through top deck & 3.000" (76.20 mm) pitch bolts on bottom (cylinder-side) deck
     deck_hole_xs = [
         tab_w * 0.52,
         x_d1 - tab_w * 0.52,
         0.5 * (x_d2_front + x_d2_back) - (tab_w + 4.0) * 0.52,
     ]
+    bot_deck_hole_xs = [47.50, 123.70, 199.90]
     hy = 0.5 * D_b
     for hx in deck_hole_xs:
         top_deck = top_deck.cut(
             Part.makeCylinder(h_dia / 2.0, t + 4.0, FreeCAD.Vector(hx, hy, H_s - 2.0), FreeCAD.Vector(0, 0, 1))
         )
+    for hx in bot_deck_hole_xs:
         bot_deck = bot_deck.cut(
-            Part.makeCylinder(h_dia / 2.0, t + 4.0, FreeCAD.Vector(hx, hy, -t - 2.0), FreeCAD.Vector(0, 0, 1))
+            Part.makeCylinder(h_dia / 2.0, t + 4.0, FreeCAD.Vector(hx, 18.0, -t - 2.0), FreeCAD.Vector(0, 0, 1))
         )
 
     _add_part_feature(doc, assy, "Baffle_TopDeck", "Baffle_TopDeck", top_deck, (0.58, 0.60, 0.63))
