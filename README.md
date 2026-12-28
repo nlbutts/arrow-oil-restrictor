@@ -10,7 +10,7 @@ Parametric FreeCAD 1.1 CAD, STEP exports, 3D-printable Bambu P1S fit-up STLs, tu
 
 Both designs bolt directly to the exact **`3.000"` (`76.20 mm`) `Baffle_FrontCylinderWall` mounting holes**, rest flush on `OilCooler_Core`'s solid aluminum header (`Y = +48.76 mm`), cover Chambers 1 & 2 while leaving Chamber 3 clear of the orange spark-plug harness, use the **exact same `PTFE_Bowden_Cable_Ref` Ch3 firewall exit** (`X = 210.20, Y = +14.10, Z = 92.50 → 105.0 mm`), and pass exhaustive all-pairs 3D boolean interference audits (`CLASHES = 0`).
 
-| Feature | [`lourve_a/`](lourve_a/) (Rev V12+ Counter-Rotating Louvers) | [`sliding_plate_a/`](sliding_plate_a/) (Rev S2 Anti-Bind `+X` Sliding Gate) |
+| Feature | [`lourve_a/`](lourve_a/) (Rev V12+ Counter-Rotating Louvers) | [`sliding_plate_a/`](sliding_plate_a/) (Rev S3 Anti-Bind `+X` Sliding Gate + Dual Springs) |
 | :--- | :--- | :--- |
 | **Best Use Case** | **Year-round installation** (maximum summer airflow) | **Fewest parts / easiest MR-1 build** (fall/winter/spring seasonal) |
 | **Custom CNC Parts** | 12 custom parts (`6061-T6` + `303 SS` shafts + `H7` reaming) | **ONLY 6 flat 2.5D `6061-T6` plates** (`0` `303 SS`, `0` shafts, `0` Op2 flips!) |
@@ -18,14 +18,14 @@ Both designs bolt directly to the exact **`3.000"` (`76.20 mm`) `Baffle_FrontCyl
 | **Mechanism & Kinematics** | Counter-rotating twin bomb-bay vanes (`0° ↔ ±90°`) via reversing rocker | **`+X`-axis sliding gate (`0 ↔ 18.0 mm`)** on `125.5 mm` PTFE guides + `90°` Scotch-yoke bellcrank tucked under `M1` (**`> 85×` anti-bind margin!**) |
 | **Open / Closed Airflow** | **~90% Ch1+Ch2 open** (year-round) / ~94% Ch1+Ch2 closed | **~50% Ch1+Ch2 (~64% total w/ Ch3) open across ALL 8 fin rows uniformly** / **100% Ch1+Ch2 sealed** (`>= 1.50 mm` overlap) |
 | **Peak Height Above Div 2** | `22.9 mm` (`0.90"`) (`YMin = -32.33 mm`) | **`16.0 mm` (`0.63"`) (`YMin = -25.46 mm` — 30% slimmer!)** |
-| **Fail-Safe Mode** | Dual-redundant aerodynamic self-opening + `302 SS` spring (`7749N198`) | `302 SS` return spring (`7749N198`) snaps gate to `0.0 mm` FULL OPEN |
-| **Estimated Total Cost** | ~\$319 (incl. aviation Bowden cable) | **~\$252** (incl. aviation Bowden cable) |
+| **Fail-Safe Mode** | Dual-redundant aerodynamic self-opening + `302 SS` spring (`7749N198`) | **True N+1 Dual Parallel `302 SS` Return Springs (`2× 7749N198`)** — either spring alone snaps gate to `0.0 mm` FULL OPEN! |
+| **Estimated Total Cost** | ~\$319 (incl. aviation Bowden cable) | **~\$255** (incl. aviation Bowden cable; `7749N198` 5-pack covers both springs + 3 spares!) |
 | **Engineering PDF** | [`lourve_a/Piper_Turbo_Arrow_III_Oil_Cooler_Restrictor_Package.pdf`](lourve_a/Piper_Turbo_Arrow_III_Oil_Cooler_Restrictor_Package.pdf) (9 pages) | [`sliding_plate_a/Piper_Turbo_Arrow_III_Sliding_Plate_Restrictor_Package.pdf`](sliding_plate_a/Piper_Turbo_Arrow_III_Sliding_Plate_Restrictor_Package.pdf) (7 pages) |
 | **Animation** | [`lourve_a/oil_cooler_restrictor_animation.mp4`](lourve_a/oil_cooler_restrictor_animation.mp4) | [`sliding_plate_a/sliding_plate_restrictor_animation.mp4`](sliding_plate_a/sliding_plate_restrictor_animation.mp4) |
 
 ### Visual Previews
 
-| [`lourve_a/`](lourve_a/) — Counter-Rotating Louvers (Rev V12+) | [`sliding_plate_a/`](sliding_plate_a/) — Anti-Bind `+X` Sliding Gate (Rev S2) |
+| [`lourve_a/`](lourve_a/) — Counter-Rotating Louvers (Rev V12+) | [`sliding_plate_a/`](sliding_plate_a/) — Anti-Bind `+X` Dual-Spring Sliding Gate (Rev S3) |
 | :---: | :---: |
 | ![Louver Oil Cooler Restrictor Animation](lourve_a/oil_cooler_restrictor_animation.gif) | ![Sliding-Plate Oil Cooler Restrictor Animation](sliding_plate_a/sliding_plate_restrictor_animation.gif) |
 
@@ -36,7 +36,7 @@ Both designs bolt directly to the exact **`3.000"` (`76.20 mm`) `Baffle_FrontCyl
 | Path | Description |
 | :--- | :--- |
 | [`lourve_a/`](lourve_a/) | **Design A — Counter-Rotating Louver Restrictor (Rev V12+):** CAD, STEP, 12 fit-up STLs, 13-file MR-1 CAM suite, 9-page engineering PDF, and dual-view animation. |
-| [`sliding_plate_a/`](sliding_plate_a/) | **Design B — Anti-Bind `+X` 2-Plate Sliding-Gate Restrictor (Rev S2):** CAD, STEP, 6 fit-up STLs, 10-file MR-1 CAM suite, 7-page engineering PDF, and dual-view animation. |
+| [`sliding_plate_a/`](sliding_plate_a/) | **Design B — Anti-Bind `+X` Dual-Spring 2-Plate Sliding-Gate Restrictor (Rev S3):** CAD, STEP, 6 fit-up STLs, 10-file MR-1 CAM suite, 7-page engineering PDF, and dual-view animation. |
 | `Piper_Turbo_Arrow_III_TSIO360_Oil_Cooler.FCStd` / `.step` | Shared standalone reference model of the Continental `TSIO-360` oil cooler & caliper-measured 3-chamber baffle shroud (`3.000"` / `76.20 mm` front mounting bolt pitch). |
 | `build_tsio360_oil_cooler.py` | Shared parametric FreeCAD generator for the `TSIO-360` oil cooler & baffle shroud. |
 | `context/` | Engine-bay caliper reference photos used to establish exact baffle, divider, spark-plug-wire, and bolt-pitch geometry. |

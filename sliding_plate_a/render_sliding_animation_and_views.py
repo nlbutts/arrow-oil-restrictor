@@ -126,8 +126,8 @@ def render_all():
     FreeCADGui.updateGui()
     view.saveImage(os.path.join(SCRATCH_VIEWS, "fig_iso_mounted.png"), 1400, 1000, "White")
 
-    # B. Ch3 Actuator Close-Up (Direct +Z Cable, Colinear Spring, M5 DropTab, Adel Clamp)
-    _set_cam(view, pos=(365, -95, 25), target=(196, 2, 54), up=(0, -1, 0), height=118)
+    # B. Ch3 Actuator Close-Up (Direct +Z Cable, Dual Parallel 302 SS Springs, M5 DropTab, Adel Clamp)
+    _set_cam(view, pos=(365, -90, 22), target=(196, 8, 52), up=(0, -1, 0), height=126)
     FreeCADGui.updateGui()
     view.saveImage(os.path.join(SCRATCH_VIEWS, "fig_right_detail.png"), 1300, 950, "White")
 
@@ -161,8 +161,8 @@ def render_all():
         "Solid_Rivets_AN426AD4_20x":      (0, +42, 0),
         "Front_Mount_Plate":              (0, +38, -28),
         "Rear_CoreSupport_Plate":         (0, +42, +32),
-        "FailSafe_Return_Spring":         (50, +24, -22),
-        "Spring_AN3_CastleNuts_2x":       (50, +38, -26),
+        "FailSafe_Return_Springs_2x":     (50, +24, -22),
+        "Spring_AN3_CastleNuts_3x":       (50, +42, -26),
         "COTS_Adel_Clamp_MS21919WCJ4":    (48, +24, +24),
         "Adel_Swivel_AN3_Hardware":       (48, +14, +10),
         "PTFE_Bowden_Cable_Ref":          (48, +24, +46),
@@ -229,7 +229,7 @@ def render_all():
         draw = ImageDraw.Draw(canvas)
         # Top navy banner
         draw.rectangle([0, 0, 1440, 52], fill=(20, 34, 52))
-        draw.text((18, 15), "1977 PIPER TURBO ARROW III (TSIO-360) — +X SLIDING RESTRICTOR (REV S2: 90° BELLCRANK)", fill=(255, 255, 255), font=f_title)
+        draw.text((18, 15), "1977 PIPER TURBO ARROW III (TSIO-360) — +X SLIDING RESTRICTOR (REV S3: DUAL SPRINGS)", fill=(255, 255, 255), font=f_title)
         ch12_open = 50.0 * (1.0 - frac)
         tot_open = 28.0 + 0.72 * ch12_open
         state_lbl = "FULL OPEN (FAIL-SAFE)" if frac < 0.03 else ("FULL CLOSED (CH1+CH2 SEALED)" if frac > 0.97 else "MODULATING AIRFLOW")
@@ -241,17 +241,17 @@ def render_all():
         canvas.paste(im_r, (720, 52))
         draw.line([(720, 52), (720, 612)], fill=(203, 213, 225), width=2)
 
-        # Panel captions
-        draw.rectangle([10, 60, 445, 86], fill=(20, 34, 52))
-        draw.text((18, 65), "3/4 MOUNTED ISO — +Z CABLE -> 90° BELLCRANK -> +X SLIDE", fill=(255, 255, 255), font=f_sub)
-        draw.rectangle([730, 60, 1215, 86], fill=(20, 34, 52))
+        # Panel captions (widened so zero text clipping!)
+        draw.rectangle([10, 60, 505, 86], fill=(20, 34, 52))
+        draw.text((18, 65), "3/4 MOUNTED ISO — +Z CABLE -> 90° BELLCRANK & 2X SPRINGS", fill=(255, 255, 255), font=f_sub)
+        draw.rectangle([730, 60, 1235, 86], fill=(20, 34, 52))
         draw.text((738, 65), "TOP-DOWN VIEW — 4 FULL-HEIGHT SLOTS (125.5 mm X-GUIDES)", fill=(255, 255, 255), font=f_sub)
 
         # Bottom live telemetry bar
         draw.rectangle([0, 610, 1440, 640], fill=(30, 41, 59))
         hud = (f"+X STROKE: {dz_cur:5.1f} mm [{dz_cur/25.4:4.2f}\"] / 18.0 mm [0.71\"]   |   "
-               f"CH1+CH2 OPEN: {ch12_open:4.1f}%  (ALL 8 FIN ROWS UNIFORM!)   |   "
-               f"BELLCRANK: {-24.1+48.2*frac:+5.1f}°   |   >85X ANTI-BIND MARGIN")
+               f"CH1+CH2 OPEN: {ch12_open:4.1f}%  (ALL 8 FIN ROWS!)   |   "
+               f"2X 302 SS SPRINGS (N+1)   |   >85X ANTI-BIND")
         draw.text((18, 617), hud, fill=(226, 232, 240), font=f_sub)
         canvas.save(os.path.join(SCRATCH_FRAMES, f"frame_{fi:03d}.png"))
 

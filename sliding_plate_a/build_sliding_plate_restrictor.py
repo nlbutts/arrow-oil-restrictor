@@ -589,19 +589,22 @@ def build_sliding_restrictor_parts(p):
     parts["Rear_CoreSupport_Plate"] = (m4, (0.20, 0.45, 0.72), None)
 
     # ------------------------------------------------------------------
-    # 6. M5 Ch3_Cable_Pull_DropTab (1/4" 6061-T6, YZ plane hanging from M6 cable arm down to Y=+14.10!)
+    # 6. M5 Ch3_Cable_Pull_DropTab (1/4" 6061-T6, YZ plane hanging from M6 cable arm down to Y=+33.10!)
+    #    Carries B5 cable swivel (Y=+14.10) + DUAL parallel 302 SS springs (Y1=+14.10 & Y2=+25.60)!
     # ------------------------------------------------------------------
+    y_spr1 = y_cab                         # +14.10 mm (Upper fail-safe spring — colinear w/ cable height!)
+    y_spr2 = y_cab + 11.50                 # +25.60 mm (Lower redundant fail-safe spring — 2.40 mm coil air gap!)
     m5_z0_r, m5_z1_r = -19.00, +5.50       # 24.5 mm wide in Z_rel
-    m5_y_bot = y_cab + 7.50                # +21.60 mm
+    m5_y_bot = y_spr2 + 7.50               # +33.10 mm (39.26 mm tall, still 15.66 mm above oil cooler fins!)
     m5_loc = Part.makeBox(t_sup, m5_y_bot - y_m6_bot, m5_z1_r - m5_z0_r, FreeCAD.Vector(x_m5_rel_in, y_m6_bot, m5_z0_r))
     m5_loc = _bevel_plate(m5_loc, axis_idx=0, corner_chamfer=1.50, inner_fillet=0.0, edge_bevel=0.60)
     y_a3_riv = y_m6_bot + 8.00
     for rz in z_a3_rel_rivs:
         m5_loc = m5_loc.cut(_make_csk_hole(FreeCAD.Vector(x_m5_rel_out, y_a3_riv, rz), FreeCAD.Vector(-1, 0, 0), t_sup))
-    # 2x #9 holes @ Y=+14.10: Front Spring Pin (Z_rel=-13.0) & Rear Cable Swivel B5 (Z_rel=0.0)!
+    # 3x #9 holes: Rear Cable Swivel B5 (Z_rel=0.0, Y=+14.10) + Dual Spring Pins (Z_rel=-13.0, Y=+14.10 & +25.60)!
     z_m5_spr_r, z_m5_cab_r = -13.00, 0.00
-    for hz in (z_m5_spr_r, z_m5_cab_r):
-        m5_loc = m5_loc.cut(Part.makeCylinder(d_an3 / 2.0, t_sup + 4.0, FreeCAD.Vector(x_m5_rel_in - 2.0, y_cab, hz), FreeCAD.Vector(1, 0, 0)))
+    for (hz, hy) in ((z_m5_cab_r, y_cab), (z_m5_spr_r, y_spr1), (z_m5_spr_r, y_spr2)):
+        m5_loc = m5_loc.cut(Part.makeCylinder(d_an3 / 2.0, t_sup + 4.0, FreeCAD.Vector(x_m5_rel_in - 2.0, hy, hz), FreeCAD.Vector(1, 0, 0)))
 
     parts["_Ch3_DropTab_Zero_STL"] = (m5_loc.copy(), (0.85, 0.30, 0.10), ("Y", 90))
     parts["Ch3_Cable_Pull_DropTab"] = (_xform_m6(m5_loc), (0.85, 0.30, 0.10), ("Y", 90))
@@ -756,57 +759,73 @@ def build_sliding_restrictor_parts(p):
     jacket = Part.makeCylinder(d_cond / 2.0, 58.0, FreeCAD.Vector(x_cab, y_cab, z_adel - 6.4), FreeCAD.Vector(0, 0, 1))
     parts["PTFE_Bowden_Cable_Ref"] = (Part.makeCompound([inner_wire, jacket]), (0.16, 0.16, 0.18), None)
 
-    # B7 302 SS Fail-Safe Return Spring (McMaster 7749N198: outboard @ X~215.5 mm -> wide-open air, ZERO clash w/ M5!)
+    # B7 DUAL PARALLEL 302 SS Fail-Safe Return Springs (2x McMaster 7749N198 @ Y1=+14.10 & Y2=+25.60!)
+    #    100% identical full 33.50 mm lever arm & stroke (L = 1.29" -> 2.06" < 2.56") for TRUE N+1 redundancy!
     R_spr_mov = R_cab + 5.50               # 33.50 mm from pivot -> +8.35 mm outboard of M5 outer face (1/4" Al spacer)!
-    p_spr_fix = FreeCAD.Vector(x_spr_fix, y_cab, z_spr_anchor)
-    p_spr_mov = FreeCAD.Vector(x_piv + R_spr_mov * ca - z_m5_spr_r * sa, y_cab, z_piv + R_spr_mov * sa + z_m5_spr_r * ca)
-    # Build spring w/ exact rotated rear loop normal matching M5's pin axis (ca, 0, sa)!
-    spr_vec = p_spr_mov.sub(p_spr_fix)
-    spr_u = FreeCAD.Vector(spr_vec).normalize()
-    spr_v = spr_u.cross(FreeCAD.Vector(0, 1, 0)).normalize()
-    spr_w = spr_u.cross(spr_v).normalize()
-    hook_l = 9.0
-    spr_pts = [
-        p_spr_fix + spr_u * (hook_l + (k / 154.0) * (spr_vec.Length - 2.0 * hook_l))
-        + spr_v * (3.8 * math.cos((k / 154.0) * 11 * 2.0 * math.pi))
-        + spr_w * (3.8 * math.sin((k / 154.0) * 11 * 2.0 * math.pi))
-        for k in range(155)
-    ]
-    sp_crv = Part.BSplineCurve(); sp_crv.interpolate(spr_pts)
-    sp_w_wire = Part.Wire([sp_crv.toShape()])
-    sp_prof = Part.Wire([Part.Circle(p_spr_fix + spr_u * hook_l + spr_v * 3.8, sp_crv.tangent(sp_crv.FirstParameter)[0], 0.75).toShape()])
-    try:
-        sp_coils = sp_w_wire.makePipeShell([sp_prof], True, True)
-    except Exception:
-        sp_coils = Part.makeCylinder(3.8, spr_vec.Length - 2.0 * hook_l, p_spr_fix + spr_u * hook_l, spr_u)
-    sp_l1 = Part.makeTorus(3.4, 0.75, p_spr_fix, FreeCAD.Vector(0, 1, 0))
-    sp_l2 = Part.makeTorus(3.4, 0.75, p_spr_mov, FreeCAD.Vector(ca, 0.0, sa))
-    parts["FailSafe_Return_Spring"] = (Part.makeCompound([sp_coils, sp_l1, sp_l2]), (0.88, 0.78, 0.25), None)
+    spring_solids = []
+    for y_sp in (y_spr1, y_spr2):
+        p_spr_fix = FreeCAD.Vector(x_spr_fix, y_sp, z_spr_anchor)
+        p_spr_mov = FreeCAD.Vector(x_piv + R_spr_mov * ca - z_m5_spr_r * sa, y_sp, z_piv + R_spr_mov * sa + z_m5_spr_r * ca)
+        spr_vec = p_spr_mov.sub(p_spr_fix)
+        spr_u = FreeCAD.Vector(spr_vec).normalize()
+        spr_v = spr_u.cross(FreeCAD.Vector(0, 1, 0)).normalize()
+        spr_w = spr_u.cross(spr_v).normalize()
+        hook_l = 9.0
+        spr_pts = [
+            p_spr_fix + spr_u * (hook_l + (k / 154.0) * (spr_vec.Length - 2.0 * hook_l))
+            + spr_v * (3.8 * math.cos((k / 154.0) * 11 * 2.0 * math.pi))
+            + spr_w * (3.8 * math.sin((k / 154.0) * 11 * 2.0 * math.pi))
+            for k in range(155)
+        ]
+        sp_crv = Part.BSplineCurve(); sp_crv.interpolate(spr_pts)
+        sp_w_wire = Part.Wire([sp_crv.toShape()])
+        sp_prof = Part.Wire([Part.Circle(p_spr_fix + spr_u * hook_l + spr_v * 3.8, sp_crv.tangent(sp_crv.FirstParameter)[0], 0.75).toShape()])
+        try:
+            sp_coils = sp_w_wire.makePipeShell([sp_prof], True, True)
+        except Exception:
+            sp_coils = Part.makeCylinder(3.8, spr_vec.Length - 2.0 * hook_l, p_spr_fix + spr_u * hook_l, spr_u)
+        sp_l1 = Part.makeTorus(3.4, 0.75, p_spr_fix, FreeCAD.Vector(0, 1, 0))
+        sp_l2 = Part.makeTorus(3.4, 0.75, p_spr_mov, FreeCAD.Vector(ca, 0.0, sa))
+        spring_solids.extend([sp_coils, sp_l1, sp_l2])
+    parts["FailSafe_Return_Springs_2x"] = (Part.makeCompound(spring_solids), (0.88, 0.78, 0.25), None)
 
+    # Shared Front Dual-Spring Vertical Standoff Post on M1 (X=215.50, Z=10.50 -> ZERO extra holes in M1!)
     spr_hw = []
-    spr_sp_len = (y_cab - 1.50) - y_m1_bot
-    spr_sp = Part.makeCylinder(4.76, spr_sp_len, FreeCAD.Vector(x_spr_fix, y_m1_bot, z_spr_anchor), FreeCAD.Vector(0, 1, 0)).cut(
-        Part.makeCylinder(2.50, spr_sp_len + 2.0, FreeCAD.Vector(x_spr_fix, y_m1_bot - 1.0, z_spr_anchor), FreeCAD.Vector(0, 1, 0))
+    spr_sp_top_len = (y_spr1 - 1.50) - y_m1_bot        # 22.725 mm (~7/8" Al spacer)
+    spr_sp_mid_len = (y_spr2 - 1.50) - (y_spr1 + 1.50) # 8.50 mm (~5/16" Al spacer + washers separating the 2 loops!)
+    spr_sp_top = Part.makeCylinder(4.76, spr_sp_top_len, FreeCAD.Vector(x_spr_fix, y_m1_bot, z_spr_anchor), FreeCAD.Vector(0, 1, 0)).cut(
+        Part.makeCylinder(2.50, spr_sp_top_len + 2.0, FreeCAD.Vector(x_spr_fix, y_m1_bot - 1.0, z_spr_anchor), FreeCAD.Vector(0, 1, 0))
+    )
+    spr_sp_mid = Part.makeCylinder(4.76, spr_sp_mid_len, FreeCAD.Vector(x_spr_fix, y_spr1 + 1.50, z_spr_anchor), FreeCAD.Vector(0, 1, 0)).cut(
+        Part.makeCylinder(2.50, spr_sp_mid_len + 2.0, FreeCAD.Vector(x_spr_fix, y_spr1 + 0.50, z_spr_anchor), FreeCAD.Vector(0, 1, 0))
     )
     spr_hd = Part.makeCone(4.70, 2.38, 2.30, FreeCAD.Vector(x_spr_fix, y_m1_top, z_spr_anchor), FreeCAD.Vector(0, 1, 0))
-    spr_sh = Part.makeCylinder(2.38, t_pl + spr_sp_len + 10.5 - 2.0, FreeCAD.Vector(x_spr_fix, y_m1_top + 2.25, z_spr_anchor), FreeCAD.Vector(0, 1, 0))
-    spr_w = Part.makeCylinder(5.8, 0.8, FreeCAD.Vector(x_spr_fix, y_cab + 1.5, z_spr_anchor), FreeCAD.Vector(0, 1, 0)).cut(
-        Part.makeCylinder(2.5, 2.0, FreeCAD.Vector(x_spr_fix, y_cab + 1.0, z_spr_anchor), FreeCAD.Vector(0, 1, 0))
+    spr_sh_len = (y_spr2 + 9.00) - (y_m1_top + 2.25)
+    spr_sh = Part.makeCylinder(2.38, spr_sh_len, FreeCAD.Vector(x_spr_fix, y_m1_top + 2.25, z_spr_anchor), FreeCAD.Vector(0, 1, 0))
+    spr_w = Part.makeCylinder(5.8, 0.8, FreeCAD.Vector(x_spr_fix, y_spr2 + 1.50, z_spr_anchor), FreeCAD.Vector(0, 1, 0)).cut(
+        Part.makeCylinder(2.5, 2.0, FreeCAD.Vector(x_spr_fix, y_spr2 + 1.00, z_spr_anchor), FreeCAD.Vector(0, 1, 0))
     )
-    spr_cn = _make_castle_nut_y(x_spr_fix, y_cab + 2.35, z_spr_anchor, flats=9.52, total_y=6.35, slot_depth=2.4, dir_turret=+1)
+    spr_cn = _make_castle_nut_y(x_spr_fix, y_spr2 + 2.35, z_spr_anchor, flats=9.52, total_y=6.35, slot_depth=2.4, dir_turret=+1)
+    spr_hw.extend([spr_sp_top, spr_sp_mid, spr_hd.fuse(spr_sh), spr_w, spr_cn])
 
-    mp_hd_l = _make_hex_prism_axis(FreeCAD.Vector(x_m5_rel_in - 3.18, y_cab, z_m5_spr_r), 0, flats=9.52, thick=3.18)
-    mp_sh_l = Part.makeCylinder(2.38, (R_spr_mov + 8.5) - x_m5_rel_in, FreeCAD.Vector(x_m5_rel_in, y_cab, z_m5_spr_r), FreeCAD.Vector(1, 0, 0))
-    mp_sp_l = Part.makeCylinder(4.76, (R_spr_mov - 1.50) - x_m5_rel_out, FreeCAD.Vector(x_m5_rel_out + 0.05, y_cab, z_m5_spr_r), FreeCAD.Vector(1, 0, 0)).cut(
-        Part.makeCylinder(2.5, 8.0, FreeCAD.Vector(x_m5_rel_out - 0.5, y_cab, z_m5_spr_r), FreeCAD.Vector(1, 0, 0))
-    )
-    mp_w_l = Part.makeCylinder(5.8, 0.8, FreeCAD.Vector(R_spr_mov + 1.5, y_cab, z_m5_spr_r), FreeCAD.Vector(1, 0, 0)).cut(
-        Part.makeCylinder(2.5, 2.0, FreeCAD.Vector(R_spr_mov + 1.0, y_cab, z_m5_spr_r), FreeCAD.Vector(1, 0, 0))
-    )
-    mp_cn_l = _make_castle_nut_x(R_spr_mov + 2.35, y_cab, z_m5_spr_r, flats=9.52, total_x=6.35, slot_depth=2.4, dir_turret=+1)
-    spr_hw.extend([spr_sp, spr_hd.fuse(spr_sh), spr_w, spr_cn,
-                   _xform_m6(mp_hd_l.fuse(mp_sh_l)), _xform_m6(mp_sp_l), _xform_m6(mp_w_l), _xform_m6(mp_cn_l)])
-    parts["Spring_AN3_CastleNuts_2x"] = (Part.makeCompound(spr_hw), (0.48, 0.50, 0.54), None)
+    # Two Parallel Moving AN3 Spring Pins on M5 (Y1=+14.10 & Y2=+25.60) + Vertical Pair Safety Wire!
+    for y_sp in (y_spr1, y_spr2):
+        mp_hd_l = _make_hex_prism_axis(FreeCAD.Vector(x_m5_rel_in - 3.18, y_sp, z_m5_spr_r), 0, flats=9.52, thick=3.18)
+        mp_sh_l = Part.makeCylinder(2.38, (R_spr_mov + 8.5) - x_m5_rel_in, FreeCAD.Vector(x_m5_rel_in, y_sp, z_m5_spr_r), FreeCAD.Vector(1, 0, 0))
+        mp_sp_l = Part.makeCylinder(4.76, (R_spr_mov - 1.50) - x_m5_rel_out, FreeCAD.Vector(x_m5_rel_out + 0.05, y_sp, z_m5_spr_r), FreeCAD.Vector(1, 0, 0)).cut(
+            Part.makeCylinder(2.5, 8.0, FreeCAD.Vector(x_m5_rel_out - 0.5, y_sp, z_m5_spr_r), FreeCAD.Vector(1, 0, 0))
+        )
+        mp_w_l = Part.makeCylinder(5.8, 0.8, FreeCAD.Vector(R_spr_mov + 1.5, y_sp, z_m5_spr_r), FreeCAD.Vector(1, 0, 0)).cut(
+            Part.makeCylinder(2.5, 2.0, FreeCAD.Vector(R_spr_mov + 1.0, y_sp, z_m5_spr_r), FreeCAD.Vector(1, 0, 0))
+        )
+        mp_cn_l = _make_castle_nut_x(R_spr_mov + 2.35, y_sp, z_m5_spr_r, flats=9.52, total_x=6.35, slot_depth=2.4, dir_turret=+1)
+        spr_hw.extend([_xform_m6(mp_hd_l.fuse(mp_sh_l)), _xform_m6(mp_sp_l), _xform_m6(mp_w_l), _xform_m6(mp_cn_l)])
+
+    # Safety wire pairing the two moving spring castle nuts on M5!
+    p_sw_top = FreeCAD.Vector(x_piv + (R_spr_mov + 7.2) * ca - z_m5_spr_r * sa, y_spr1, z_piv + (R_spr_mov + 7.2) * sa + z_m5_spr_r * ca)
+    p_sw_bot = FreeCAD.Vector(x_piv + (R_spr_mov + 7.2) * ca - z_m5_spr_r * sa, y_spr2, z_piv + (R_spr_mov + 7.2) * sa + z_m5_spr_r * ca)
+    wire_solids.append(_make_safety_wire(p_sw_top, p_sw_bot))
+    parts["Spring_AN3_CastleNuts_3x"] = (Part.makeCompound(spr_hw), (0.48, 0.50, 0.54), None)
 
     parts["Safety_Wire_MS20995C32_Ref"] = (Part.makeCompound([w for w in wire_solids if w is not None]), (0.85, 0.18, 0.18), None)
     return parts
@@ -953,7 +972,7 @@ def build_complete_sliding_system(export_dir=THIS_DIR, slide_stroke_mm=0.0):
     cooler_assy = build_cooler_reference(doc, p)
 
     restr_assy = doc.addObject("App::Part", "Sliding_Plate_Restrictor_Assembly")
-    restr_assy.Label = "Sliding_Plate_Restrictor_RevS2_XSlide"
+    restr_assy.Label = "Sliding_Plate_Restrictor_RevS3_XSlide_DualSpring"
     rparts = build_sliding_restrictor_parts(p)
     for name, (shape, color, _) in rparts.items():
         if name.startswith("_"):

@@ -416,9 +416,9 @@ def build_sliding_mr1_cam():
     m3_slots = [(m3_arcs[0][0], m3_arcs[1][0], 0.5 * (m3_arcs[0][1] + m3_arcs[1][1])),
                 (m3_arcs[2][0], m3_arcs[3][0], 0.5 * (m3_arcs[2][1] + m3_arcs[3][1]))]
     m5_an3 = base_cam._find_cyl_holes_xy(m5_obj.Shape, 2.35, 2.65)
-    assert len(m5_an3) == 2
+    assert len(m5_an3) == 3, f"Expected 3 #9 holes on M5 (1 swivel + 2 dual spring pins), got {len(m5_an3)}"
 
-    c08 = [base_cam._cmd("( 08 Plate B: T2 1/8\" Al EM — 2x M3 Baffle Slots & 2x M5 #9 Helices )")]
+    c08 = [base_cam._cmd("( 08 Plate B: T2 1/8\" Al EM — 2x M3 Baffle Slots & 3x M5 #9 Helices )")]
     for xl, xr, sy in m3_slots:
         base_cam._slot_ramp_rough_finish(c08, xl, xr, sy, slot_w=5.16, tool_dia=3.175,
                                          z_start=0.0, z_final=-6.50, stepdown=0.50, rough_stock=0.12, f_xy=360.0, f_fin=260.0)
