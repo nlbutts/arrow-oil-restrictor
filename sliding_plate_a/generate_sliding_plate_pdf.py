@@ -233,13 +233,13 @@ def build_page_1_exploded(pdf):
     ax.add_patch(Rectangle((3.76, 2.37), 4.08, 0.21, facecolor=AMBER_DARK, edgecolor="none"))
     txt(ax, 3.84, 2.475, "PURCHASED BOM (B1–B7 -> SHEET 4 | 0 RIVETS, 0 ANGLES!)", color="white", fontsize=5.7, fontweight="bold", va="center")
     bom_key = [
-        ("B1", "6x 500°F PTFE Bushings/Roller + PTFE Washers"),
-        ("B2", "6x Rigid Al Spacers + Flush #10 + Castle Nuts"),
-        ("B3", "MS21919WCJ4 Adel Clamp + 15/16\" Standoff"),
-        ("B4", "Piper Wire Swivel (05-15090) + AN320-3 Castle"),
-        ("B5", "1/4\" PTFE Push-Pull Cable (Same Ch3 Exit!)"),
-        ("B6", "2x 302 SS Springs (7749N198, N+1) + Posts"),
-        ("B7", "MS20995C32 (.032\") SS Safety Wire + Cotters"),
+        ("B1", "6x PTFE 2706T13 + Washers 95630A470"),
+        ("B2", "11116N211 Sleeve + #10-32 & 91853A510"),
+        ("B3", "Adel 4711N268 + 92510A648 + Screw"),
+        ("B4", "Piper Swivel (Spruce 05-15090)"),
+        ("B5", "1/4\" PTFE Cable (McFarlane / Spruce)"),
+        ("B6", "2x Springs 7749N198 + Posts/Spacers"),
+        ("B7", "Lock Wire 8860K14 + Cotters 98401A910"),
     ]
     for idx, (code, desc) in enumerate(bom_key):
         c, r = idx // 4, idx % 4
@@ -256,7 +256,7 @@ def build_page_1_exploded(pdf):
     ax.add_patch(Rectangle((tx0, 2.37), tw, 0.21, facecolor=SLATE, edgecolor="none"))
     txt(ax, tx0 + 0.08, 2.475, "REV S5 SINGLE-SHEET SPECS", color="white", fontsize=5.75, fontweight="bold", va="center")
     tol_lines = [
-        ("Raw Stock (ALL 6):",     "ONE 1/8\"x12\"x16\" 6061 (~$28!)"),
+        ("Raw Stock (ALL 6):",     "McMaster 89015K28 (1/8x12x24)"),
         ("Joining Method:",        "5x Recessed Tab-Slot + TIG"),
         ("Total Cooler Open:",     "41.8% Open (58.2% Restricted)"),
         ("Total Cooler Min Flow:", "11.8% Open (>=10% Floor! 88.2%)"),
@@ -364,13 +364,13 @@ def build_page_3_mr1_cnc(pdf):
     card_y, card_h = 0.68, cy - 0.68 - 0.12
     ax.add_patch(Rectangle((0.40, card_y), 4.98, card_h, facecolor=LIGHT_BG, edgecolor=NAVY, linewidth=0.85))
     ax.add_patch(Rectangle((0.40, card_y + card_h - 0.21), 4.98, 0.21, facecolor=NAVY, edgecolor="none"))
-    txt(ax, 0.50, card_y + card_h - 0.105, "SINGLE RAW METAL STOCK ITEM (S1 — ONLY ~$28 TOTAL!)",
+    txt(ax, 0.50, card_y + card_h - 0.105, "SINGLE RAW METAL STOCK ITEM (S1 — MCMASTER 89015K28!)",
         color="white", fontsize=6.35, fontweight="bold", va="center")
     stock_blocks = [
-        ("S1 — 1/8\" x 12\" x 16\" 6061-T6 Sheet (McMaster 89015K18 / OnlineMetals, ~$28):",
-         "Cuts ALL SIX (6) custom parts (M1 Base, M2 +X Gate, M3 Front Mount, M4 Rear Core Support, M5 Ch3 DropTab, & M6 90° Bellcrank) completely flat in ONE single MR-1 setup with ZERO step-facing!"),
+        ("S1 — 1/8\" x 12\" x 24\" 6061-T6 Sheet (McMaster 89015K28, $57.73 — ASTM B209 / AMS4027):",
+         "Cuts ALL SIX (6) custom parts (M1 Base, M2 +X Gate, M3 Front Mount, M4 Rear Core Support, M5 Ch3 DropTab, & M6 90° Bellcrank) flat in ONE single MR-1 setup (uses 12\"x16\", leaves 12\"x8\" spare!)."),
         ("ELIMINATED RAW STOCK & HARDWARE (vs. Rev S4):",
-         "ZERO 1/4\" flat bar (S2 eliminated — saves $19!), ZERO 1/2\" extruded angle (S3 eliminated — saves $6!), ZERO 20x solid rivets (saves $10 & rivet gun work!), ZERO #30 drilling, and ZERO Op2 vise flips!"),
+         "ZERO 1/4\" flat bar (S2 eliminated), ZERO 1/2\" extruded angle (S3 eliminated), ZERO 20x solid rivets, ZERO #30 drilling, and ZERO Op2 vise flips!"),
         ("TIG Filler Rod (4043 1/16\" Aluminum, ~$5):",
          "Short 15–20 mm underside stitch fillet welds on M1-M3 (2x), M1-M4 (2x), and M6-M5 (2x) lock the self-jigging tenons permanently square with minimal heat input!"),
     ]
@@ -402,54 +402,70 @@ def build_page_3_mr1_cnc(pdf):
 def build_page_4_bom(pdf):
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(fig, 4, TOTAL_SHEETS,
-                         "REV S5 VERIFIED BILL OF MATERIALS — SINGLE SHEET (S1) & ZERO-RIVET HARDWARE (B1–B7) + MAC'S FARGO")
+                         "REV S5 LIVE-VERIFIED MCMASTER-CARR BOM (S1 & B1–B7) + MAC'S HARDWARE FARGO, ND")
 
-    txt(ax, 0.40, 7.26, "LOWEST-COST ZERO-RIVET DESIGN (~$236 TOTAL INCL. AVIATION CABLE!)  |  MAC'S FARGO: 4200 MAIN AVE, (701) 282-9900",
-        color=NAVY, fontsize=6.7, fontweight="bold", va="center")
+    txt(ax, 0.40, 7.26, "100% LIVE-VERIFIED MCMASTER-CARR PNs (~$259 FULL PACKS + ~$107 AVIATION CABLE/SWIVEL)  |  MAC'S FARGO: (701) 282-9900",
+        color=NAVY, fontsize=6.45, fontweight="bold", va="center")
 
-    headers = ["BOM", "Component / Verified Rev S5 Spec", "Qty", "Flight-Spec Source (McMaster-Carr / Aircraft Spruce)", "MAC's Hardware Fargo, ND Cross-Ref (Fit-Up / Bench)", "Est."]
-    widths = [0.42, 2.46, 0.32, 3.26, 3.22, 0.52]
+    headers = ["BOM", "Component / Verified Rev S5 Spec", "Order", "Live-Verified McMaster-Carr PN (or Aviation Source)", "MAC's Hardware Fargo, ND Cross-Ref (Fit-Up Only)", "Pack$"]
+    widths = [0.38, 2.26, 0.44, 3.88, 2.70, 0.54]
     aligns = ["center", "left", "center", "left", "left", "right"]
     bom_rows = [
-        ["S1",  "6061-T6 Al Sheet (1/8\"x12\"x16\") -> ALL M1–M6!", "1",  "McMaster 89015K18 / OnlineMetals 0.125\" 6061-T6",     "Not stocked in 6061 sheet — order McMaster/Online",     "$28"],
-        ["B1",  "500°F PTFE Flanged Bushings/Roller + Washers",      "6+5","McMaster PTFE Flanged Sleeve (1/4\" ID x 3/8\" OD: 4x\nguides, 1x M6 pivot, 1x yoke roller) + 0.025\" PTFE wash","MAC's nylon flanged bushings & washers (bench fit-up\nONLY — NEVER fly nylon in engine bay!)", "$21"],
-        ["B2",  "Guide/Pivot/Drive: Al Spacers + Flush #10 + Castle","6",  "McMaster 92510A641 (5x 3/16\" Al) + 92510A643 (1x 5/16\"\nyoke) + MS24694-S / AN3 + AN960C10 + AN310-3 (91853A510)","MAC's Hillman 3/16\" & 5/16\" Al spacers + SS #10-32\nscrews, washers & nuts (fit-up)", "$22"],
-        ["B3",  "High-Temp Adel Clamp + 15/16\" Al Standoff + AN3",   "1",  "Spruce MS21919WCJ4 (1/4\" CRES/fluorosilicone) +\nMcMaster 92510A648 (7/8\"+w) + MS24694-S + AN310-3",    "Hillman #881292 (1/4\" rubber clamp — fit-up ONLY!) +\nHillman 7/8\" Al spacer + SS #10-32", "$11"],
-        ["B4",  "Piper Cable Wire Swivel + AN320-3 Shear Castle",    "1",  "Aircraft Spruce 05-15090 (MC70371-00) + AN320-3",      "Aviation-only — order Aircraft Spruce / McFarlane",     "$12"],
-        ["B5",  "1/4\" PTFE Push-Pull Cable (EXACT Same Ch3 Exit!)", "1",  "McFarlane Vernier-Assist (PTFE) / Spruce A-790",       "Aviation-only — order McFarlane / Aircraft Spruce",     "$95"],
-        ["B6",  "2x 302 SS Fail-Safe Springs (N+1) + Dual Post/Pins","2",  "McMaster 7749N198 ($22.78/5-pk — 2 used, 3 spare!)\n+ 92510A648 (7/8\"), 5/16\" mid, 2x 1/4\" Sp + 3x AN310-3","MAC's Century C-23 springs (2x) + Hillman 7/8\", 5/16\"\n& 1/4\" Al spacers + SS #10-32 (fit-up)", "$31"],
-        ["B7",  "MS20995C32 (.032\") SS Safety Wire + Cotters",      "1",  "Aircraft Spruce 05-02685 (1 lb) + MS24665-132",        "MAC's Hillman 0.032\" SS lock wire / cotter drawer",    "$16"],
+        ["S1",  "6061-T6 Sheet (1/8\"x12\"x24\") -> ALL M1–M6!", "1 ea",
+         "McMaster 89015K28 ($57.73 — ASTM B209 / AMS4027;\ncuts 12\"x16\" single-sheet nest + 12\"x8\" spare!)",
+         "Not stocked in 6061 sheet — order McMaster", "$57.73"],
+        ["B1",  "500°F Virgin PTFE Flanged Bearings (6x)\n+ 500°F PTFE Top Flat Washers (10-pk)", "6 ea\n+1 pk",
+         "McMaster 2706T13 (6x $6.59=$39.54; 1/4\" ID x 3/8\" OD,\n1/2\"x1/16\" flg, trim barrel 1/8\") + 95630A470 (pk 10, $10.17)",
+         "MAC's nylon bushings/washers (fit-up ONLY —\nNEVER fly nylon in engine bay!)", "$49.71"],
+        ["B2",  "1/4\" OD x .028\" Wall 304 SS Sleeve Tube\n+ #10-32 100° Flush, Hex, Wash & Castles", "1 ft +\npks",
+         "McMaster 11116N211 ($5.93; .194\" ID -> cut 5x 7/32\" + 1x 3/8\")\n+ 93085A830 (5/8\" csk, $16.85) + 91720A831 (3/4\" hex, $5.71)\n+ 91877A117 (wash, $12.80) + 91853A510 (2x pk5=$24.46)",
+         "Hillman SS #10-32 screws, washers & nuts\n(fit-up; 6061 tube alt: McMaster 9390N114 $5.57)", "$65.75"],
+        ["B3",  "450°F Fluorosilicone 1/4\" Adel Clamp\n+ 7/8\" Al Standoff + #10-32 x 1-1/2\" Csk", "1 pk\n+1 ea",
+         "McMaster 4711N268 (pk 5, $19.09 — 304 SS / MS21919)\n+ 92510A648 (3/8\"ODx7/8\" Al, $1.74) + 93085A837 ($9.26)",
+         "Hillman #881292 (rubber clamp — fit-up ONLY!)\n+ Hillman 7/8\" Al spacer + SS #10-32", "$30.09"],
+        ["B4",  "Piper Cable Wire Swivel + AN320-3 Nut", "1 ea",
+         "Aircraft Spruce 05-15090 (MC70371-00) + AN320-3\n(Aviation-specific part — not carried by McMaster)",
+         "Aviation-only — order Aircraft Spruce / McFarlane", "$12.00"],
+        ["B5",  "1/4\" PTFE Push-Pull Cable (Same Ch3 Exit)", "1 ea",
+         "McFarlane Vernier-Assist (PTFE) / Spruce A-790\n(Aviation cockpit control — not carried by McMaster)",
+         "Aviation-only — order McFarlane / Aircraft Spruce", "$95.00"],
+        ["B6",  "2x 302 SS Fail-Safe Springs (N+1) +\nDual Post Spacers & #10-32 Bolts", "1 pk +\npks",
+         "McMaster 7749N198 (pk 5, $22.78 — 2 used, 3 spare!)\n+ 92510A648 (7/8\", $1.74) + 92510A643 (5/16\", $1.51)\n+ 92510A642 (2x 1/4\", $3.02) + 93085A856 ($8.49) + 91720A849 ($6.06)",
+         "MAC's Century C-23 springs (2x) + Hillman\n7/8\", 5/16\" & 1/4\" Al spacers + SS #10-32", "$43.60"],
+        ["B7",  "0.032\" 304 SS Safety Lock Wire (MS20995)\n+ 3/64\" x 1/2\" 18-8 SS Cotter Pins", "1 spl\n+1 pk",
+         "McMaster 8860K14 (1/4 lb 91-ft spool, $7.15; 1-lb can:\n8860K63 $17.17) + 98401A910 (3/64\"x1/2\" pk 100, $4.88)",
+         "MAC's Hillman 0.032\" SS lock wire &\n3/64\" SS cotter pin drawer", "$12.03"],
     ]
-    cy = draw_styled_table(ax, 0.40, 7.12, widths, headers, bom_rows, row_h=0.41, header_h=0.22,
-                           font_size=5.35, col_aligns=aligns, badge_col=0)
+    cy = draw_styled_table(ax, 0.40, 7.12, widths, headers, bom_rows, row_h=0.455, header_h=0.22,
+                           font_size=4.95, col_aligns=aligns, badge_col=0)
 
     box_y, box_h = 0.68, cy - 0.68 - 0.10
     ax.add_patch(Rectangle((0.40, box_y), 6.55, box_h, facecolor=LIGHT_BG, edgecolor=NAVY, linewidth=0.85))
     ax.add_patch(Rectangle((0.40, box_y + box_h - 0.20), 6.55, 0.20, facecolor=NAVY, edgecolor="none"))
-    txt(ax, 0.50, box_y + box_h - 0.10, "DESIGN COMPARISON: sliding_plate_a (REV S5 ZERO-RIVET TIG) vs. lourve_a (REV V12+ LOUVERS)",
+    txt(ax, 0.50, box_y + box_h - 0.10, "LIVE MCMASTER FIT NOTES & DESIGN COMPARISON (sliding_plate_a REV S5 vs. lourve_a)",
         color="white", fontsize=5.95, fontweight="bold", va="center")
     cmp_blocks = [
-        ("• Ultimate MR-1 Simplicity & Zero Rivets (Winner: sliding_plate_a Rev S5):",
-         "ALL 6 plates cut flat from ONE 1/8\"x12\"x16\" 6061-T6 sheet in ONE setup (ONLY 3 G-code files, 3 cutters, ZERO rivets, ZERO angle brackets, ZERO Plate B, ZERO Op2 flips, ~$236 total vs ~$319!). Interlocking recessed tenons self-jig dead-square for underside TIG stitch-welds!"),
-        ("• Ultra-Slim Profile, Dual Springs & >=10% Safety Floor (Winner: sliding_plate_a Rev S5):",
-         "Peak height stays ONLY 16.0 mm (0.63\") above Divider 2 (30% slimmer than lourve_a!). Skeletonized Ch3 + 2.5 mm uniform bleed slits guarantee 11.8% total airflow even fully restricted, backed by 2x parallel 302 SS springs!"),
-        ("• Year-Round Max Cooling Area (Winner: lourve_a Rev V12+):",
-         "sliding_plate_a Rev S5 opens 41.8% of total cooler (11.8% min) — ideal as a fall/winter/spring seasonal restrictor (2-bolt removal in 2 min for peak summer), whereas lourve_a opens ~85% year-round!"),
+        ("• Exact PTFE + Rigid Sleeve Stack (100% Real McMaster Parts!):",
+         "McMaster #10 Al spacers start at 5/16\" OD, so B2 uses 11116N211 (1/4\" OD x 0.028\" wall = 0.194\" ID 304 SS seamless tube; cut 5x 7/32\" [5.7 mm] + 1x 3/8\" [9.5 mm]) sliding cleanly inside 2706T13 (1/4\" ID x 3/8\" OD PTFE flanged bearing, barrel razor-trimmed to 1/8\") + 95630A470 (0.031\" PTFE top washer) -> 0.14 mm non-pinching running clearance!"),
+        ("• Single-Sheet MR-1 Build & Zero Rivets (~$259 McMaster Full Packs + ~$107 Cable/Swivel):",
+         "ALL 6 plates cut flat from ONE 89015K28 1/8\"x12\"x24\" 6061-T6 sheet (ONLY 3 .nc files, 3 cutters, ZERO rivets, ZERO angles, ZERO brake!). Full packs include generous spares (3x extra springs, 4x extra Adel clamps, 20x extra screws, 90+ cotters)."),
+        ("• Seasonal vs. Year-Round Choice:",
+         "sliding_plate_a Rev S5 opens 41.8% (11.8% min floor >=10%, 0.63\" slim, 2-bolt summer removal), whereas lourve_a opens ~85% year-round!"),
     ]
-    draw_wrapped_blocks(ax, 0.48, box_y + box_h - 0.26, max_chars=116, blocks=cmp_blocks,
-                        hdr_size=5.6, body_size=5.12, hdr_step=0.106, line_step=0.091, block_gap=0.04, indent=0.08)
+    draw_wrapped_blocks(ax, 0.48, box_y + box_h - 0.25, max_chars=116, blocks=cmp_blocks,
+                        hdr_size=5.45, body_size=4.92, hdr_step=0.100, line_step=0.086, block_gap=0.035, indent=0.08)
 
     ax.add_patch(Rectangle((7.08, box_y), 3.52, box_h, facecolor="#FFFBEB", edgecolor=GOLD, linewidth=0.9))
     ax.add_patch(Rectangle((7.08, box_y + box_h - 0.20), 3.52, 0.20, facecolor=GOLD, edgecolor="none"))
     txt(ax, 7.18, box_y + box_h - 0.10, "AIRWORTHINESS & TIG WELD NOTES",
         color="white", fontsize=6.15, fontweight="bold", va="center")
     safe_blocks = [
-        ("500°F Virgin PTFE Only (NO Nylon/Delrin):",
-         "Use true virgin PTFE (500°F continuous) on all 6 slide/pivot/roller bushings — never hardware-store nylon in the engine bay!"),
-        ("Dual Fail-Safe Open Springs (B6 — N+1):",
-         "2x parallel McMaster 7749N198 (302 SS) springs snap M6 & M2 straight to 0.0 mm FULL OPEN even if ONE spring AND the cable break!"),
+        ("500°F Virgin PTFE Only (2706T13 + 95630A470):",
+         "True virgin PTFE (500°F continuous) on all 6 slide/pivot/roller bushings — never fly nylon in the engine bay!"),
+        ("3/64\" Cotters Match 91853A510 Slots:",
+         "McMaster 91853A510 #10-32 slotted nuts take 3/64\" cotters (98401A910) or 0.032\" safety wire (8860K14)."),
         ("TIG Stitch-Weld & Certified Flight:",
-         "Use 4043 filler on underside corners only (zero warp on M1 slide face!), Alodine 1200S, & obtain FAA Form 337 / DER approval via A&P/IA."),
+         "4043 underside stitch fillets only, Alodine 1200S, & FAA Form 337 / DER approval through your A&P/IA."),
     ]
     draw_wrapped_blocks(ax, 7.16, box_y + box_h - 0.26, max_chars=59, blocks=safe_blocks,
                         hdr_size=5.6, body_size=5.12, hdr_step=0.106, line_step=0.091, block_gap=0.04, hdr_color="#744210", indent=0.05)
@@ -520,13 +536,13 @@ def build_page_5_plates_dwg(pdf):
     scr_p = [(-4.70, 0.0), (4.70, 0.0), (2.38, 2.30), (2.38, 15.6), (-2.38, 15.6), (-2.38, 2.30)]
     axg.add_patch(Polygon(scr_p, closed=True, facecolor="#475569", edgecolor=OBJ_COL, lw=0.9))
     axg.plot([0, 0], [-2.5, 17.5], color=CL_COL, lw=0.45, ls=(0, (5, 2, 1.5, 2)))
-    _leader(axg, (4.76, 12.0), (9.5, 14.2), "AN310-3 CASTLE\n(SAFETY WIRED B7)", fs=4.2)
-    _leader(axg, (5.6, 8.3), (9.5, 9.6), "AN960C10 SS WASH\nTORQUED ON SPACER!", fs=4.1)
-    _leader(axg, (6.0, 7.5), (9.5, 5.2), "0.025\" PTFE WASH +\n500°F PTFE BUSHING", fs=4.1)
-    _leader(axg, (-3.18, 5.5), (-14.5, 12.5), "RIGID 3/16\" AL SPACER\n(0.15 mm RUN CLEAR!)", fs=4.1, ha="center")
+    _leader(axg, (4.76, 12.0), (9.5, 14.2), "91853A510 CASTLE\n(SAFETY WIRED B7)", fs=4.1)
+    _leader(axg, (5.6, 8.3), (9.5, 9.6), "91877A117 SS WASH\nTORQUED ON SLEEVE!", fs=4.05)
+    _leader(axg, (6.0, 7.5), (9.5, 5.2), "95630A470 PTFE WASH\n+ 2706T13 FLG BUSH", fs=4.05)
+    _leader(axg, (-3.18, 5.5), (-14.5, 12.5), "11116N211 SS SLEEVE\n(7/32\" -> 0.14 CLEAR!)", fs=4.05, ha="center")
     _leader(axg, (-10.0, 5.5), (-14.5, 8.8), "M2 GATE (1/8\")", fs=4.1, ha="center")
     _leader(axg, (-10.0, 1.6), (-14.5, 1.6), "M1 BASE (1/8\")", fs=4.1, ha="center")
-    _leader(axg, (0.0, 0.3), (9.5, -1.2), "MS24694-S FLUSH #10", fs=4.1)
+    _leader(axg, (0.0, 0.3), (9.5, -1.2), "93085A830 FLUSH #10", fs=4.05)
     axg.set_xlim(-22, 23); axg.set_ylim(-3.8, 18.2)
 
     # Bottom Full-Width: M2 +X Sliding_Gate_Plate (X_loc = 0..186.6, Z = 5.5..103.5 -> 0..98.0!)

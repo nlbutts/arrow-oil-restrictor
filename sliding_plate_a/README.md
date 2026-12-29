@@ -25,6 +25,30 @@ Single-sheet, zero-rivet, zero-angle-bracket, Langmuir MR-1 CNC machinable **ant
 
 ---
 
+## Live-Verified McMaster-Carr Bill of Materials (Rev S5)
+
+| BOM | Component | Order Qty | Verified McMaster-Carr / Aviation PN | Pack Price |
+| :--- | :--- | :---: | :--- | :---: |
+| **S1** | `6061-T6` Sheet `1/8" × 12" × 24"` *(ASTM B209 / AMS4027; cuts all 6 parts + `12"×8"` spare)* | 1 | McMaster **`89015K28`** | \$57.73 |
+| **B1a** | `500°F` Virgin PTFE Flanged Sleeve Bearing (`1/4"` ID × `3/8"` OD, `1/2"×1/16"` flg; trim barrel to `1/8"`) | 6 | McMaster **`2706T13`** (`\$6.59` ea) *(straight alt: `2639T5`)* | \$39.54 |
+| **B1b** | `500°F` Virgin PTFE Flat Washers (`0.281"` ID × `0.500"` OD × `~0.031"` thk) | 1 pk (10) | McMaster **`95630A470`** | \$10.17 |
+| **B2a** | Rigid `1/4"` OD × `0.028"` Wall (`0.194"` ID) `304/304L` SS Seamless Tubing *(cut `5×` `7/32"` + `1×` `3/8"`)* | 1 ft | McMaster **`11116N211`** *(6061-T6 alt: **`9390N114`** \$5.57)* | \$5.93 |
+| **B2b** | Mil-Spec `18-8 SS` `100°` Flat-Head Screws `#10-32 × 5/8"` (`MS24693-C273`, 5 used) | 1 pk (25) | McMaster **`93085A830`** | \$16.85 |
+| **B2c** | `316 SS` Hex Head Screws `#10-32 × 3/4"` (Scotch-yoke drive pin, 1 used) | 1 pk (10) | McMaster **`91720A831`** | \$5.71 |
+| **B2d** | `321 SS` AN960-Size Flat Washers (`#10`, `0.438"` OD × `0.032"` thk) | 1 pk (50) | McMaster **`91877A117`** *(AN960-C10L pk 250: `98017A635`)* | \$12.80 |
+| **B2e** | `18-8 SS` `#10-32` Slotted/Castle Locknuts (9 used) | 2 pks (10) | McMaster **`91853A510`** (`\$12.23`/pk 5) | \$24.46 |
+| **B3a** | `450°F` Blue Fluorosilicone `1/4"` Loop Clamp (`304 SS`, `MS21919`, `#10` hole) | 1 pk (5) | McMaster **`4711N268`** *(silicone alt: **`3177T7`** \$6.78)* | \$19.09 |
+| **B3b** | `#10` Aluminum Standoff Spacer (`3/8"` OD × `7/8"` lg) + `#10-32 × 1-1/2"` `100°` Flush Screw | 1 + 1 pk | McMaster **`92510A648`** (\$1.74) + **`93085A837`** (\$9.26) | \$11.00 |
+| **B4** | Piper Cable Wire Swivel + `AN320-3` Shear Castle *(aviation-specific)* | 1 | Aircraft Spruce **`05-15090`** (`MC70371-00`) | ~\$12.00 |
+| **B5** | `1/4"` PTFE Push-Pull Vernier-Assist Cable *(aviation-specific)* | 1 | McFarlane / Aircraft Spruce **`A-790`** | ~\$95.00 |
+| **B6a** | `302 SS` Fail-Safe Extension Springs (`0.300"` OD, `1.25"→2.56"`, 2 used + 3 spares) | 1 pk (5) | McMaster **`7749N198`** | \$22.78 |
+| **B6b** | Dual-Spring Post Spacers (`7/8"`, `5/16"`, `2×` `1/4"` in `3/8"` OD) + `#10-32 × 2"` Csk + `1-1/4"` Hex | 4 + 2 pks | McMaster **`92510A648`** + **`92510A643`** + **`92510A642`** (2×) + **`93085A856`** + **`91720A849`** | \$20.82 |
+| **B7** | `0.032"` `304 SS` Safety Lock Wire (`MS20995`) + `3/64" × 1/2"` `18-8 SS` Cotter Pins | 1 + 1 pk | McMaster **`8860K14`** (\$7.15) + **`98401A910`** (\$4.88) | \$12.03 |
+
+*(McMaster-Carr full-pack subtotal = **~\$258.91** with generous spares; Aircraft Spruce/McFarlane cable & swivel = **~\$107.00**.)*
+
+---
+
 ## Directory Contents
 
 | File / Folder | Description |
