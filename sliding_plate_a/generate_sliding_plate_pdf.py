@@ -84,7 +84,7 @@ def draw_page_frame(fig, sheet_num, total_sheets, sheet_title):
 
 
 def draw_styled_table(ax, x, y_top, col_widths, headers, rows, row_h=0.24, header_h=0.23,
-                      font_size=5.6, col_aligns=None, badge_col=None):
+                      font_size=5.6, col_aligns=None, badge_col=None, bold_cols=()):
     total_w = sum(col_widths)
     if col_aligns is None:
         col_aligns = ["left"] * len(headers)
@@ -104,11 +104,11 @@ def draw_styled_table(ax, x, y_top, col_widths, headers, rows, row_h=0.24, heade
             sval = str(val)
             tx = cx + 0.05 if al == "left" else (cx + w / 2.0 if al == "center" else cx + w - 0.05)
             if badge_col is not None and c_idx == badge_col:
-                bfc = NAVY if (sval.startswith("M") or sval.startswith("S")) else (RED if sval == "B8" else AMBER_DARK)
+                bfc = NAVY if (sval.startswith("M") or sval.startswith("S")) else (RED if sval in ("B18", "B19") else AMBER_DARK)
                 txt(ax, tx, cy - row_h / 2.0, sval, color="white", fontsize=font_size - 0.15, fontweight="bold",
-                    va="center", ha="center", bbox=dict(boxstyle="round,pad=0.17", facecolor=bfc, edgecolor="none"))
+                    va="center", ha="center", bbox=dict(boxstyle="round,pad=0.15", facecolor=bfc, edgecolor="none"))
             else:
-                fw = "bold" if (al == "center" and len(sval) <= 5) else "normal"
+                fw = "bold" if ((al == "center" and len(sval) <= 5) or (c_idx in bold_cols)) else "normal"
                 txt(ax, tx, cy - row_h / 2.0, sval, color=TEXT, fontsize=font_size, fontweight=fw,
                     va="center", ha=al, linespacing=1.13)
             cx += w
@@ -171,105 +171,122 @@ def _draw_rrect(ax, x0, y0, w, h, r, fc="white", ec=OBJ_COL, lw=0.95):
 
 
 # ==============================================================================
-# SHEET 1: EXPLODED VIEW (M1-M7 & B1-B8)
+# SHEET 1: 1-TO-1 EXPLODED VIEW (INDIVIDUAL CALLOUTS M1-M6 & B1-B19!)
 # ==============================================================================
 def build_page_1_exploded(pdf):
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(fig, 1, TOTAL_SHEETS,
-                         "REV S5 EXPLODED ASSEMBLY — ZERO-RIVET 1/8\" 6061 TAB-AND-SLOT + TIG, SKEL CH3 & 2X SPRINGS: M1–M6 & B1–B7")
+                         "REV S5 1-TO-1 EXPLODED ASSEMBLY — EVERY PART SEPARATELY CALLED OUT (M1–M6 & B1–B19 -> SHEET 4 BOM)")
 
     img = Image.open(os.path.join(VIEWS_DIR, "fig_exploded.png"))
     w_im, h_im = img.size
-    ax_img = fig.add_axes([0.04, 0.305, 0.92, 0.555])
+    ax_img = fig.add_axes([0.036, 0.288, 0.928, 0.580])
     ax_img.imshow(img)
-    ax_img.set_xlim(w_im * 0.14, w_im * 0.96)
-    ax_img.set_ylim(h_im * 0.99, h_im * 0.00)
+    ax_img.set_xlim(w_im * 0.11, w_im * 0.94)
+    ax_img.set_ylim(h_im * 1.00, h_im * 0.00)
     ax_img.axis("off")
 
     def gp(gx, gy_bot):
         return (w_im * gx / 100.0, h_im * (100.0 - gy_bot) / 100.0)
 
+    # Exact 1-to-1 balloon callouts (25 individual parts — zero bundled hardware groups!)
     balloons = [
-        ("M1", gp(34, 59), gp(22, 65)),   # Fixed_Base_Plate (4x Mortises + Skel Ch3)
-        ("M2", gp(42, 74), gp(23, 78)),   # Sliding_Gate_Plate (+X!)
-        ("M3", gp(28, 41), gp(18, 28)),   # Front_Mount_Plate (3.00" + 2x Tenons!)
-        ("M4", gp(57, 46), gp(52, 23)),   # Rear_CoreSupport_Plate (+ 2x Tenons!)
-        ("M5", gp(65, 24), gp(72, 16)),   # Ch3_Cable_Pull_DropTab (+ 1x Tenon!)
-        ("M6", gp(64, 34), gp(75, 46)),   # Bellcrank_90deg (+ 1x Mortise, under M1!)
-        ("B1", gp(32, 79), gp(22, 89)),   # 6x 500°F PTFE Bushings & Roller
-        ("B2", gp(45, 95), gp(35, 95)),   # 6x Rigid Al Spacers + Flush #10 + Castle
-        ("B3", gp(77, 29), gp(82, 42)),   # MS21919WCJ4 Adel Clamp + Standoff
-        ("B4", gp(70, 25), gp(79, 20)),   # Piper Cable Wire Swivel (05-15090)
-        ("B5", gp(85, 34), gp(91, 44)),   # 1/4" PTFE Push-Pull Cable (Same Ch3 Exit!)
-        ("B6", gp(61, 13), gp(51, 9)),    # 2x 302 SS Return Springs (7749N198, N+1)
-        ("B7", gp(55, 88), gp(65, 92)),   # MS20995C32 (.032") SS Safety Wire
+        # Left column (top-to-bottom along Front-Left guide stack & M1/M2/M3)
+        ("B7",  gp(31.2, 85.1), gp(20.5, 91.5)),   # #10-32 SS Castle Locknut (91853A510)
+        ("B6",  gp(31.1, 79.8), gp(18.5, 84.5)),   # #10 AN960 SS Flat Washer (91877A117)
+        ("B2",  gp(31.1, 75.9), gp(18.5, 77.5)),   # 500°F PTFE Top Flat Washer (95630A470)
+        ("M2",  gp(29.0, 72.0), gp(15.5, 70.5)),   # Sliding_Gate_Plate (+X)
+        ("B1",  gp(31.0, 66.4), gp(18.5, 64.0)),   # 500°F PTFE Flanged Bearing (2706T13)
+        ("B3",  gp(31.2, 63.3), gp(15.5, 57.5)),   # 304 SS Rigid Inner Sleeve (11116N211)
+        ("M1",  gp(28.5, 58.0), gp(15.5, 50.5)),   # Fixed_Base_Plate
+        ("B4",  gp(31.8, 53.8), gp(18.5, 44.0)),   # #10-32 x 5/8" 100° Flush Screw (93085A830)
+        ("M3",  gp(28.5, 38.0), gp(16.5, 31.0)),   # Front_Mount_Plate (3.000" + 2x Tenons)
+        # Top-center & Upper-right
+        ("B18", gp(50.5, 89.6), gp(61.5, 93.0)),   # 0.032" SS Safety Lock Wire (8860K14)
+        ("M4",  gp(64.5, 65.5), gp(75.5, 72.5)),   # Rear_CoreSupport_Plate (+ 2x Tenons)
+        # Right column (top-to-bottom along Adel / Cable / Cotter / Swivel)
+        ("B10", gp(72.3, 48.5), gp(81.5, 54.0)),   # #10-32 x 1-1/2" 100° Flush Screw (93085A837)
+        ("B9",  gp(72.5, 38.2), gp(83.5, 44.5)),   # #10 x 7/8" Al Standoff Spacer (92510A648)
+        ("B12", gp(82.5, 34.4), gp(89.5, 38.5)),   # 1/4" PTFE Push-Pull Cable (McFarlane/Spruce)
+        ("B8",  gp(74.2, 28.0), gp(85.0, 26.5)),   # 450°F Blue Fluorosilicone Adel Clamp (4711N268)
+        ("B19", gp(73.6, 20.5), gp(83.5, 19.0)),   # 3/64" x 1/2" SS Cotter Pin (98401A910)
+        ("B11", gp(71.2, 14.2), gp(81.0, 12.0)),   # Piper Wire Swivel + AN320-3 (Spruce 05-15090)
+        # Center-bottom & Ch3 Bellcrank / Dual-Spring Stack (zero crossings!)
+        ("B16", gp(49.0, 36.8), gp(41.0, 35.0)),   # #10-32 x 2" 100° Flush Screw (93085A856)
+        ("B14", gp(48.8, 18.6), gp(41.0, 20.5)),   # #10 x 5/16" Al Mid Spacer (92510A643)
+        ("M6",  gp(61.5, 32.8), gp(66.5, 37.5)),   # Bellcrank_90deg (+ 1x Mortise)
+        ("B5",  gp(56.6, 28.2), gp(64.5, 25.5)),   # #10-32 x 3/4" SS Hex Bolt (91720A831)
+        ("B13", gp(53.7, 15.4), gp(51.8, 5.2)),    # 2x 302 SS Return Springs (7749N198)
+        ("B17", gp(60.2, 11.4), gp(57.2, 4.2)),    # 2x #10-32 x 1-1/4" SS Hex Bolts (91720A849)
+        ("M5",  gp(64.0, 12.8), gp(62.2, 3.8)),    # Ch3_Cable_Pull_DropTab (+ 1x Tenon)
+        ("B15", gp(66.2, 8.2),  gp(66.8, 2.8)),    # 2x #10 x 1/4" Al Spacers (92510A642)
     ]
     for code, (tx, ty), (bx, by) in balloons:
-        fc, ec = (NAVY, "#60A5FA") if code.startswith("M") else ((RED, "#FCA5A5") if code == "B7" else (AMBER_DARK, AMBER_EDGE))
-        ax_img.annotate(code, xy=(tx, ty), xytext=(bx, by), ha="center", va="center", fontsize=6.7, fontweight="bold",
-                        color="white", bbox=dict(boxstyle="circle,pad=0.19", facecolor=fc, edgecolor=ec, lw=1.0),
-                        arrowprops=dict(arrowstyle="-|>,head_length=0.45,head_width=0.22", color=SLATE, lw=0.80, shrinkA=7, shrinkB=2))
+        fc, ec = (NAVY, "#60A5FA") if code.startswith("M") else ((RED, "#FCA5A5") if code in ("B18", "B19") else (AMBER_DARK, AMBER_EDGE))
+        ax_img.annotate(code, xy=(tx, ty), xytext=(bx, by), ha="center", va="center", fontsize=6.0, fontweight="bold",
+                        color="white", bbox=dict(boxstyle="circle,pad=0.17", facecolor=fc, edgecolor=ec, lw=0.95),
+                        arrowprops=dict(arrowstyle="-|>,head_length=0.40,head_width=0.20", color=SLATE, lw=0.72, shrinkA=6.5, shrinkB=1.5))
 
-    # Box 1: M1-M6 Machined Parts (ALL 1/8" 6061-T6 FROM ONE SHEET S1!)
-    ax.add_patch(Rectangle((0.38, 0.66), 3.30, 1.92, facecolor=LIGHT_BG, edgecolor=NAVY, linewidth=0.85))
-    ax.add_patch(Rectangle((0.38, 2.37), 3.30, 0.21, facecolor=NAVY, edgecolor="none"))
-    txt(ax, 0.45, 2.475, "MACHINED PARTS (6 FLAT 1/8\" 6061 — ONE SHEET S1!)", color="white", fontsize=5.6, fontweight="bold", va="center")
+    # Bottom 1-to-1 Quick Reference Key (ALL 6 Machined M1-M6 + S1 + ALL 19 Purchased B1-B19!)
+    # Left Box: M1-M6 + S1 Raw Sheet
+    ax.add_patch(Rectangle((0.38, 0.64), 2.54, 1.74, facecolor=LIGHT_BG, edgecolor=NAVY, linewidth=0.85))
+    ax.add_patch(Rectangle((0.38, 2.18), 2.54, 0.20, facecolor=NAVY, edgecolor="none"))
+    txt(ax, 0.44, 2.28, "MACHINED PARTS (M1–M6) & SHEET S1", color="white", fontsize=5.35, fontweight="bold", va="center")
     mach_key = [
-        ("M1", "Fixed_Base_Plate (4 Slots + Skel Ch3 + 4 Mortises)"),
-        ("M2", "Sliding_Gate_Plate (+16 mm X-Slide, Notched Ch3)"),
-        ("M3", "Front_Mount_Plate (3.000\" Pitch + 2x Tenons!)"),
-        ("M4", "Rear_CoreSupport_Plate (Core Header + 2x Tenons!)"),
-        ("M5", "Ch3_Cable_Pull_DropTab (Swivel/2xSpr + 1x Tenon)"),
-        ("M6", "Bellcrank_90deg (Scotch-Yoke + 1x Mortise, Under)"),
+        ("M1", "Fixed Base Plate (4 Slots + Skel Ch3)"),
+        ("M2", "Sliding Gate Plate (+16 mm X-Slide)"),
+        ("M3", "Front Mount Plate (3.000\" + 2 Tenons)"),
+        ("M4", "Rear Core Support (+ 2 Tenons)"),
+        ("M5", "Ch3 Cable/Spring DropTab (+ 1 Tenon)"),
+        ("M6", "90° Bellcrank (Under M1 + 1 Mortise)"),
+        ("S1", "1/8\"x12\"x24\" 6061 -> McM 89015K28"),
     ]
     for i, (code, desc) in enumerate(mach_key):
-        ly = 2.21 - i * 0.265
-        txt(ax, 0.56, ly, code, color="white", fontsize=5.0, fontweight="bold", ha="center", va="center",
-            bbox=dict(boxstyle="round,pad=0.13", facecolor=NAVY, edgecolor="none"))
-        txt(ax, 0.77, ly, desc, color=TEXT, fontsize=5.0, va="center")
+        ly = 2.055 - i * 0.215
+        bfc = SLATE if code == "S1" else NAVY
+        txt(ax, 0.54, ly, code, color="white", fontsize=4.65, fontweight="bold", ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.11", facecolor=bfc, edgecolor="none"))
+        txt(ax, 0.72, ly, desc, color=TEXT, fontsize=4.70, va="center")
 
-    # Box 2: B1-B7 Purchased BOM (ZERO RIVETS, ZERO ANGLE STOCK!)
-    ax.add_patch(Rectangle((3.76, 0.66), 4.08, 1.92, facecolor=LIGHT_BG, edgecolor=AMBER_DARK, linewidth=0.85))
-    ax.add_patch(Rectangle((3.76, 2.37), 4.08, 0.21, facecolor=AMBER_DARK, edgecolor="none"))
-    txt(ax, 3.84, 2.475, "PURCHASED BOM (B1–B7 -> SHEET 4 | 0 RIVETS, 0 ANGLES!)", color="white", fontsize=5.7, fontweight="bold", va="center")
-    bom_key = [
-        ("B1", "6x PTFE 2706T13 + Washers 95630A470"),
-        ("B2", "11116N211 Sleeve + #10-32 & 91853A510"),
-        ("B3", "Adel 4711N268 + 92510A648 + Screw"),
-        ("B4", "Piper Swivel (Spruce 05-15090)"),
-        ("B5", "1/4\" PTFE Cable (McFarlane / Spruce)"),
-        ("B6", "2x Springs 7749N198 + Posts/Spacers"),
-        ("B7", "Lock Wire 8860K14 + Cotters 98401A910"),
+    # Right Wide Box: ALL 19 Purchased Parts B1-B19 (3 clean columns w/ McMaster/Aviation PN -> full MAC's cross-ref on Sheet 4!)
+    ax.add_patch(Rectangle((2.98, 0.64), 7.64, 1.74, facecolor=LIGHT_BG, edgecolor=AMBER_DARK, linewidth=0.85))
+    ax.add_patch(Rectangle((2.98, 2.18), 7.64, 0.20, facecolor=AMBER_DARK, edgecolor="none"))
+    txt(ax, 3.05, 2.28, "INDIVIDUAL PURCHASED PARTS (B1–B19)  —  MCMASTER-CARR / AVIATION PN  |  FULL SPECS & MAC'S FARGO CROSS-REF ON SHEET 4",
+        color="white", fontsize=5.25, fontweight="bold", va="center")
+    bom_quick = [
+        ("B1",  "6x PTFE Flg Bearing -> 2706T13"),
+        ("B2",  "5x PTFE Top Washer -> 95630A470"),
+        ("B3",  "6x SS Inner Sleeve -> 11116N211"),
+        ("B4",  "5x #10x5/8\" 100° Csk -> 93085A830"),
+        ("B5",  "1x #10x3/4\" Hex Bolt -> 91720A831"),
+        ("B6",  "10x #10 AN960 Wash -> 91877A117"),
+        ("B7",  "10x #10-32 Castle -> 91853A510"),
+        ("B8",  "1x 450°F Adel Clamp -> 4711N268"),
+        ("B9",  "2x #10x7/8\" Al Spcr -> 92510A648"),
+        ("B10", "1x #10x1-1/2\" Csk -> 93085A837"),
+        ("B11", "1x Piper Swivel -> Spruce 05-15090"),
+        ("B12", "1x 1/4\" Cable -> McFarlane A-790"),
+        ("B13", "2x 302 SS Springs -> 7749N198"),
+        ("B14", "1x #10x5/16\" Al Spcr -> 92510A643"),
+        ("B15", "2x #10x1/4\" Al Spcr -> 92510A642"),
+        ("B16", "1x #10x2\" 100° Csk -> 93085A856"),
+        ("B17", "2x #10x1-1/4\" Hex -> 91720A849"),
+        ("B18", "0.032\" SS Lock Wire -> 8860K14"),
+        ("B19", "3/64\"x1/2\" Cotters -> 98401A910"),
     ]
-    for idx, (code, desc) in enumerate(bom_key):
-        c, r = idx // 4, idx % 4
-        lx = 3.83 + c * 2.03
-        ly = 2.18 - r * 0.39
-        fc = RED if code == "B7" else AMBER_DARK
-        txt(ax, lx + 0.14, ly, code, color="white", fontsize=5.05, fontweight="bold", ha="center", va="center",
-            bbox=dict(boxstyle="round,pad=0.13", facecolor=fc, edgecolor="none"))
-        txt(ax, lx + 0.32, ly, desc, color=TEXT, fontsize=4.85, va="center")
-
-    # Box 3: Tolerances & Key Metrics
-    tx0, tw = 7.92, 2.70
-    ax.add_patch(Rectangle((tx0, 0.66), tw, 1.92, facecolor="#F8FAFC", edgecolor=NAVY, linewidth=0.85))
-    ax.add_patch(Rectangle((tx0, 2.37), tw, 0.21, facecolor=SLATE, edgecolor="none"))
-    txt(ax, tx0 + 0.08, 2.475, "REV S5 SINGLE-SHEET SPECS", color="white", fontsize=5.75, fontweight="bold", va="center")
-    tol_lines = [
-        ("Raw Stock (ALL 6):",     "McMaster 89015K28 (1/8x12x24)"),
-        ("Joining Method:",        "5x Recessed Tab-Slot + TIG"),
-        ("Total Cooler Open:",     "41.8% Open (58.2% Restricted)"),
-        ("Total Cooler Min Flow:", "11.8% Open (>=10% Floor! 88.2%)"),
-        ("+X Slide Stroke:",       "16.0 mm [0.630\"] (2.5mm Bleed)"),
-        ("X-Guide Wheelbase:",     "125.5 mm [4.94\"] (>85x Anti-Bind)"),
-        ("Fail-Safe Springs (2x):","2x 7749N198 (N+1, 2.4mm Gap)"),
-        ("Peak Height > Div2:",    "16.0 mm [0.63\"] (M6 Under M1!)"),
-    ]
-    ty = 2.24
-    for lbl, val in tol_lines:
-        txt(ax, tx0 + 0.07, ty, lbl, color=NAVY, fontsize=5.10, fontweight="bold", va="center")
-        txt(ax, tx0 + 1.25, ty, val, color=TEXT, fontsize=5.10, va="center")
-        ty -= 0.205
+    col_xs = [3.05, 5.58, 8.11]
+    for idx, (code, desc) in enumerate(bom_quick):
+        c = idx // 7
+        r = idx % 7
+        lx = col_xs[c]
+        ly = 2.055 - r * 0.215
+        fc = RED if code in ("B18", "B19") else AMBER_DARK
+        txt(ax, lx + 0.14, ly, code, color="white", fontsize=4.55, fontweight="bold", ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.10", facecolor=fc, edgecolor="none"))
+        txt(ax, lx + 0.33, ly, desc, color=TEXT, fontsize=4.68, va="center")
+    # Small summary badge in bottom-right empty 2 slots of column 3
+    txt(ax, 8.13, 2.055 - 5 * 0.215, "KEY: Blue=Machined | Amber=Hardware | Red=Safety", color=NAVY, fontsize=4.45, fontweight="bold", va="center")
+    txt(ax, 8.13, 2.055 - 6 * 0.215, "McMaster Total: $258.91 | Aviation: ~$107.00", color=AMBER_DARK, fontsize=4.55, fontweight="bold", va="center")
 
     pdf.savefig(fig)
     plt.close(fig)
@@ -354,7 +371,7 @@ def build_page_3_mr1_cnc(pdf):
         ["M4", "Rear_CoreSupport_Plate", "1", "S1", "147.0 x 61.7 x 3.18 mm\n(5.79\" x 2.43\" x 0.125\")",   "6061-T6 Al (1/8\")\nAlodine 1200S",
          "Single-sheet flat op: Ch1 (73.0) & Ch2 (66.0) curtains resting flush on\nOilCooler_Core (Y=+48.76 mm), 2x 13.0x2.80 mm top tenon tabs!"],
         ["M5", "Ch3_Cable_Pull_DropTab", "1", "S1", "42.1 x 24.5 x 3.18 mm\n(1.66\" x 0.96\" x 0.125\")",    "6061-T6 Al (1/8\")\nAlodine 1200S",
-         "Single-sheet flat op: 3x #9 holes (Swivel B4 @ Y=+14.1, Dual Springs B6\n@ Y=+14.1 & +25.6), 1x 11.0x2.80 mm top tenon tab (plugs into M6!)."],
+         "Single-sheet flat op: 3x #9 holes (Swivel B11 @ Y=+14.1, Dual Springs B13\n@ Y=+14.1 & +25.6), 1x 11.0x2.80 mm top tenon tab (plugs into M6!)."],
         ["M6", "Bellcrank_90deg",        "1", "S1", "36.0 x 35.7 x 3.18 mm\n(1.42\" x 1.41\" x 0.125\")",    "6061-T6 Al (1/8\")\nAlodine 1200S",
          "Single-sheet flat op: Ø9.625 PTFE pivot bore, #9 drive pin @ R=22.0 (-Z),\n1x 14.6x3.35 mm mortise slot for M5 tenon (tucks cleanly UNDER M1!)."],
     ]
@@ -386,8 +403,8 @@ def build_page_3_mr1_cnc(pdf):
          "Clip/file tabs flush on M1–M6; break bottom edges (top edges already CNC beveled in File 03!). Cut 100° csk on M1 bottom (4x guides) & M1 top (3x Ch3). Snap M3 & M4 into M1 and M5 into M6 — tenons sit 0.375 mm RECESSED below top slide faces!"),
         ("2. Underside TIG Stitch-Weld (4043 Filler) & Alodine 1200S:",
          "Clamp M1 flat upside-down on a thick aluminum/steel welding plate to act as a heat sink. Lay short 15–20 mm TIG stitch fillets strictly on the UNDERSIDE (+Y) inside corners of M1-M3, M1-M4 & M6-M5. Verify M1 top face stays dead flat (<0.10 mm). Alodine 1200S."),
-        ("3. Assemble 6x PTFE Guides/Pivot/Roller, 2x Springs & Safety Wire (B7):",
-         "Install M6+M5 under M1 on PTFE pivot + 3/16\" spacer; mount M2 on 4x PTFE slide guides + 3/16\" spacers; drop Scotch-yoke roller UP from M6 into M2. Hook 2x 302 SS springs (B6), torque all castle nuts solid & pair-wire (B7)!"),
+        ("3. Assemble 6x PTFE Guides/Pivot/Roller, 2x Springs & Safety Wire (B18/B19):",
+         "Install M6+M5 under M1 on PTFE pivot (B1/B2/B3); mount M2 on 4x PTFE guides; drop yoke bolt (B5) UP from M6 into M2. Hook 2x 302 SS springs (B13), torque all castle nuts (B7) solid & lock w/ wire (B18) / cotters (B19)!"),
     ]
     draw_wrapped_blocks(ax, 5.64, card_y + card_h - 0.27, max_chars=86, blocks=asm_blocks,
                         hdr_size=5.85, body_size=5.35, hdr_step=0.118, line_step=0.100, block_gap=0.06, indent=0.08)
@@ -397,78 +414,98 @@ def build_page_3_mr1_cnc(pdf):
 
 
 # ==============================================================================
-# SHEET 4: VERIFIED BOM (S1-S3 & B1-B8) + MAC'S HARDWARE FARGO, ND
+# SHEET 4: COMPLETE 1-TO-1 VERIFIED BOM (S1 & B1-B19) + MAC'S FARGO CROSS-REF
 # ==============================================================================
 def build_page_4_bom(pdf):
     fig = plt.figure(figsize=(11.0, 8.5), dpi=300)
     ax = draw_page_frame(fig, 4, TOTAL_SHEETS,
-                         "REV S5 LIVE-VERIFIED MCMASTER-CARR BOM (S1 & B1–B7) + MAC'S HARDWARE FARGO, ND")
+                         "REV S5 1-TO-1 BILL OF MATERIALS (S1 & B1–B19) — LIVE-VERIFIED MCMASTER-CARR & MAC'S HARDWARE FARGO CROSS-REF")
 
-    txt(ax, 0.40, 7.26, "100% LIVE-VERIFIED MCMASTER-CARR PNs (~$259 FULL PACKS + ~$107 AVIATION CABLE/SWIVEL)  |  MAC'S FARGO: (701) 282-9900",
-        color=NAVY, fontsize=6.45, fontweight="bold", va="center")
+    txt(ax, 0.40, 7.29, "1-TO-1 MATCH TO SHEET 1 BALLOONS (S1 + B1–B19)  |  MCMASTER FULL PACKS: $258.91  |  AVIATION CABLE/SWIVEL: ~$107.00  |  MAC'S FARGO: (701) 282-9900",
+        color=NAVY, fontsize=5.85, fontweight="bold", va="center")
 
-    headers = ["BOM", "Component / Verified Rev S5 Spec", "Order", "Live-Verified McMaster-Carr PN (or Aviation Source)", "MAC's Hardware Fargo, ND Cross-Ref (Fit-Up Only)", "Pack$"]
-    widths = [0.38, 2.26, 0.44, 3.88, 2.70, 0.54]
-    aligns = ["center", "left", "center", "left", "left", "right"]
+    headers = ["ID", "Individual Part Name & Verified Specification", "Use", "Order", "McMaster-Carr PN (Live Verified)", "MAC's Hardware Fargo, ND Cross-Ref", "Pack$"]
+    widths = [0.38, 2.74, 0.36, 0.54, 2.66, 2.98, 0.58]
+    aligns = ["center", "left", "center", "center", "left", "left", "right"]
     bom_rows = [
-        ["S1",  "6061-T6 Sheet (1/8\"x12\"x24\") -> ALL M1–M6!", "1 ea",
-         "McMaster 89015K28 ($57.73 — ASTM B209 / AMS4027;\ncuts 12\"x16\" single-sheet nest + 12\"x8\" spare!)",
-         "Not stocked in 6061 sheet — order McMaster", "$57.73"],
-        ["B1",  "500°F Virgin PTFE Flanged Bearings (6x)\n+ 500°F PTFE Top Flat Washers (10-pk)", "6 ea\n+1 pk",
-         "McMaster 2706T13 (6x $6.59=$39.54; 1/4\" ID x 3/8\" OD,\n1/2\"x1/16\" flg, trim barrel 1/8\") + 95630A470 (pk 10, $10.17)",
-         "MAC's nylon bushings/washers (fit-up ONLY —\nNEVER fly nylon in engine bay!)", "$49.71"],
-        ["B2",  "1/4\" OD x .028\" Wall 304 SS Sleeve Tube\n+ #10-32 100° Flush, Hex, Wash & Castles", "1 ft +\npks",
-         "McMaster 11116N211 ($5.93; .194\" ID -> cut 5x 7/32\" + 1x 3/8\")\n+ 93085A830 (5/8\" csk, $16.85) + 91720A831 (3/4\" hex, $5.71)\n+ 91877A117 (wash, $12.80) + 91853A510 (2x pk5=$24.46)",
-         "Hillman SS #10-32 screws, washers & nuts\n(fit-up; 6061 tube alt: McMaster 9390N114 $5.57)", "$65.75"],
-        ["B3",  "450°F Fluorosilicone 1/4\" Adel Clamp\n+ 7/8\" Al Standoff + #10-32 x 1-1/2\" Csk", "1 pk\n+1 ea",
-         "McMaster 4711N268 (pk 5, $19.09 — 304 SS / MS21919)\n+ 92510A648 (3/8\"ODx7/8\" Al, $1.74) + 93085A837 ($9.26)",
-         "Hillman #881292 (rubber clamp — fit-up ONLY!)\n+ Hillman 7/8\" Al spacer + SS #10-32", "$30.09"],
-        ["B4",  "Piper Cable Wire Swivel + AN320-3 Nut", "1 ea",
-         "Aircraft Spruce 05-15090 (MC70371-00) + AN320-3\n(Aviation-specific part — not carried by McMaster)",
-         "Aviation-only — order Aircraft Spruce / McFarlane", "$12.00"],
-        ["B5",  "1/4\" PTFE Push-Pull Cable (Same Ch3 Exit)", "1 ea",
-         "McFarlane Vernier-Assist (PTFE) / Spruce A-790\n(Aviation cockpit control — not carried by McMaster)",
-         "Aviation-only — order McFarlane / Aircraft Spruce", "$95.00"],
-        ["B6",  "2x 302 SS Fail-Safe Springs (N+1) +\nDual Post Spacers & #10-32 Bolts", "1 pk +\npks",
-         "McMaster 7749N198 (pk 5, $22.78 — 2 used, 3 spare!)\n+ 92510A648 (7/8\", $1.74) + 92510A643 (5/16\", $1.51)\n+ 92510A642 (2x 1/4\", $3.02) + 93085A856 ($8.49) + 91720A849 ($6.06)",
-         "MAC's Century C-23 springs (2x) + Hillman\n7/8\", 5/16\" & 1/4\" Al spacers + SS #10-32", "$43.60"],
-        ["B7",  "0.032\" 304 SS Safety Lock Wire (MS20995)\n+ 3/64\" x 1/2\" 18-8 SS Cotter Pins", "1 spl\n+1 pk",
-         "McMaster 8860K14 (1/4 lb 91-ft spool, $7.15; 1-lb can:\n8860K63 $17.17) + 98401A910 (3/64\"x1/2\" pk 100, $4.88)",
-         "MAC's Hillman 0.032\" SS lock wire &\n3/64\" SS cotter pin drawer", "$12.03"],
+        ["S1",  "6061-T6 Sheet, 1/8\" x 12\" x 24\" (cuts ALL M1–M6 + 12\"x8\" spare)", "1", "1 ea",
+         "89015K28  (ASTM B209 / AMS4027, +/-.006\")", "Not stocked in 6061 sheet — order McMaster", "$57.73"],
+        ["B1",  "500°F Virgin PTFE Flanged Bearing (1/4\" ID x 3/8\" OD, 1/2\" flg; trim 1/8\")", "6", "6 ea",
+         "2706T13  ($6.59 ea; straight alt: 2639T5)", "Hillman nylon flg bushing (FIT-UP ONLY — NO FLIGHT!)", "$39.54"],
+        ["B2",  "500°F Virgin PTFE Flat Washer (0.281\" ID x 0.500\" OD x 0.031\" thk)", "5", "1 pk (10)",
+         "95630A470  (White virgin PTFE, 500°F)", "Hillman 1/4\" nylon flat washer (FIT-UP ONLY!)", "$10.17"],
+        ["B3",  "304 SS Seamless Sleeve Tube (1/4\" OD x .028\" Wall = .194\" ID; cut 6x)", "6 cuts", "1 ft",
+         "11116N211  (cut 5x 7/32\" + 1x 3/8\"; Al: 9390N114)", "Not stocked in .028\" wall SS tube — order McMaster", "$5.93"],
+        ["B4",  "#10-32 x 5/8\" 100° Flush Countersunk Screw (18-8 SS, 4 guides + pivot)", "5", "1 pk (25)",
+         "93085A830  (MS24693-C273, #2 Phillips)", "Hillman #10-32 x 5/8\" 82° SS flat-hd (fit-up only)", "$16.85"],
+        ["B5",  "#10-32 x 3/4\" Hex Head Bolt (316 SS — Scotch-yoke drive pin on M6)", "1", "1 pk (10)",
+         "91720A831  (18-8 alt: 92314A831 pk 50)", "Hillman #10-32 x 3/4\" SS hex cap screw", "$5.71"],
+        ["B6",  "#10 AN960-Size Narrow SS Flat Washer (0.438\" OD x 0.032\" thk, 321 SS)", "10", "1 pk (50)",
+         "91877A117  (AN960-C10L cert pk250: 98017A635)", "Hillman #10 SS flat washer (slightly wider OD)", "$12.80"],
+        ["B7",  "#10-32 Slotted / Castle Locknut (18-8 SS, 3/8\" hex, takes 3/64\" cotter)", "10", "2 pks (10)",
+         "91853A510  ($12.23/pk 5; 1/4\" height)", "Hillman #10-32 SS Nyloc (fit-up — no castle in stock)", "$24.46"],
+        ["B8",  "450°F Blue Fluorosilicone 1/4\" Loop Clamp (304 SS, MS21919, #10 hole)", "1", "1 pk (5)",
+         "4711N268  (oil/fuel proof; silicone alt: 3177T7)", "Hillman #881292 1/4\" rubber clamp (FIT-UP ONLY!)", "$19.09"],
+        ["B9",  "#10 Aluminum Standoff Spacer (3/8\" OD x 7/8\" lg — Adel + top spring)", "2", "2 ea",
+         "92510A648  ($1.74 ea; 0.192\" ID)", "Hillman #10 x 7/8\" Al unthreaded spacer", "$3.48"],
+        ["B10", "#10-32 x 1-1/2\" 100° Flush Countersunk Screw (18-8 SS — Adel post)", "1", "1 pk (10)",
+         "93085A837  (MS24693-C280, passivated)", "Hillman #10-32 x 1-1/2\" SS flat-hd screw (fit-up)", "$9.26"],
+        ["B11", "Piper Cable Wire Swivel + AN320-3 Shear Castle Nut (aviation-specific)", "1", "1 ea",
+         "Aircraft Spruce 05-15090 (MC70371-00)", "Aviation-only — order Aircraft Spruce / McFarlane", "~$12.00"],
+        ["B12", "1/4\" PTFE Push-Pull Vernier-Assist Cockpit Cable (Ch3 firewall exit)", "1", "1 ea",
+         "McFarlane Vernier-Assist / Spruce A-790", "Aviation-only — order McFarlane / Aircraft Spruce", "~$95.00"],
+        ["B13", "302 SS Fail-Safe Extension Spring (0.300\" OD, 1.25\"->2.56\", 2.5 lb/in)", "2", "1 pk (5)",
+         "7749N198  (2 installed + 3 spares, loop ends)", "Century Spring C-23 drawer (fit-up — verify rate/SS)", "$22.78"],
+        ["B14", "#10 Aluminum Spacer (3/8\" OD x 5/16\" lg — mid spacer btw 2x springs)", "1", "1 ea",
+         "92510A643  (0.192\" ID, unthreaded Al)", "Hillman #10 x 5/16\" Al unthreaded spacer", "$1.51"],
+        ["B15", "#10 Aluminum Spacer (3/8\" OD x 1/4\" lg — 2x moving spring pins on M5)", "2", "2 ea",
+         "92510A642  ($1.51 ea; 0.192\" ID)", "Hillman #10 x 1/4\" Al unthreaded spacer", "$3.02"],
+        ["B16", "#10-32 x 2\" 100° Flush Countersunk Screw (18-8 SS — front spring post)", "1", "1 pk (10)",
+         "93085A856  (MS24693-C284, passivated)", "Hillman #10-32 x 2\" SS flat-hd screw (fit-up)", "$8.49"],
+        ["B17", "#10-32 x 1-1/4\" Hex Head Bolt (316 SS — 2x moving spring pins on M5)", "2", "1 pk (10)",
+         "91720A849  (18-8 alt: 92314A835 pk 25)", "Hillman #10-32 x 1-1/4\" SS hex cap screw", "$6.06"],
+        ["B18", "0.032\" 304 SS Safety Lock Wire (MS20995C32 equiv. — guides & springs)", "~2 ft", "1 spool",
+         "8860K14  (1/4 lb 91-ft spool; 1-lb: 8860K63)", "Hillman 0.032\" SS lock wire (fastener/wire aisle)", "$7.15"],
+        ["B19", "3/64\" x 1/2\" 18-8 SS Cotter Pins (exact fit for 91853A510 castle slots)", "4", "1 pk (100)",
+         "98401A910  (matches 3/64\" castle slot spec!)", "Hillman 3/64\" x 1/2\" SS cotter pin drawer", "$4.88"],
     ]
-    cy = draw_styled_table(ax, 0.40, 7.12, widths, headers, bom_rows, row_h=0.455, header_h=0.22,
-                           font_size=4.95, col_aligns=aligns, badge_col=0)
+    cy = draw_styled_table(ax, 0.38, 7.18, widths, headers, bom_rows, row_h=0.258, header_h=0.21,
+                           font_size=4.65, col_aligns=aligns, badge_col=0, bold_cols=(4,))
 
-    box_y, box_h = 0.68, cy - 0.68 - 0.10
-    ax.add_patch(Rectangle((0.40, box_y), 6.55, box_h, facecolor=LIGHT_BG, edgecolor=NAVY, linewidth=0.85))
-    ax.add_patch(Rectangle((0.40, box_y + box_h - 0.20), 6.55, 0.20, facecolor=NAVY, edgecolor="none"))
-    txt(ax, 0.50, box_y + box_h - 0.10, "LIVE MCMASTER FIT NOTES & DESIGN COMPARISON (sliding_plate_a REV S5 vs. lourve_a)",
-        color="white", fontsize=5.95, fontweight="bold", va="center")
-    cmp_blocks = [
-        ("• Exact PTFE + Rigid Sleeve Stack (100% Real McMaster Parts!):",
-         "McMaster #10 Al spacers start at 5/16\" OD, so B2 uses 11116N211 (1/4\" OD x 0.028\" wall = 0.194\" ID 304 SS seamless tube; cut 5x 7/32\" [5.7 mm] + 1x 3/8\" [9.5 mm]) sliding cleanly inside 2706T13 (1/4\" ID x 3/8\" OD PTFE flanged bearing, barrel razor-trimmed to 1/8\") + 95630A470 (0.031\" PTFE top washer) -> 0.14 mm non-pinching running clearance!"),
-        ("• Single-Sheet MR-1 Build & Zero Rivets (~$259 McMaster Full Packs + ~$107 Cable/Swivel):",
-         "ALL 6 plates cut flat from ONE 89015K28 1/8\"x12\"x24\" 6061-T6 sheet (ONLY 3 .nc files, 3 cutters, ZERO rivets, ZERO angles, ZERO brake!). Full packs include generous spares (3x extra springs, 4x extra Adel clamps, 20x extra screws, 90+ cotters)."),
-        ("• Seasonal vs. Year-Round Choice:",
-         "sliding_plate_a Rev S5 opens 41.8% (11.8% min floor >=10%, 0.63\" slim, 2-bolt summer removal), whereas lourve_a opens ~85% year-round!"),
-    ]
-    draw_wrapped_blocks(ax, 0.48, box_y + box_h - 0.25, max_chars=116, blocks=cmp_blocks,
-                        hdr_size=5.45, body_size=4.92, hdr_step=0.100, line_step=0.086, block_gap=0.035, indent=0.08)
+    # Compact Totals Bar directly beneath table
+    tot_h = 0.22
+    ax.add_patch(Rectangle((0.38, cy - tot_h), 10.24, tot_h, facecolor="#E2E8F0", edgecolor=NAVY, linewidth=0.85))
+    txt(ax, 0.46, cy - tot_h / 2.0,
+        "VERIFIED TOTALS (FULL PACKS W/ SPARES):   McMaster-Carr (S1 + B1–B10, B13–B19) = $258.91   |   Aviation (B11 Swivel + B12 Cable) = ~$107.00",
+        color=NAVY, fontsize=5.15, fontweight="bold", va="center")
+    txt(ax, 10.55, cy - tot_h / 2.0, "EST. TOTAL: $365.91", color=RED, fontsize=5.35, fontweight="bold", va="center", ha="right")
+    cy -= tot_h
 
-    ax.add_patch(Rectangle((7.08, box_y), 3.52, box_h, facecolor="#FFFBEB", edgecolor=GOLD, linewidth=0.9))
-    ax.add_patch(Rectangle((7.08, box_y + box_h - 0.20), 3.52, 0.20, facecolor=GOLD, edgecolor="none"))
-    txt(ax, 7.18, box_y + box_h - 0.10, "AIRWORTHINESS & TIG WELD NOTES",
-        color="white", fontsize=6.15, fontweight="bold", va="center")
-    safe_blocks = [
-        ("500°F Virgin PTFE Only (2706T13 + 95630A470):",
-         "True virgin PTFE (500°F continuous) on all 6 slide/pivot/roller bushings — never fly nylon in the engine bay!"),
-        ("3/64\" Cotters Match 91853A510 Slots:",
-         "McMaster 91853A510 #10-32 slotted nuts take 3/64\" cotters (98401A910) or 0.032\" safety wire (8860K14)."),
-        ("TIG Stitch-Weld & Certified Flight:",
-         "4043 underside stitch fillets only, Alodine 1200S, & FAA Form 337 / DER approval through your A&P/IA."),
+    # Bottom Fit-Up & Airworthiness Notes Strip
+    box_y, box_h = 0.64, cy - 0.64 - 0.08
+    ax.add_patch(Rectangle((0.38, box_y), 6.26, box_h, facecolor=LIGHT_BG, edgecolor=NAVY, linewidth=0.85))
+    ax.add_patch(Rectangle((0.38, box_y + box_h - 0.18), 6.26, 0.18, facecolor=NAVY, edgecolor="none"))
+    txt(ax, 0.46, box_y + box_h - 0.09, "LIVE-VERIFIED STACK & PREP NOTES (100% REAL MCMASTER PNs — ZERO SUBSTITUTIONS NEEDED)",
+        color="white", fontsize=5.25, fontweight="bold", va="center")
+    fit_lines = [
+        "• B3 Sleeve Cut List (11116N211, 1/4\" OD x .028\" wall = .194\" ID): cut 5x 7/32\" [5.7 mm] (4x guides + pivot) & 1x 3/8\" [9.5 mm] (yoke). Deburr ends flat.",
+        "• B1 PTFE Trim (2706T13): razor-trim 3/8\" barrel down to 1/8\" [3.18 mm] flush w/ M2/M6; pair w/ B2 (95630A470) -> 0.14 mm non-pinching glide clearance!",
+        "• B19 Cotters (98401A910): 3/64\" dia matches B7 (91853A510) castle slots exactly; pair-wire guides & moving spring nuts w/ B18 (8860K14 .032\" SS wire).",
     ]
-    draw_wrapped_blocks(ax, 7.16, box_y + box_h - 0.26, max_chars=59, blocks=safe_blocks,
-                        hdr_size=5.6, body_size=5.12, hdr_step=0.106, line_step=0.091, block_gap=0.04, hdr_color="#744210", indent=0.05)
+    for i, ln in enumerate(fit_lines):
+        txt(ax, 0.46, box_y + box_h - 0.27 - i * 0.175, ln, color=TEXT, fontsize=4.68, va="center")
+
+    ax.add_patch(Rectangle((6.74, box_y), 3.88, box_h, facecolor="#FFFBEB", edgecolor=GOLD, linewidth=0.9))
+    ax.add_patch(Rectangle((6.74, box_y + box_h - 0.18), 3.88, 0.18, facecolor=GOLD, edgecolor="none"))
+    txt(ax, 6.82, box_y + box_h - 0.09, "MAC'S FARGO FIT-UP vs. CERTIFIED FLIGHT WARNING",
+        color="white", fontsize=5.25, fontweight="bold", va="center")
+    warn_lines = [
+        "• MAC's Fargo (Hillman/Century) parts are for STATIC FIT-UP ONLY!",
+        "• Flight req's 500°F PTFE (B1/B2), fluorosilicone Adel (B8), & SS/MS hw.",
+        "• 4043 TIG stitch-weld, Alodine 1200S, & FAA Form 337 / DER via A&P/IA.",
+    ]
+    for i, ln in enumerate(warn_lines):
+        txt(ax, 6.82, box_y + box_h - 0.27 - i * 0.175, ln, color="#744210", fontsize=4.68, fontweight="bold" if i == 0 else "normal", va="center")
 
     pdf.savefig(fig)
     plt.close(fig)
@@ -536,13 +573,13 @@ def build_page_5_plates_dwg(pdf):
     scr_p = [(-4.70, 0.0), (4.70, 0.0), (2.38, 2.30), (2.38, 15.6), (-2.38, 15.6), (-2.38, 2.30)]
     axg.add_patch(Polygon(scr_p, closed=True, facecolor="#475569", edgecolor=OBJ_COL, lw=0.9))
     axg.plot([0, 0], [-2.5, 17.5], color=CL_COL, lw=0.45, ls=(0, (5, 2, 1.5, 2)))
-    _leader(axg, (4.76, 12.0), (9.5, 14.2), "91853A510 CASTLE\n(SAFETY WIRED B7)", fs=4.1)
-    _leader(axg, (5.6, 8.3), (9.5, 9.6), "91877A117 SS WASH\nTORQUED ON SLEEVE!", fs=4.05)
-    _leader(axg, (6.0, 7.5), (9.5, 5.2), "95630A470 PTFE WASH\n+ 2706T13 FLG BUSH", fs=4.05)
-    _leader(axg, (-3.18, 5.5), (-14.5, 12.5), "11116N211 SS SLEEVE\n(7/32\" -> 0.14 CLEAR!)", fs=4.05, ha="center")
-    _leader(axg, (-10.0, 5.5), (-14.5, 8.8), "M2 GATE (1/8\")", fs=4.1, ha="center")
-    _leader(axg, (-10.0, 1.6), (-14.5, 1.6), "M1 BASE (1/8\")", fs=4.1, ha="center")
-    _leader(axg, (0.0, 0.3), (9.5, -1.2), "93085A830 FLUSH #10", fs=4.05)
+    _leader(axg, (4.76, 12.0), (9.5, 14.2), "B7: 91853A510 CASTLE\n(SAFETY WIRED B18)", fs=4.05)
+    _leader(axg, (5.6, 8.3), (9.5, 9.6), "B6: 91877A117 SS WASH\nTORQUED ON SLEEVE!", fs=4.0)
+    _leader(axg, (6.0, 7.5), (9.5, 5.2), "B2: 95630A470 PTFE WASH\nB1: 2706T13 FLG BUSH", fs=4.0)
+    _leader(axg, (-3.18, 5.5), (-14.5, 12.5), "B3: 11116N211 SLEEVE\n(7/32\" -> 0.14 CLEAR!)", fs=4.0, ha="center")
+    _leader(axg, (-10.0, 5.5), (-14.5, 8.8), "M2 GATE (1/8\")", fs=4.05, ha="center")
+    _leader(axg, (-10.0, 1.6), (-14.5, 1.6), "M1 BASE (1/8\")", fs=4.05, ha="center")
+    _leader(axg, (0.0, 0.3), (9.5, -1.2), "B4: 93085A830 FLUSH #10", fs=4.0)
     axg.set_xlim(-22, 23); axg.set_ylim(-3.8, 18.2)
 
     # Bottom Full-Width: M2 +X Sliding_Gate_Plate (X_loc = 0..186.6, Z = 5.5..103.5 -> 0..98.0!)
