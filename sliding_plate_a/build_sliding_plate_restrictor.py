@@ -966,10 +966,12 @@ def build_complete_sliding_system(export_dir=THIS_DIR, slide_stroke_mm=0.0):
             mesh = MeshPart.meshFromShape(Shape=s_out, LinearDeflection=0.05, AngularDeflection=0.1, Relative=False)
             mesh.write(os.path.join(stl_dir, fname))
 
+        export_fitup_bushing_stls(stl_dir)
+
         print(f"\nSaved FreeCAD doc:     {fcstd_path}")
         print(f"Exported Full STEP:    {full_step}")
         print(f"Exported CNC STEP:     {cnc_step}")
-        print(f"Exported 6 print STLs: {stl_dir}/")
+        print(f"Exported print STLs:   {stl_dir}/")
 
     if FreeCAD.GuiUp:
         try:
@@ -980,6 +982,100 @@ def build_complete_sliding_system(export_dir=THIS_DIR, slide_stroke_mm=0.0):
         except Exception:
             pass
     return doc, cooler_assy, restr_assy
+
+
+def build_fitup_bushing_shapes():
+    """
+    Build 3D-printable static fit-up versions of:
+      - Combined B1 + B3 Guide/Pivot Bushing-Sleeve (5x: 4x M2 guides + 1x M6 pivot)
+      - Combined B1 + B3 Scotch-Yoke Drive Roller-Sleeve (1x: M6 -> M2 yoke drive pin)
+      - B2 Top Flat Cushion Washer (5x: 4x M2 guides + 1x M6 pivot)
+    Toleranced specifically for FDM 3D printing (0.4 mm nozzle, 0.16-0.20 mm layers, ZERO supports).
+    FOR STATIC FIT-UP TESTING ONLY — NEVER FLY 3D-PRINTED PLASTIC HARDWARE!
+    """
+    bore_r = 5.15 / 2.0      # #10-32 (4.83 mm) clean FDM slip fit (+0.32 mm)
+    flg_r = 12.70 / 2.0      # 0.500" flange OD (matches B1/B2)
+    bar_r = 9.35 / 2.0       # 9.35 mm barrel OD (glides freely in 9.72 mm M2 slots & 9.63 mm M6 bore)
+    shld_r = 6.25 / 2.0      # ~1/4" B3 upper clamp shoulder (fits inside B2's 6.75 mm ID)
+
+    # 1. Combined B1 + B3 Guide/Pivot (Total height 5.00 mm: 0.80 flange + 3.20 barrel + 1.00 B3 shoulder)
+    #    Stack check: 0.80 flg + 3.175 plate + 0.80 B2 washer = 4.775 mm < 5.00 mm -> 0.225 mm free glide!
+    flg = Part.makeCylinder(flg_r, 0.80, FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(0, 0, 1))
+    bar = Part.makeCylinder(bar_r, 3.20, FreeCAD.Vector(0, 0, 0.80), FreeCAD.Vector(0, 0, 1))
+    shld = Part.makeCylinder(shld_r, 1.00, FreeCAD.Vector(0, 0, 4.00), FreeCAD.Vector(0, 0, 1))
+    b13_guide = flg.multiFuse([bar, shld]).removeSplitter()
+    b13_guide = b13_guide.cut(Part.makeCylinder(bore_r, 8.0, FreeCAD.Vector(0, 0, -1.0), FreeCAD.Vector(0, 0, 1)))
+    # Top lead-in chamfer on shoulder OD (0.30 mm) for easy B2 washer & nut installation
+    top_edges = [e for e in b13_guide.Edges if abs(e.BoundBox.ZMin - 5.0) < 0.05 and abs(e.BoundBox.ZMax - 5.0) < 0.05 and e.BoundBox.XLength > 5.5]
+    if top_edges:
+        try:
+            b13_guide = b13_guide.makeChamfer(0.30, top_edges)
+        except Exception:
+            pass
+
+    # 2. Combined B1 + B3 Scotch-Yoke Drive Roller (Total height 8.85 mm: 8.00 roller barrel + 0.85 B3 shoulder)
+    #    Rests flat on M6 top face (y_m6_top - y_m2_top = 7.93 mm) -> drives M2 yoke slot, clamps under B6/B7!
+    y_bar = Part.makeCylinder(bar_r, 8.00, FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(0, 0, 1))
+    y_shld = Part.makeCylinder(shld_r, 0.85, FreeCAD.Vector(0, 0, 8.00), FreeCAD.Vector(0, 0, 1))
+    b13_yoke = y_bar.fuse(y_shld).removeSplitter()
+    b13_yoke = b13_yoke.cut(Part.makeCylinder(bore_r, 12.0, FreeCAD.Vector(0, 0, -1.0), FreeCAD.Vector(0, 0, 1)))
+    y_top = [e for e in b13_yoke.Edges if abs(e.BoundBox.ZMin - 8.85) < 0.05 and abs(e.BoundBox.ZMax - 8.85) < 0.05 and e.BoundBox.XLength > 5.5]
+    if y_top:
+        try:
+            b13_yoke = b13_yoke.makeChamfer(0.30, y_top)
+        except Exception:
+            pass
+
+    # 3. 3D-Printable B2 Top Flat Cushion Washer (OD 12.70 mm, ID 6.75 mm, Thickness 0.80 mm)
+    b2_id_r = 6.75 / 2.0     # +0.50 mm diametral FDM slip clearance over 6.25 mm B3 shoulder
+    b2_wash = Part.makeCylinder(flg_r, 0.80, FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(0, 0, 1)).cut(
+        Part.makeCylinder(b2_id_r, 3.0, FreeCAD.Vector(0, 0, -1.0), FreeCAD.Vector(0, 0, 1))
+    )
+    b2_top = [e for e in b2_wash.Edges if abs(e.BoundBox.ZMin - 0.80) < 0.05 and abs(e.BoundBox.ZMax - 0.80) < 0.05]
+    if b2_top:
+        try:
+            b2_wash = b2_wash.makeChamfer(0.18, b2_top)
+        except Exception:
+            pass
+
+    # 4. Pre-arranged Full Fit-Up Plate (5x B1+B3 Guide/Pivot + 1x B1+B3 Yoke Roller + 5x B2 Washers = 11 pcs)
+    plate_solids = []
+    pitch = 18.0
+    for i in range(5):
+        s = b13_guide.copy()
+        s.translate(FreeCAD.Vector(i * pitch, 0.0, 0.0))
+        plate_solids.append(s)
+    sy = b13_yoke.copy()
+    sy.translate(FreeCAD.Vector(5 * pitch, 0.0, 0.0))
+    plate_solids.append(sy)
+    for i in range(5):
+        w = b2_wash.copy()
+        w.translate(FreeCAD.Vector(i * pitch, pitch, 0.0))
+        plate_solids.append(w)
+    full_plate = Part.makeCompound(plate_solids)
+
+    return {
+        "B1_B3_Combined_GuidePivot_5x.stl": b13_guide,
+        "B1_B3_Combined_YokeRoller_1x.stl": b13_yoke,
+        "B2_Top_Flat_Washer_5x.stl": b2_wash,
+        "FitUp_B1B3_B2_Full_Set_11pcs.stl": full_plate,
+    }
+
+
+def export_fitup_bushing_stls(stl_dir):
+    os.makedirs(stl_dir, exist_ok=True)
+    shapes = build_fitup_bushing_shapes()
+    print("\n=== Exported 3D-Printable Fit-Up Bushings & Washers (STATIC FIT-UP ONLY!) ===")
+    for fname, shp in shapes.items():
+        mesh = MeshPart.meshFromShape(Shape=shp, LinearDeflection=0.015, AngularDeflection=0.08, Relative=False)
+        out_p = os.path.join(stl_dir, fname)
+        mesh.write(out_p)
+        bb = shp.BoundBox
+        print(
+            f"  {fname:36s} | valid={shp.isValid()} | facets={mesh.CountFacets:5d} | "
+            f"size={bb.XLength:5.2f} x {bb.YLength:5.2f} x {bb.ZLength:4.2f} mm"
+        )
+    return list(shapes.keys())
 
 
 if __name__ == "__main__":

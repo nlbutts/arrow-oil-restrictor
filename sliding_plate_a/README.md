@@ -63,7 +63,7 @@ Single-sheet, zero-rivet, zero-angle-bracket, Langmuir MR-1 CNC machinable **ant
 | `mr1_cam/` | Single-sheet FreeCAD 1.1 CAM (`MR1_Sliding_SingleSheet_125_CAM.FCStd`), `build_sliding_mr1_cam.py`, `mr1_sliding_plate_nests.png`, & **ONLY 3 verified single-tool CutControl `.nc` files** (`vPlunge = 0`, `maxRamp <= 7.4°`, 3 cutters total!) |
 | `Piper_Turbo_Arrow_III_Sliding_Plate_Restrictor.FCStd` / `.step` | Complete FreeCAD 1.1 parametric assembly & full STEP export |
 | `Sliding_Plate_CNC_Assembly.step` | Restrictor-only STEP export |
-| `stl_3d_print/` | **6 bed-oriented flat STLs** (`M1`–`M6` with interlocking tenons & mortises) for Bambu P1S cowling fit-up testing |
+| `stl_3d_print/` | **6 bed-oriented flat plate STLs** (`M1`–`M6`) + **3D-printable static fit-up bushings & washers** (`B1_B3_Combined_GuidePivot_5x.stl`, `B1_B3_Combined_YokeRoller_1x.stl`, `B2_Top_Flat_Washer_5x.stl`, and pre-arranged `FitUp_B1B3_B2_Full_Set_11pcs.stl`) for Bambu P1S cowling & slide fit-up testing |
 | `build_sliding_plate_restrictor.py` | Parametric FreeCAD Rev S5 CAD generator, 9-position 0-clash audit & exact 3D airflow projection audit |
 | `render_sliding_animation_and_views.py` | FreeCAD GUI script generating all 5 PDF views and the 44-frame dual-view animation |
 | `generate_sliding_plate_pdf.py` | Script generating the 7-page Rev S5 engineering PDF package |
