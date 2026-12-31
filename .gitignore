@@ -9,3 +9,8 @@ __pycache__/
 # OS clutter
 .DS_Store
 Thumbs.db
+
+# SolidCraft lock & backup files
+.~*.lock
+*.bak
+_scripts_tmp/
