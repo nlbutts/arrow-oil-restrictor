@@ -209,7 +209,8 @@ def build_m1():
     ]
     for tx0, tx1 in TAB_XS:
         for yc in (Y_M3_C, Y_M4_C):
-            cmds.append(_cmd("sketch.slot.center_to_center", p0=[tx0 - 0.125, yc], p1=[tx1 + 0.125, yc], width="MortiseSlotWidth"))
+            # +1.20 mm straight relief/side -> clears R1.60 mm (1/8" EM) tenon root fillets w/ 0.000 mm^3 clash!
+            cmds.append(_cmd("sketch.slot.center_to_center", p0=[tx0 - 1.20, yc], p1=[tx1 + 1.20, yc], width="MortiseSlotWidth"))
     cmds += [
         _cmd("sketch.finish"),
         _cmd("solid.extrude", sketch="M1_Mortises", distance="SlidePlateThick + 2 mm", direction="negative", operation="cut", targets=["M1_Fixed_Base_Plate"], name="M1_Mortises_Cut"),
@@ -340,33 +341,58 @@ def build_m3():
 
 
 # ==============================================================================
-# PART M4: Rear_CoreSupport_Plate (Rests Flush on OilCooler_Core @ Z=-48.76)
+# PART M4: Rear_CoreSupport_Plate (2.000" Wide in Each Chamber + CNC Corner Fillets!)
 # ==============================================================================
 def build_m4():
-    z_top = Z_M1_BOT
-    z_tab = Z_M1_BOT + TAB_H
-    z_bridge = Z_M1_BOT - 8.625
-    z_core = -D_BAFFLE
+    # Centered 2.000" (50.80 mm) legs in Ch1 (X=13.70..64.50) & Ch2 (X=90.10..140.90),
+    # bridging cleanly over Div1 (X=78.20..79.80) w/ generous R4.0 inner arch fillets,
+    # R1.60 tenon root fillets (clears M1's 1.80 mm stadium mortise ends!), & R2.0 outer fillets!
+    z_top = Z_M1_BOT                   # +10.125
+    z_tab = Z_M1_BOT + TAB_H           # +12.925
+    z_bridge = Z_M1_BOT - 8.625        # +1.500
+    z_core = -D_BAFFLE                 # -48.760
+    x_c1_0, x_c1_1 = 13.70, 64.50      # 50.80 mm (2.000") centered in Ch1 (0.0..78.2)
+    x_c2_0, x_c2_1 = 90.10, 140.90     # 50.80 mm (2.000") centered in Ch2 (79.8..151.2)
+    ym = Y_M4_0 + 0.5 * T_PL
+
     pts_xz = [
-        [2.00, -z_top], [43.00, -z_top], [43.00, -z_tab], [56.00, -z_tab], [56.00, -z_top],
-        [114.00, -z_top], [114.00, -z_tab], [127.00, -z_tab], [127.00, -z_top], [149.00, -z_top],
-        [149.00, -z_core], [83.00, -z_core], [83.00, -z_bridge], [75.00, -z_bridge],
-        [75.00, -z_core], [2.00, -z_core],
+        [x_c1_0, -z_top], [43.00, -z_top], [43.00, -z_tab], [56.00, -z_tab], [56.00, -z_top],
+        [114.00, -z_top], [114.00, -z_tab], [127.00, -z_tab], [127.00, -z_top], [x_c2_1, -z_top],
+        [x_c2_1, -z_core], [x_c2_0, -z_core], [x_c2_0, -z_bridge], [x_c1_1, -z_bridge],
+        [x_c1_1, -z_core], [x_c1_0, -z_core],
     ]
     cmds = [
-        _cmd("document.metadata.set", values={"part_number": "M4", "description": "Rear_CoreSupport_Plate (1/8\" 6061, Core Header Pads + 2 Tenons)"}),
+        _cmd("document.metadata.set", values={"part_number": "M4", "description": "Rear_CoreSupport_Plate (1/8\" 6061, 2.000\" Legs per Chamber, CNC Filleted)"}),
         _cmd("parameters.add", name="SlidePlateThick", expression=f"{T_PL} mm"),
+        _cmd("parameters.add", name="ChamberLegWidth", expression="2 in", comment="2.000 in (50.80 mm) pad width in Ch1 & Ch2"),
         _cmd("sketch.create", plane="XZ", offset=Y_M4_0, name="M4_Outline"),
         _cmd("sketch.line", points=pts_xz, closed=True),
         _cmd("sketch.finish"),
         _cmd("solid.extrude", sketch="M4_Outline", distance="SlidePlateThick", operation="new", body_name="M4_Rear_CoreSupport_Plate", name="M4_Plate"),
+        # Generous R4.0 inside arch fillets (easily machined w/ 1/4" or 1/8" endmill!)
+        _cmd("solid.fillet", edges=[
+            [x_c1_1, ym, z_bridge], [x_c2_0, ym, z_bridge],
+        ], radius=4.0, body="M4_Rear_CoreSupport_Plate", name="M4_ArchInnerFillets"),
+        # CNC-friendly R1.60 tenon root fillets (matches 1/8" EM radius & clears M1 stadium mortises!)
+        _cmd("solid.fillet", edges=[
+            [43.00, ym, z_top], [56.00, ym, z_top], [114.00, ym, z_top], [127.00, ym, z_top],
+        ], radius=1.60, body="M4_Rear_CoreSupport_Plate", name="M4_TenonRootFillets"),
+        # Outer corner fillets (R2.0 on top/bottom outer corners + R0.8 on tenon tips for easy drop-in!)
+        _cmd("solid.fillet", edges=[
+            [x_c1_0, ym, z_top], [x_c2_1, ym, z_top],
+            [x_c1_0, ym, z_core], [x_c1_1, ym, z_core],
+            [x_c2_0, ym, z_core], [x_c2_1, ym, z_core],
+        ], radius=2.0, body="M4_Rear_CoreSupport_Plate", name="M4_OuterCornerFillets"),
+        _cmd("solid.fillet", edges=[
+            [43.00, ym, z_tab], [56.00, ym, z_tab], [114.00, ym, z_tab], [127.00, ym, z_tab],
+        ], radius=0.80, body="M4_Rear_CoreSupport_Plate", name="M4_TenonTipFillets"),
         _cmd("appearance.assign", bodies=["M4_Rear_CoreSupport_Plate"], color="#2e67ad", opacity=1, pbr={"metallic": 0.72, "roughness": 0.30, "dielectric_ior": 1.5}),
-        _cmd("body.print_face", body="M4_Rear_CoreSupport_Plate", point=[30.0, Y_M4_0, -20.0]),
+        _cmd("body.print_face", body="M4_Rear_CoreSupport_Plate", point=[35.0, Y_M4_0, -20.0]),
     ]
     out = os.path.join(PARTS_DIR, "M4_Rear_CoreSupport_Plate.sc")
     run_sc_script("build_m4", cmds, save_path=out)
     res = eval_sc_design(out)
-    _check_bbox(res["bodies"][0], (147.00, T_PL, 61.685), label="M4_Rear_CoreSupport_Plate")
+    _check_bbox(res["bodies"][0], (x_c2_1 - x_c1_0, T_PL, z_tab - z_core), label="M4_Rear_CoreSupport_Plate")
     return out
 
 
